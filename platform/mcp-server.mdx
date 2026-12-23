@@ -1,31 +1,39 @@
 ---
-title: "Connect an AI to Agata"
-description: "Connect Claude, Cursor, or another MCP client to one Studio: setup, permissions, available tools, limits, and errors."
+title: "Connect another AI"
+description: "Let Claude, Cursor, or another assistant read and change one of your Studios, with the access you approve."
+icon: "plug"
 ---
 
-Agata has a remote [MCP](https://modelcontextprotocol.io) server, so an
-assistant such as Claude or Cursor can read and change one Studio for you. There
-is no public HTTP API: this is the way to use Agata from other software.
+You can use Agata from another assistant, such as Claude or Cursor. It connects
+through [MCP](https://modelcontextprotocol.io), a standard for linking AI tools,
+and works in the one Studio you choose. There is no public HTTP API.
 
-## Connect
+## Connect an assistant
 
-1. In your assistant, add a remote MCP server or custom connector with this address:
+<Steps>
+  <Step title="Add the server">
+    In your assistant, add a remote MCP server or custom connector with this
+    address:
 
-   ```txt
-   https://agata.in/api/mcp
-   ```
+    ```txt
+    https://agata.in/api/mcp
+    ```
+  </Step>
+  <Step title="Choose a Studio">
+    Your browser opens Agata. Sign in and choose **one Studio**.
+  </Step>
+  <Step title="Approve the access">
+    Check what the assistant asks for and approve it.
+  </Step>
+</Steps>
 
-2. Your browser opens Agata. Sign in and choose **one Studio**.
-3. Check what the assistant asks for and approve it.
+To use a second Studio, add the server again and choose the other one. To give an
+assistant more access, remove it there, add it again, and approve the new request.
 
-To use a second Studio, add the server again and choose the other one. To give
-an assistant more access than you approved, remove it there, add it again, and
-approve the new request.
+## What it can do
 
-## What it can use
-
-The assistant acts as you: it can never do more than you can in that Studio, and
-it loses access when you do. The permissions you approve narrow it further.
+The assistant acts as you. It can never do more than you can in that Studio, and
+it loses access when you do. What you approve narrows it further.
 
 | Area | Permissions |
 | --- | --- |
@@ -37,50 +45,96 @@ it loses access when you do. The permissions you approve narrow it further.
 | Finance, read only | `finance:read` |
 | Stay connected | `offline_access` |
 
-## Tools
+It cannot delete or restore anything, share with subscribers, or change Finance.
+Do those in Agata.
 
-| Area | Read | Change |
-| --- | --- | --- |
-| Work | `get_work_context`, `get_task_context`, `get_project_context`, `list_tags` | `create_tasks`, `update_tasks`, `set_task_attention`, `create_projects`, `update_projects`, `create_tags`, `update_tags`, `change_task_tags`, `manage_comments` |
-| Notes | `get_notebook_context`, `get_note_context` | `create_notes`, `update_notes`, `manage_note_groups`, `manage_note_comments` |
-| Activities | `review_activities_records`, `get_habit_context`, `get_activity_history`, `get_training_context`, `get_activities_metric_summary` | `record_activities_checkins`, `set_habit_day_statuses`, `create_activities`, `update_activities`, `log_training_sessions`, `log_activities_values` |
-| Agenda | `get_agenda_context` | `create_reminders`, `update_reminders` |
-| Focus | `get_focus_session_context` | `create_focus_timers`, `update_focus_timers`, `log_focus_sessions` |
-| Finance | `review_finances`, `find_money_movements`, `get_finance_context` | None |
+## Disconnect
 
-No tool deletes anything. Deleting, restoring, sharing with subscribers, and
-changes in Finance stay in Agata.
+Open **Account** > **Security** > **Connected agents**. Each assistant shows its
+Studio, its access, and when it was last used. **Revoke** ends it at once.
 
 ## Limits
 
 - Up to 10 changes in one call. Split larger requests.
-- 120 calls a minute for each connection.
-- Requests of up to 256 KB.
-- Your plan's limits apply as in the app. Connected assistants use no Aura credits.
+- 120 calls a minute for each connection, with up to 256 KB in each.
+- Your plan's limits apply as in the app. Connected assistants use no AI credits.
 
-## Building a client
+## Tools
 
-- Every write needs an `idempotencyKey`: 16 to 128 letters, numbers, `-`, or
-  `_`, new for each change. Repeat the same key only to retry the same call; it
-  returns the first result and changes nothing twice.
-- Read before writing, and send back the `updatedAt` or version you read. If the
+<AccordionGroup>
+  <Accordion title="Work">
+
+    - Read: `get_work_context`, `get_task_context`, `get_project_context`, `list_tags`
+    - Change: `create_tasks`, `update_tasks`, `set_task_attention`,
+      `create_projects`, `update_projects`, `create_tags`, `update_tags`,
+      `change_task_tags`, `manage_comments`
+
+  </Accordion>
+  <Accordion title="Notes">
+
+    - Read: `get_notebook_context`, `get_note_context`
+    - Change: `create_notes`, `update_notes`, `manage_note_groups`,
+      `manage_note_comments`
+
+  </Accordion>
+  <Accordion title="Activities">
+
+    - Read: `review_activities_records`, `get_habit_context`,
+      `get_activity_history`, `get_training_context`,
+      `get_activities_metric_summary`
+    - Change: `record_activities_checkins`, `set_habit_day_statuses`,
+      `create_activities`, `update_activities`, `log_training_sessions`,
+      `log_activities_values`
+
+  </Accordion>
+  <Accordion title="Agenda and Focus">
+
+    - Read: `get_agenda_context`, `get_focus_session_context`
+    - Change: `create_reminders`, `update_reminders`, `create_focus_timers`,
+      `update_focus_timers`, `log_focus_sessions`
+
+  </Accordion>
+  <Accordion title="Finance">
+    Read only: `review_finances`, `find_money_movements`, `get_finance_context`
+  </Accordion>
+</AccordionGroup>
+
+## If you build a client
+
+- Every write needs an `idempotencyKey`: 16 to 128 letters, numbers, `-`, or `_`,
+  new for each change. Repeat a key only to retry the same call. It returns the
+  first result and changes nothing twice.
+- Read before you write, and send back the `updatedAt` or version you read. If the
   item changed meanwhile, the write is refused.
 
-| Error | What to do |
-| --- | --- |
-| HTTP `401` | Connect again; access expired or was revoked |
-| HTTP `403` | Ask the user to approve the missing permission |
-| `VALIDATION_ERROR` | Fix the input the message names, or split the call |
-| `APPROVAL_REQUIRED` | A person must do this in Agata; nothing changed |
-| `FORBIDDEN` | The user's role or the Studio's apps do not allow it |
-| `NOT_FOUND` | It does not exist or the user cannot see it |
-| `CONFLICT`, `VERSION_CONFLICT` | Read the item again, then retry |
-| `IDEMPOTENCY_KEY_REUSED` | Use a new key for a different change |
-| `IDEMPOTENCY_OUTCOME_PENDING` | Retry later with the same key |
-| `RATE_LIMIT_EXCEEDED` | Wait the seconds in `retry_after` |
-| `PLAN_LIMIT` | The Studio reached a limit of its plan |
+<AccordionGroup>
+  <Accordion title="Access errors">
 
-## Disconnect
+    | Error | What to do |
+    | --- | --- |
+    | HTTP `401` | Connect again. Access expired or was revoked |
+    | HTTP `403` | Ask the user to approve the missing permission |
+    | `FORBIDDEN` | The user's role or the Studio's apps do not allow it |
+    | `NOT_FOUND` | It does not exist or the user cannot see it |
+    | `APPROVAL_REQUIRED` | A person must do this in Agata. Nothing changed |
 
-Open **Account** > **Security** > **Connected agents**. Each one shows its
-Studio, its access, and when it was last used. **Revoke** ends it at once.
+  </Accordion>
+  <Accordion title="Request errors">
+
+    | Error | What to do |
+    | --- | --- |
+    | `VALIDATION_ERROR` | Fix the input the message names, or split the call |
+    | `CONFLICT`, `VERSION_CONFLICT` | Read the item again, then retry |
+    | `IDEMPOTENCY_KEY_REUSED` | Use a new key for a different change |
+    | `IDEMPOTENCY_OUTCOME_PENDING` | Retry later with the same key |
+    | `RATE_LIMIT_EXCEEDED` | Wait the seconds in `retry_after` |
+    | `PLAN_LIMIT` | The Studio reached a limit of its plan |
+
+  </Accordion>
+</AccordionGroup>
+
+## Related
+
+- [Meet Aura](/aura): the assistant built into Agata
+- [Sign-in and security](/platform/auth): review what has access to your account
+- [Activity log](/platform/audit-logs): see what an assistant changed

@@ -1,453 +1,123 @@
 ---
-title: "Studios, members, and subscribers"
-description: "Personal and created Studios, team members, the derived storefront, and paid subscribers."
+title: "Studios"
+description: "What a Studio is, how to create and set one up, choose its apps, preview it as someone else, or hand it over."
+icon: "house"
 ---
 
-A **Studio** holds content. Every Studio belongs directly to one user account
-and has its own members, invitations, roles, and billing. All Studios share
-the same shape and the same Free/Pro plans. A separate identity requires a
-separate account.
+A **Studio** is the space that holds your content, your apps, and the people you
+work with. Every account starts with a personal one, and you can create more.
+Switch between them from the Studio switcher at the top of the side navigation.
 
-A Studio reaches two kinds of people: **members**, who run it, and
-**subscribers**, who pay for its audience tiers. There is no follow
-relationship and no Public/Private setting. Two kinds of Studio exist:
+## Personal and created Studios
 
-| Kind | Plan | Audience | Lifecycle |
-| --- | --- | --- | --- |
-| **Personal** | Free or Pro | Members only, under the same rules as any Studio. Non-members get 404 at `/@handle`; it never sells | One per account, created at sign-up. It cannot be moved to Recently Deleted, deleted, or transferred; it goes with the account |
-| **Created** | Pro | Members and subscribers | Created from **New studio**. **Pending** until its first confirmed Pro payment, **paused** when Pro ends |
-
-A paused Studio keeps its data and grants: reads, eligible export, owner
-billing, access revocation, and the deletion lifecycle stay available, while
-writes, invitations, uploads, AI, and audience sales are denied. Membership
-in someone else's Studio never consumes the owner's coverage.
-
-## Studio
-
-Signing up creates your personal Studio. Its name is your display name (or
-username), and its handle is your username plus a four-digit code, for
-example `@alex2346`. Every account has exactly one.
-
-Studio names may repeat. A created Studio takes the available version of its
-name (`Agata Full Demo` → `@agata_full_demo`), or adds a four-digit code when
-that handle is taken or reserved. Handles and usernames share one namespace,
-and a handle does not change when a Studio is renamed. Studio apps live at
-`/@handle/...`. A Studio without a handle uses `/@<id>/...`.
-
-Every Studio page requires an Agata account, except a created Studio's
-[storefront](#storefront), which visitors can see signed out.
-
-### The Studio page
-
-The description saved in Studio settings is the description shown on the public
-profile and the storefront.
-
-`/@handle` is the Studio's public page: a subscriber's shared catalog, or the
-storefront. A member who opens it is taken to [Now](/workspace/now), or to the
-first app their role can open, with the link's settings or dialog kept.
-Subscribers navigate from the side navigation: **Home** and a **Shared** group
-with the catalog sections they may browse (Classes, Programs, Collections,
-Library, Notes, Goals, Boards, Recipes, Meal plans, Meals, Routines, Habits)
-for apps that are on.
-The banner, avatar, name, one line of facts (handle, subscribers, and join
-date), the Studio's description, and the actions appear on this page only. The
-banner spans the page width at a 3:1 ratio, up to 20rem tall.
-
-Owners and admins edit the banner in Studio settings > General: **Reposition**,
-**Upload from device**, or **Generate with AI**. Drag the preview, use the
-arrow keys, or use the direction buttons to adjust its position. **Save**
-applies it and **Cancel** discards the preview.
-
-What the page shows depends on who opens it:
-
-- **Subscriber.** The banner, then **Start here** with the featured
-  project their tier reaches, **Goals**, **Notes**, and the remaining catalog
-  shelves (up to three cards each, with **See all**). When the Studio has items
-  for a higher tier that the subscriber cannot open yet, a card states how
-  many and shows the next tier with **See plans**.
-- **Anyone else.** The [storefront](#storefront) when it is open; otherwise
-  404.
-
-The Goals shelf lists every non-archived goal this viewer can see. Task counts
-are the project's live top-level tasks, the same count Projects uses. The
-page's selected section is kept in `?tab=`, which the side navigation and the
-in-page tabs both set.
-
-What changes by viewer is the content they are entitled to and the
-header actions:
-
-| Viewer | Sees | Actions |
+| | Personal | Created |
 | --- | --- | --- |
-| Member | The Studio's apps, with every row in the areas they hold; `/@handle` takes them to Now | **View as** (owner only) in the Studio menu |
-| Subscriber | Items shared with subscribers that their tier reaches | Manage / Message, **See plans**, **Copy link** |
-| Visitor, signed in or not | The storefront: hero, tiers, and locked teasers | **Join**, **Copy link** |
+| How many | One, made when you sign up | As many as you need, up to 10 Studios in all |
+| Plan | Free or Pro | Pro |
+| Who can be in it | You and members | You, members, and paying subscribers |
+| Can be deleted or handed over | No, it goes with your account | Yes, with conditions |
 
-Everyone else opens the same `/@handle` page and gets the shared catalog or
-the storefront, with these actions.
+Each Studio has its own members, plan, and AI credits. A Studio belongs to one
+account, its owner. There is no public directory of Studios: people reach yours
+by its link.
 
-**View as** is for the Studio owner only. Pick it from the Studio menu,
-then choose **Member**, **Subscriber**, or **Visitor** to see the whole Studio
-the way that relation sees it. A personal Studio offers only
-**Member**. A "Viewing as … · Exit" indicator
-stays visible, and **Exit** returns to your own view at any time. For more
-control, a Member can be viewed as a specific role (admin, editor, viewer, or
-auditor; the default is viewer, with every section that role reaches). A
-Subscriber starts with what every plan includes, the shared catalog, and can
-instead be viewed with one of the Studio's plans so that plan's perks apply,
-such as messaging the owner. A Subscriber sees the audience view and gets "studio
-access denied" on member-only pages; a Visitor sees the storefront. The view is read-only: every
-change is refused, and Aura is hidden while it is on. Owner-only answers
-follow the simulated relation too: billing controls are off, member and audit
-lists follow the simulated role, and the Inbox hides this Studio's
-subscriber chats until you exit. Admins and other roles
-have no preview; the choice is kept in your browser session only.
+## Create a Studio
 
-Signed-in viewers see `/@handle` and its detail pages beside
-the side navigation (Studio switcher with their Studios and subscribed
-Studios, and the Studio's apps). Inbox is a secondary action near the account
-controls. It opens a compact panel while retaining the current page and URL.
-Subscriptions is a Studios tab. Connections live in the Account dialog. The
-storefront is the only signed-out Studio view.
+<Steps>
+  <Step title="Open New studio">
+    Open the Studio switcher and choose **New studio**.
+  </Step>
+  <Step title="Name it">
+    Add a name and, if you like, a **Description**.
+  </Step>
+  <Step title="Confirm the price and pay">
+    Created Studios are [Pro](/platform/billing-plans). The Studio opens once
+    the payment is confirmed. Until then it shows **Payment pending**.
+  </Step>
+</Steps>
 
-## Ownership and navigation
+## Name, address, and look
 
-Owners create Studios from **New studio** in the Studio switcher. The **New
-Studio** form asks for a name, with **Description** as a chip, and states
-that created Studios are Pro; it confirms the price before secure checkout.
-Signing in at `/` opens your **personal Studio**, on Now at `/@handle/now`. Other Studios
-open from the Studio switcher.
+Change these in **Studio settings** > **General**, then select **Save changes**.
+Owners and admins can edit them.
 
-**Your studios** and **Subscriptions** are sections of one Studios dialog in the
-Account dialog frame, opened from the Studio switcher or ⌘K; a **Recently
-deleted** section appears in its sidebar only while you have deleted Studios.
-Your studios first counts the Studio invitations and ownership handoffs
-waiting for you, with **Answer in Inbox** linking to Inbox **Requests**, then
-lists **Owned by you** and **Shared with you** as rows (or cards, from Display), including pending and paused
-Studios (which route their owner to Billing for recovery), plus Studio
-creation. Its search matches a Studio's name, handle, and description,
-ranked by relevance in Your studios and by deletion time in
-Recently deleted. **Subscriptions** (`?studios=subscriptions`) lists the
-Studios with an active audience subscription
-([Memberships](/platform/memberships#join-and-manage-a-subscription)). There are no
-separate `/studios` product pages. Connections stay in the
-Account dialog over the current Studio page. Inbox opens Notifications,
-Messages, and Requests in tabs within one panel, with expand and close actions.
-The collapsed sidebar opens the same panel; on narrow screens it fills the
-width. The pending indicator represents known unread notifications or attention
-tasks, rather than a combined message/request count.
+- **Name and description.** Names can repeat. The description also appears on
+  your [storefront](/platform/sharing#storefront).
+- **Logo and banner.** JPEG, PNG, or WebP, up to 2 MB. For the banner, use
+  **Upload from device**, **Generate with AI**, or **Reposition**.
 
-The expanded Inbox destinations retain the open Studio shell:
-Notifications at `/@handle/inbox`, Messages at `/@handle/inbox/messages`,
-Requests at `/@handle/inbox/requests`, and threads at
-`/@handle/inbox/messages/:threadId`. Notifications uses the current Studio;
-Messages includes its threads and personal subscriber conversations; Requests
-is personal across Studios. Expanded Messages has a list and detail workspace
-on desktop and list-to-thread navigation on narrow screens.
+The address, such as `/@agata_labs`, is set when the Studio is created and does
+not change when you rename it. Your personal Studio's address is your username
+plus a four-digit code.
 
-Every active created Studio can start an **ownership handoff** to a Studio member
-from **Studio settings** > **General** > **Ownership**: the owner picks the
-member and selects **Request handoff**. The handoff is a request, not an immediate
-move: the recipient answers it in Inbox **Requests** within seven days, and
-at most one handoff is pending per Studio. Accepting asks which role the
-former owner keeps. On acceptance the former owner keeps only the
-explicitly chosen retained role — none removes their membership — and the
-plan is recalculated for the new owner. Personal, pending, and paused
-Studios cannot be handed off. An active Agata subscription or an audience
-subscription also prevents the handoff.
+## Switch between Studios
 
-A Studio's owner is exactly one user account. Ownership moves never carry
-the billing payer or invoice history — the payer stays with the account
-that subscribed.
+The Studio switcher lists your Studios, favorites first. Favorites are private
+to you. For the full list, open **Studios** from the switcher or **⌘K** /
+**Ctrl+K**:
 
-## Members
+- **Your studios** has the ones you own, the ones shared with you, and any
+  invitation waiting for an answer.
+- **Subscriptions** has the Studios you pay to follow.
+- **Recently deleted** appears only if you deleted one.
 
-People invited by email who can **run** the studio. The **People** section
-at `/@handle/now?settings=people` shows, in order:
-
-- **Members**, with the places used out of the plan's member capacity. Each
-  row shows the member's email and join date; owners and admins change a
-  role in place, and the row's actions menu holds **Section access**,
-  **Edit expiry** for auditors, and **Remove member**.
-- **Invite people**: an email, a role, and **Send invite**, plus
-  **From your connections** (select several people at once) and **Areas they
-  can access**, which starts from a preset: **Everything**, **Read only**, or
-  **Choose areas**. Invites count against the remaining member capacity.
-- **Pending invites**, each with **Resend invitation** and a cancel action.
-  An invitation stops working on its expiry date; expired invitations are
-  listed under **Expired**.
-
-**Studio settings** at the foot of the side
-navigation opens the settings dialog over the current page, starting at
-General (`/@handle/now?settings=general`), with a section list for General,
-People, Memberships (created Studios only), Plan & usage, Activity log, and
-Recently deleted. Each
-section keeps its `?settings=<section>` address on the Studio URL, so deep
-links, browser history, and new tabs still work — and closing the dialog
-returns to the page you were on.
-
-Non-owners can **leave** from **Studio settings** > **General**. The last owner cannot
-leave (delete the studio instead). Leave does not cancel a paid membership to the same studio.
-
-| Role | Can (indicative) |
-| --- | --- |
-| **Owner** | Everything + ownership (exactly one per Studio), including which apps are on |
-| **Admin** | Manage Editors, Viewers, and Auditors, logs, sensitive config, and content, including permanent deletion; sees which apps are on but cannot change it |
-| **Editor** | Create and edit Studio content in granted areas and move it to Recently Deleted; run Aura when granted |
-| **Viewer** | Read granted sections only — no writes, no Aura runs, no credit consumption |
-| **Auditor** | Read granted sections only, like a Viewer, until a required expiry date |
-
-Owners manage every non-owner role. Admins manage Editors, Viewers, and
-Auditors, but not other Admins, the Owner, or their own role. Section access
-gives Admin, Editor, or Viewer per area: Notes,
-Work, Activities (including Routines), Nutrition, Finance, Library, Goals, Classes, Focus, and Aura. A
-per-area role can only lower the Studio role: an Editor with Viewer on
-Finance reads Finance only, and a Viewer stays read-only even where an area
-grants more. Changing only the Studio role moves the areas that sat at the
-old role's level to the new one (Viewer → Editor makes them editable again);
-areas set lower stay lower. Editors move content to Recently Deleted; only admins and the
-owner delete it permanently. Without the Aura area a member cannot open or
-run Aura and spends no Studio credits. A linked item from an area the member
-cannot read shows nothing, not even its title. Today's day, week, and calendar sections
-are also granted per section. Routines have no section of their own: the
-Activities area covers everything Activities holds, routines included. Focus is its own area,
-separate from Work, so member and invitation access have a Focus row. Those
-dialogs omit rows for apps the owner has turned off and keep their grants (see
-[Available apps](#available-apps)).
-
-The **People** invite form lists **Areas they can access** with one row per
-app, in **Available apps** order: Today, Work, Notes, Activities (one section that
-includes Routines), and Aura, then each switchable app that is on. Now carries no section grant and has no
-row. The Today row grants all three Today sections with one role.
-**Everything** turns on every area at the highest role the invite allows,
-**Read only** turns on every area as Viewer, and **Choose areas** opens the
-list to pick areas one by one. **Customize roles
-per area** lowers the role for single areas on the same rows. Invitations
-and member edits use the same area editor, and neither can grant an app the
-owner has turned off.
-
-People answer Studio invitations and ownership handoffs in Inbox
-**Requests**. Accepting an invitation checks the
-invitation's expiry and the invitee's verified email at that moment.
-
-### Removing a member
-
-**Remove member** ends the person's access at once and emails them. What
-they created stays in the Studio. Notifications and reminders still pending
-for them are cancelled. Their assignments keep pointing at them and show
-**Former member**. People lists them under **Former members** while they
-still hold tasks or routines; **Reassign work** moves every open assignment
-to a current member in one step. Their private Aura chats are deleted; chats they shared
-with the team stay.
-
-Someone who opens a Studio they can no longer use sees which Studio it is
-and why: they were removed, their auditor access expired, or the Studio has
-more people than its plan allows. They can go back to their Studios or ask
-the owner for help.
-
-An **Auditor** is a member for external review: the role requires an
-required access expiry date, can only read, and joins
-only through an invitation; there is no direct add. Auditors appear in the member
-list and Studio switcher like any member, review the granted
-sections inside the Studio, and produce deliverables in external tools —
-Agata keeps no in-app report record. Expired auditor access stops working on
-its own; promoting an auditor to Admin, Editor or Viewer clears the expiry.
-
-Invitations still reserve a **seat**. Auditor members and auditor invitations
-reserve a seat while unexpired. Subscribers do not.
+Signing in opens your personal Studio on [Now](/workspace/now).
 
 ## Available apps
 
-**Studio settings** > **General** has an **Available apps** card with one
-switch for each app in the **Apps** section: Finance, Nutrition, Library,
-Goals, Classes, and Focus. Only the Studio **owner** can change it; admins see
-the card read-only. Now, Today, Work, Notes, Activities (with Routines), Aura,
-Inbox, and Studio settings are always on and have no switch. A Studio that had
-Activities turned off gets it back on. New and existing Studios
-start with every app on. The switches save with the rest of General:
-changes apply with **Save changes** in the footer, and **Cancel** discards
+The owner decides which optional apps a Studio uses, in **Studio settings** >
+**General** > **Available apps**. Finance, Nutrition, Library, Goals, Classes,
+and Focus each have a switch, and all start on. Now, Today, Work, Notes,
+Activities, and Aura are always on. Admins can see the switches but not change
 them.
 
-Turning an app off is a Studio-wide lock above member permissions. It applies
-to every role, the owner included:
+Turning an app off hides it from everyone, the owner included:
 
-- The app leaves the side navigation, mobile navigation, ⌘K search, quick
-  capture, Now, the storefront teasers, and the shared catalogs. A direct URL redirects
-  instead of showing an error.
-- Every action in the app is refused with "This module is hidden by the
-  Studio owner". Aura cannot use or mention the app.
-- Cross-app surfaces omit the app's records: Today, the week and calendar,
-  tags, Recently deleted, the Activity log, and notifications. Its reminders
-  and emails stop.
+- It leaves the navigation, search, Today, the calendar, and what subscribers see.
+- Its reminders and emails stop, and Aura cannot use it.
+- Nothing is deleted. Turn it back on and everything returns. Missed reminders
+  are not sent.
 
-Nothing is deleted. Stored data and every member's access stay as they were, and
-turning the app back on restores all of it. Reminders resume with future
-occurrences and send no catch-up for the time the app was off. Items in
-Recently Deleted are still removed on their date.
-Turning an app on does not grant it to anyone new: after saving, the owner
-is asked which members should get it.
+When you turn an app on, Agata asks which members should get it.
 
-## Assignment in a single-member Studio
+## See it as someone else
 
-When a Studio has exactly one active member who can receive assignments, new
-tasks, routines, calendar reminders and assignable Nutrition records are
-automatically assigned to that member. Routines and meal logs have one owner;
-in a Studio with several members they default to the person who creates them. Assignment controls are hidden in forms
-and detail editors. The same rule applies to quick capture, creating several
-items at once, project starter tasks and Aura.
+Only the owner can do this. Open the Studio menu, choose **View as**, and pick:
 
-Pending invitations, subscribers and expired memberships do not
-count as active members. Auditors cannot receive assignments. A Studio with
-several active members keeps its assignment selector and **Unassigned** option,
-even if only one member is assignable.
+- **Member**, with the role you want to check.
+- **Subscriber**, with the plan you want to check.
+- **Visitor**, for someone with no access.
 
-Existing records keep their stored assignments, including **Unassigned**.
-Opening, editing unrelated fields, restoring, or adding and removing members
-does not reassign records. Read-only attribution and member filters continue
-to reflect stored data; a member filter that could only offer the sole
-member stays hidden. Copies keep the assignments of the original.
+A personal Studio offers only **Member**. The preview is read-only and Aura is
+hidden until you select **Exit**.
 
-## Subscribers
+## Hand it over to someone else
 
-The paid audience of a created Studio. The buyer can stay on Free (or have no
-Agata plan at all) and pays only the audience subscription. A subscriber is
-not a member, takes no seat, and spends no AI credits. See
-[Memberships](/platform/memberships).
+The owner can offer a created Studio to one of its members, in **Studio
+settings** > **General** > **Ownership** with **Request handoff**. The member
+has seven days to accept in **Inbox** > **Requests**, and chooses there what
+access you keep: admin, editor, viewer, or none. The billing account and past
+invoices do not move with the Studio.
 
-A subscriber sees the items shared with subscribers that their tier reaches,
-and never the items kept for the team. Tiers are ordered, and a higher tier
-includes every lower one. An item shared with subscribers may name a minimum
-tier; without one, every tier reaches it. The owner cannot subscribe to their
-own Studio.
+<Note>
+  Agata refuses to hand over or delete a Studio while it has an active plan or
+  active subscribers, and also while it is paused or unpaid. If this stops you,
+  [send feedback](/platform/feedback).
+</Note>
 
-On `/@handle` a subscriber sees Home with **Manage** (billing portal) and, when
-the plan includes owner chat, **Message**. When a Studio stops selling,
-active subscribers keep access until their paid period ends.
+## Paused and deleted Studios
 
-Subscribed Studios are listed in the Studios dialog's **Subscriptions**
-section; canceled subscriptions drop off when their paid period ends.
+A created Studio **pauses** when Pro ends. You can still open and export
+everything, manage billing, and remove access. Nobody can edit, invite, upload,
+use Aura, or sell until Pro is active again.
 
-## Storefront
+To delete a created Studio, its owner opens **Studios** and chooses **Move to
+Recently deleted** in its **⋯** menu. The conditions above apply. Its address
+stops working at once, and the owner can restore it for 30 days.
 
-A created Studio's storefront has no on/off switch. It is open while the
-Studio is active, can sell, has payouts ready, and has at least one active
-tier. The owner opens it by setting up payouts and publishing a tier in
-**Studio settings** > **Memberships**.
+## Related
 
-While the storefront is open, `/@handle` shows it to every non-member,
-signed out included:
-
-- **Hero:** banner, avatar, name, handle, the subscriber count (unless the
-  owner hides it in Studio settings), and the description.
-- **Tiers:** each with its price, perks, and **Join**. Join needs an Agata
-  account. A signed-out visitor signs in or signs up first and comes back to
-  the storefront, where checkout for that tier opens on its own.
-
-Locked previews of the items shared with subscribers are not listed on the
-storefront yet.
-
-Members who open `/@handle` go to Now; subscribers see their shared catalog
-there. While the storefront is closed, and always for a personal Studio,
-non-members get a not-found page.
-
-### Locked rows
-
-Someone without access who opens the address of an item shared with
-subscribers, in a Studio with an open storefront, sees a locked card (title,
-cover, and "Included in" with the minimum tier's name) and the tiers. Every
-shareable kind has one, projects included; a locked project shows its name and
-description, never its tasks. After checkout they return to that item. A
-subscriber on a lower tier sees **Upgrade to …** on the tiers that include it;
-after they confirm the new price, the
-[tier change](/platform/memberships#join-and-manage-a-subscription) is
-prorated and the item opens. Team-only items, items of a personal Studio, and
-items of a Studio whose storefront is closed show a not-found page, which does
-not reveal that they exist.
-
-## Shareable rows
-
-Inside a Studio everything is shared with members, according to the areas
-they were granted. A shareable row has one of two audiences:
-
-| Audience | Who sees it |
-| --- | --- |
-| **Team only** (default) | Studio members with access to the app the item belongs to |
-| **Subscribers** | Members, plus subscribers whose tier reaches the item's minimum tier (none = every tier) |
-
-A personal Studio, and a created Studio with no active tier, show no
-audience control; everything there is Team only. Members also need access to
-the app the item belongs to. Shared addresses are `/@handle/{kind}/:id`.
-Someone without access gets a not-found page, except for the
-[locked card](#locked-rows). There is no link-only audience: **Copy link**
-simply shares the address, and the person who opens it must still belong to
-the item's audience. Narrowing the audience, for example from Subscribers to
-Team only, removes subscriber access immediately. The creator, the owner, and
-admins of the area can change an item's audience. Images and files require a
-signed-in account and follow the same audience. Items of an app the owner has
-turned off cannot be opened by anyone until the app is back on.
-
-Aura chats are the only private content. A chat starts private to its
-author, who can share it with the team and make it private
-again. Per-person records (meal logs, check-ins, body metrics, focus
-sessions, and routine logs) belong to one person: members with the area can
-read them, and totals and trends are shown per person with a member
-selector, never summed across people.
-
-Each shared item has one address, the same one members use, so a copied link
-works for everyone. Members opening a meal plan or a meals
-day land on the Nutrition **Meals** week for that date.
-
-| Kind | Path |
-| --- | --- |
-| Project (metadata only) | `/@handle/projects/:id` |
-| Recipe | `/@handle/nutrition/recipes/:id` |
-| Meal plan | `/@handle/nutrition/plans/:id` |
-| Library item | `/@handle/library/:id` |
-| Library collection | `/@handle/library/collections/:id` |
-| Goal | `/@handle/goals/:id` |
-| Daily meals | `/@handle/nutrition/meals/:dateKey` |
-| Published note (`blog`, `research`, `report`) | `/@handle/notes/:id` |
-| Board | `/@handle/goals/boards/:id` |
-| Routine (habit, or training with its steps) | `/@handle/activities/routines/:id` |
-
-Finance, Activities metrics and sessions, Aura, inventory, shopping, tasks,
-and unpublished notes stay members-only. Sharing something with subscribers
-never shares the team-only items inside it. Notes reach subscribers only when
-they are blog, research, or report notes and are published. Routines reach
-subscribers only as habits (no logs, streaks, or assignees). Workouts shown to
-subscribers omit sessions and attachments. Boards list only goals the viewer
-may see.
-
-## Recently Deleted and multiple Studios
-
-An owner can move a created Studio to Recently Deleted. The personal Studio
-stays with the account: it cannot be deleted or transferred, and settings
-explains why.
-
-Deleting a created Studio moves it to Recently Deleted for 30 days, and
-`/@handle` stops working in the meantime. Recovery and permanent deletion
-depend on that window and on having no active subscriptions.
-
-You can belong to several Studios. Favorites are private to you and shared
-across your devices; the Studio switcher lists favorites first. Only active
-members can favorite a Studio; subscribers cannot. Recently Deleted retains the saved favorite, while a new
-membership starts unfavorited.
-
-Studio apps use `/@handle/<app>/...`. The side navigation stays visible inside Studios;
-its Studio identity opens the studio menu and its **Apps** group lists permitted apps that are on. The hero appears only
-on the public page.
-
-There is no public directory or search of Studios. A Studio's storefront is
-reached by its `/@handle` link only.
-
-## Undo after deleting
-
-Moving a Studio to Recently Deleted offers Undo from the confirmation toast. Permanent
-deletion, membership changes and access revocation cannot be undone from a toast.
-Permanent deletion removes the Studio's files and then its records.
-
-## Shared catalog pages
-
-Shared recipes, meal plans, library items, and collections load as pages of
-cards. Open a card to see its full detail, including meal slots, subitems, or
-collection contents. Use **Next page** when more cards are available and
-**First page** to go back to the start.
+- [Members and roles](/platform/members): invite people and decide what they can open
+- [Share with subscribers](/platform/sharing): what people outside the team can see
+- [Plans and billing](/platform/billing-plans): prices, add-ons, and canceling
+- [Undo and Recently Deleted](/platform/recently-deleted): get something back

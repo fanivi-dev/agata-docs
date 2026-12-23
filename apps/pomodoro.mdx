@@ -1,132 +1,90 @@
 ---
 title: "Focus"
-description: "Focus timers, list/detail, and full-screen focus mode."
+description: "Run focus timers with breaks, see where your time went, and set a target."
+icon: "timer"
 ---
 
-**Focus** (`/@handle/focus`) manages focus timers and sessions. Open it from **Workspace**, directly below **Notes**. It retains the Studio's app visibility and access rules.
+**Focus** times your work in sessions with breaks between them, and keeps a history of your focus time. Open it from **Apps** (`/@handle/focus`).
 
-## What it includes
+## Start focusing
 
-- Timer list as **cards** or **dense rows** inside one card that opens with a **Today** line (focus time, sessions, streak, and a meter for the days with focus in the last 7 days); while a session runs, a **Now** band under it shows the timer and phase, the time left, and Pause/Start, Skip, and Reset
-- Pin, archive, duplicate
-- One **primary** timer per studio (star in the timer menu); it sorts first and is what **Start focus** launches
-- **Start focus** starts the primary (or first pinned/listed) timer in place — the floating timer appears at the bottom-right without leaving the page; **Resume focus** appears only while a session is running or paused and opens that timer's detail
-- A **History** card under the timers: your focus by week, month, or year, its records, and the timers and tasks the time went to
-- A personal daily or weekly **focus target** with a meter on the Today line and on Today
-- Detail with ring, phases, cycles, and history grouped by day; each of your sessions can take a note and a 1–5 rating
-- Full-screen **focus mode** (Space / N / Esc shortcuts)
-- Sessions and daily stats
-- Quick capture and floating timer outside the app
+<Steps>
+  <Step title="Create a timer">
+    Select **New timer** and give it a name. It starts with 25 minutes of work, 5-minute breaks, and a 15-minute break after 4 sessions.
+  </Step>
+  <Step title="Select Start focus">
+    It runs your primary timer. To choose which one that is, use **Set as primary** in a timer's menu.
+  </Step>
+  <Step title="Keep working">
+    The timer floats in the corner as you move around Agata, and survives a reload.
+  </Step>
+</Steps>
 
-Focus mode shows the current cycle inside the timer ring, with no cycle bar in the footer. Use the rounded **Exit focus** button or Esc to return to the timer detail.
+You can pause, skip to the next phase, or reset. **Focus mode** on the timer's page fills the screen.
 
-With sound enabled, starting or resuming the countdown plays a short tone. Phase endings keep their existing sound cues.
+| Key | Action |
+| --- | --- |
+| `Space` | Start or pause |
+| `N` | Skip to the next phase |
+| `R` | Reset |
+| `Esc` | Leave focus mode |
 
-## Native mobile
+## Set up a timer
 
-The mobile app has timer lists and detail, timer creation and editing,
-pinning, primary selection, duplication, archive and restore, Recently Deleted,
-phase controls, session history, and a compact Today summary with the last
-seven days, streak, active days, and expandable daily bars. The running
-timer is kept on the device, and catches up when you return to the app.
-Sessions finished without a connection are saved later, once each.
-Mobile does not play phase sounds
-or send background notifications; those timer settings are labeled web-only.
+Work and breaks can last from 1 to 180 minutes, with up to 12 sessions per round. You can also choose:
 
-Starting a timer, or **Focus mode** on its detail, opens the session screen
-(`/focus/session`) in the Focus accent. It shows the linked task with
-**Change**, which opens the timer's edit form, a ring with the time left
-and when the phase ends, and the cycle ("Cycle 1 of 4"); **Minimize** leaves it running. **Pause** and
-**Resume** stop and continue the phase.
-**+5 min** adds five minutes to the current phase, and the logged planned time
-includes them. **End** ends a work phase with its real elapsed time and
-logs it as not completed; under a minute nothing is logged. When the break
-waits, the finished session shows the minutes it added to today. Below the
-ring are today's focus time and sessions, and the focus streak with the days
-left to its next milestone (7, 30 or 100 days). A session that brings the
-streak onto a milestone shows one reward notice that day.
+- **Project**: the project your time belongs to.
+- **Auto-start**: whether breaks and work begin by themselves. By default only breaks do.
+- **Sound**: a tone when a phase starts or ends.
+- **Notifications**: browser notifications, off until you turn them on and your browser allows them.
 
-Links to Focus, a timer, or Recently Deleted open in the app when you have
-access; the rest open on the web.
+A timer's menu also lets you pin, duplicate, or archive it.
 
-## List state and focus summary
+## What counts as a session
 
-The list keeps its scope (`?scope=pinned` or `?scope=archived`), search (`?q=`), and view in the URL. Reloading or sharing the URL preserves those choices; **Clear filters** removes scope and search together.
+A work phase that runs to its end counts as a session. If you skip or reset it after at least a minute, its time counts but it is not a session. Under a minute, nothing is saved.
 
-Search matches a timer's name, description, and the
-name of its linked task. Every word typed must start a word of the timer,
-ignoring case and accents. **Start focus** keeps using the primary timer.
+Open a timer to see its recent sessions. You can add a note and a rating from 1 to 5 to yours, or delete one recorded by mistake.
 
-Timer cards and rows open the timer's [own page](/getting-started/navigation#opening-items)
-(`/focus/:timerId`), with its controls and session history.
+## See where your time went
 
-**Archived** is a scope tab next to **All** and **Pinned**. It filters the
-list in place — the title, toolbar, and breadcrumb stay unchanged.
+**History**, below your timers, covers a **Week**, **Month**, or **Year**: total time, active days, your best day and week, and the timers and tasks you spent it on. The **Today** line shows today's focus and your streak. A streak continues through yesterday if you have not focused yet today.
 
-Archiving or restoring a timer from its menu shows a toast with **Undo**.
-
-The chevron at the end of the Today line opens the details: **Focus today**, **Last 7 days** (focus time and how many of those days had focus), **Sessions today**, **Streak**, and a bar per day for the last 7 days, with today highlighted. While the Now band is visible, Space plays or pauses, N skips, and R resets the running timer.
-
-The streak looks back up to 90 days and can continue through yesterday when today has no focus yet. If it reaches the start of that window, it reads **At least N days**. Dates use your account time zone. Each bar shows its date and focus time when you point at it or focus it with the keyboard.
-
-Totals count every recorded session of the viewer, whatever happens to its timer, including when filtering by project. Trashing a timer keeps its sessions in the totals, the streak, the records, and Today; deleting a timer permanently detaches its sessions, which keep the timer's name and still count — only the per-timer ranking in History lists live timers alone.
-
-**Sessions today** counts work phases that ran to their end, on the summary and on each timer. A phase cut short by skip, reset, or switching phase adds its time to focus totals but no session, and is recorded only after at least one minute; shorter attempts are discarded. Pausing records nothing; the phase is recorded when it ends or is cut short. A recorded phase counts in the Today line and the timer's stats right away, without a reload.
-
-To remove a session recorded by mistake, hover it in the timer's **Recent sessions** and choose the trash button (on touch screens it is always visible). Only the member who recorded a session can delete it, and only with delete access to Focus. The session leaves the list, the totals, and the streak at once; **Undo** in the toast brings it back with the same times and links.
-
-Each session you recorded has a note button next to its trash button. It opens **Session note**: a note (up to 2,000 characters) and a rating from 1 to 5, both optional and editable at any time after the session. The note and rating show under the session's row. When a timer has no sessions yet, its empty history offers **Start N min** (the timer's work length, 25 minutes by default), which starts the timer in one step.
-
-The running timer survives a reload.
-
-## History
-
-The **History** card under the timer list shows your focus for one calendar period. Pick **Week**, **Month** (the default), or **Year**; weeks start on Monday. The period lives in the URL so a shared link opens the same period. Week and month move with the shared date navigator; a year moves with the previous and next arrows. Future periods are not offered.
-
-- The line shows the period's focus time, completed sessions, and active days.
-- Week and month show a bar per day; a year shows a calendar heatmap with one cell per day, Monday-first, shaded by focus time against the period's best day.
-- Records: **Daily average** (per active day), **Best day**, **Best week** (Monday to Sunday, clipped to the period), and **Longest session** (one work phase).
-- **Timers** and **Tasks** rank where the time went (top five each). A timer opens its detail; so does a task. A task you can no longer see is listed without its title.
-
-An empty period offers **Start N min**, which starts the primary timer (or the first pinned or listed one). You can go back to any past period.
+Your totals include only your own sessions. They stay even if you delete the timer.
 
 ## Focus target
 
-**Focus target** in the list's ⋯ menu sets a personal target: **Daily** (up to 1,440 minutes) or **Weekly** (up to 10,080 minutes, Monday to Sunday). Only you see your target, and each member of a Studio sets their own. Once set, the Today line shows the target's progress and its meter follows the target instead of the days with focus; the line's details show the same progress bar. **Remove target** clears it. Today's Focus row shows the same target as a percentage and a progress bar. Targets are dated: a change or clear applies from the day it was made, and past days keep the target that was in force on them.
+Choose **⋯** > **Focus target** and set minutes per day or per week. Only you see it, and each member sets their own. Your progress shows here and in [Today](/workspace/today). A change applies from today; past days keep the target they had. You need edit access to Focus to set one.
 
-Setting a target needs write access to Focus. If a phase ended while the page was closed or in the background, it is recorded at its scheduled end, and a phase that starts by itself keeps the time that has passed since then.
+## Ask Aura
 
-## Routes
+Tell Aura "start 25 minutes on this task", "pause", or "five more minutes" and she controls your timer. She can also create timers, log a session you did elsewhere, add notes and ratings, set your target, and tell you how your week went.
 
-| Route | Use |
-| --- | --- |
-| `/focus` | Home (Today line, Now band while a session runs, the timer list, and History; `?view=list` persists rows; `?history=` and `?at=` pick the History period) |
-| `?settings=recently-deleted&list=focus` | Recently Deleted Timers. Sessions, project links, and archive state stay until restore; Delete removes a timer permanently after confirmation, and timers are purged automatically 30 days after deletion. A purged timer's sessions stay in focus history and totals under the timer's name; only its project links go with it |
-| `/focus/:timerId` | Timer detail · access to focus mode. Unknown id → soft “Timer not found” |
+If a timer is already running when she starts another, she saves the first one.
 
-## Tips
+## On your phone
 
-- The timer form asks for a name; everything else is a chip. Work, break, long break, and sessions show their values and open a number input. **Project** links a project, **Color** picks the timer color, **Auto-start** holds the auto-start breaks and work switches, **Sound** and **Notifications** turn on or off from a menu, and **Description** opens inline.
-- Browser notifications are off by default. Enabling them requests browser permission, and the saved choice appears when you edit the timer.
-- Works well with the tasks **focus** view.
-- The Studio owner can turn Focus off in Studio settings. While it is off, the app, its timers and floating timer, and the Focus actions in other apps are unavailable to everyone. Timers, sessions, and member access are kept and return when it is back on. Focus is its own access area, separate from Work; project [Focus periods](/workspace/projects#focus-periods) stay part of Work ([Available apps](/concepts/studios#available-apps)).
+The phone app runs its own timer and saves sessions you finish offline when you reconnect. **+5 min** extends a phase, and **End** finishes it early. It does not play sounds or send notifications when a phase ends.
 
-## Task attribution
+## Fine print
 
-When a work phase starts, its session records the timer's task and project links at that moment, so later link changes do not rewrite past sessions.
+<AccordionGroup>
+  <Accordion title="I closed the page while a timer was running">
+    The phase is recorded at the time it was due to end.
+  </Accordion>
+  <Accordion title="I moved a timer to another task or project">
+    Past sessions stay with the task and project they started with.
+  </Accordion>
+  <Accordion title="Why does my streak say At least?">
+    Agata looks back 90 days to work it out.
+  </Accordion>
+  <Accordion title="Is this the same as a project's Focus period?">
+    No. A [Focus period](/workspace/boards#focus-periods) groups a project's tasks by dates. It is not a timer.
+  </Accordion>
+</AccordionGroup>
 
-## Aura
+## Related
 
-Aura can read paginated timer configuration and recorded-session history
-(with each session's note and rating), the focus summary for a rolling range
-or one calendar week, month, or year with its records and your target (the one in force on the window's last day, or today for the current window),
-create timer presets, change saved settings, record a session that has
-already ended, and add or change a session's note and rating. Setting the
-focus target stays in the app. More than ten requested writes require approval. Aura does not
-start, pause, resume, or control a live timer; use the app's **Start focus**
-and focus-mode controls for that.
-
-## Undo after deleting
-
-Deleting a timer offers Undo. Undo does not restart timing or make the timer
-primary again.
+- [Tasks](/workspace/tasks): choose what to focus on.
+- [Goals](/apps/goals): count focus hours toward a goal.
+- [Keyboard shortcuts](/workspace/keyboard-shortcuts): the rest of the shortcuts.

@@ -1,117 +1,71 @@
 ---
 title: "Calendar"
-description: "The Calendar tab of Today: month agenda, sources, reminders, and reminder emails."
+description: "See everything with a date in one month, from tasks and payments to meals and reminders."
+icon: "calendar"
 ---
 
-The **calendar** is the **Calendar** tab of [Today](/workspace/today) (`/@handle/today/calendar`) and the Studio's timeline. Active items with scheduling, due, start, target, availability, expiry, meal-plan, or recurring-payment dates appear automatically, and so do your scheduled activities. Its own reminders can still be created directly, and email delivery is always optional.
+**Calendar** gathers everything with a date in your Studio into one month. You do not need to copy anything here: a task with a due date or a recurring payment appears by itself. Open it from the **Calendar** tab of Today (`/@handle/today/calendar`).
 
-In the native mobile app, Calendar provides month and day navigation and an
-agenda filtered to sources the active Studio can read. You can schedule an
-open task, complete a reminder occurrence, edit a reminder's date range,
-time, recurrence, notes, email notices and assignees, and restore deleted
-reminders. Emails shows upcoming and sent reminder emails, with a notice when
-the returned list is partial. Email rows include only source apps the viewer
-can read. Calendar reminder emails open the native reminder detail; emails for
-other sources open the owning web route. The native Recently deleted screen
-can permanently delete reminders for Studio roles with purge access; the
-action asks for confirmation.
+## Read the month
 
-A task due in the period stays on its due day after you complete it, marked done, so a day's done count includes it; canceled tasks leave the agenda. Historical dates do not become agenda items: completed transactions, routine logs, meal logs, check-ins, metrics, Focus sessions, and creation/update timestamps stay in their owning apps.
+Each day shows up to three items, with your activities last. **+N** opens the rest. Past days and today also show how much of the day is done.
 
-Active scheduled activities (training, habits, and time blocks) appear automatically on every day they fall on, each with the icon of its kind: a dumbbell for Training, a check for Habit, and a clock for Time block. Archived routines stay out of the agenda.
+Select a day to see its full list beside the month. From there you can mark habits, trainings, and reminders as done, open an item, or open that day in [Today](/workspace/today). A week number opens that week in [Week](/workspace/week).
 
-## What you can do
+Finished tasks stay on their due day, marked done. Canceled tasks disappear.
 
-- Calendar has one **Month** view. The selected day is kept in `date=YYYY-MM-DD` (with `year` and `month`), so links reopen at the same day. The month grid starts on Monday, same as date pickers, Week, and Nutrition
-- Calendar uses the [shared toolbar](/workspace/today#shared-toolbar) of Today and Week: the date navigator with the month (for example "October 2026 · This month"), **‹**, **›**, and **This month** when you are on another month (it also selects today), whose picker is a month grid; then **Apps**, **More actions** (**Emails** and **Recently deleted**), and **Add**, which opens the [New reminder dialog](/workspace/today#add) for the selected day
-- Calendar shortcuts (outside inputs): **T** today, **C** opens the shared palette with Reminder selected; **N** opens the New reminder dialog for the selected day; **D** and **W** open Today and Week. See [Keyboard shortcuts](/workspace/keyboard-shortcuts#this-page)
-- Calendar always fills the available width; unlike other pages it has no maximum width
-- The filter bar sits above the month grid and day panel, which share a bordered frame. The panel sits to the right from 80rem and below the grid on narrower screens. **Emails** keeps its toolbar above its list
-- In the month grid, today's date sits in an accent pill, and the selected day has a neutral fill and accent outline. The weekday header and the ISO week number of the current week use the accent. A narrow first column shows the ISO week number and opens that week in [Week](/workspace/today#week). Each day shows up to three titles with an icon and time: first what happens only that day (tasks, reminders, payments, goals), then its activities, training before habits and habits before time blocks. The rest are behind **+N**, which screen readers announce as the full count. An activity shows the icon of its kind, and hovering it names the kind. Finished items keep their icon with a muted, struck-through title. Meals do not repeat as titles in every cell. Past days and today show a small progress ring for the day's done/total; a day where everything is done shows a check instead. Hovering the ring lists each domain's done/total, and screen readers read the same summary with the day. Upcoming days show no ring. The first day of a month shows its short month name. Existing phone cells show the date and one dot per app. Days outside the month show only their item count. On shorter desktop windows, the month rows scroll under the weekday header instead of compressing and cutting off the cell content.
-- The day panel shows the selected day: **Today** or the weekday, the date, a done/total indicator per domain (Activities, Meals, Tasks, Payments, Calendar, and any other app with items that day), a segmented meter with one segment per item that fills in the domain's color when done, and a summary such as “2 of 7 done · 5 left today”. All-day events come first, then timed ones. On the current day, items finished before now collapse into a **done earlier** row that you can expand, and the now line shows the time. Each row shows its time, source color, title, and source; an activity shows its kind (**Training**, **Habit**, or **Time block**) as its source. Training, habits, and reminders can be marked done from the row; a time block counts as done once its end time passes, and a skipped activity says **Skipped today**. The arrow opens that day in Today.
-- Open **Recently Deleted Reminders** from **More actions** in the Calendar toolbar or the ellipsis menu of the Emails toolbar. Restore keeps the same reminder; Delete removes it permanently after confirmation. Rows show when each reminder was deleted and when it will be permanently deleted — reminders are purged automatically 30 days after deletion
-- Open **Emails** from **More actions** in the Calendar toolbar (`/today/calendar/emails`): **Upcoming emails** (pending future sends, with send day and time) and **Sent emails**, which shows the 100 most recent email reminders (`?tab=sent`). Use the breadcrumb to return to Calendar
-- Filter the agenda by domain with **Apps** in the toolbar: Tasks, Finance, Nutrition, Activities, Calendar, Projects, Goals, and Library. Finance groups payments, income, transfers, debts, and savings; Nutrition groups meal plans, shopping lists, and expiry dates. There are no separate event-type filters. Counts describe each domain in the displayed period. Each domain is a checkbox in the **Apps** menu, and at least one domain stays shown.
-- Create, edit, and delete calendar **reminders** (one day or several; with or without a set time; assignment to members; email goes to assignees, or to the creator if none)
-- Use an inclusive date range for several days (e.g. vacation Monday to Friday); they appear on each day of the range. Email is anchored to the first day, or to each day if you enable **Email each day**
-- In the month grid, **+N** opens a popover with the day's other items
-- Select an event in the month grid or a row in **Emails** to open it the same way as a day panel row
-- Navigate from ⌘K or the Studio sidebar
+## Add a reminder
 
-Assignment follows the [single-member Studio rule](/concepts/studios#assignment-in-a-single-member-studio): new records default to the sole eligible member, while assignment controls stay hidden. Existing records keep their assignments.
+Select a day, then **Add**, or press <kbd>N</kbd>. Reminders are the only items you create in Calendar. They can last one day or several, have a time, repeat, and send email. See [Reminders](/workspace/reminders).
 
-## Shared sources
+## What appears
 
-Calendar, [Today, and Week](/workspace/today) use the same operational agenda and domain filters. Your Apps selection is shared across these tabs for the current Studio. Hiding Finance hides all its occurrences wherever you view that Studio; another Studio keeps its own selection. Counts reflect the period shown in each tab, so a day and a month can have different totals.
+| From | What shows on the calendar |
+| --- | --- |
+| Tasks | Due dates and task reminders |
+| Activities | Scheduled trainings, habits, and time blocks, each named by its kind |
+| Projects | Deadlines |
+| Goals | Start and target dates |
+| Finance | Recurring payments, income, and transfers; debts; savings targets |
+| Nutrition | Planned meals, dated shopping lists, and expiry dates |
+| Library | Dates when an item becomes available |
+| Calendar | Your reminders |
 
-Today and Week keep the Calendar agenda's dates and times, including the times assigned to meal-plan slots. Every domain uses its app icon and color in Apps, agenda rows, Week source labels, and Calendar. Training, habits, and time blocks share one **Activities** filter with the flame icon, and each activity shows the icon of its own kind. Month cells show up to three titles and, on past days and today, a progress ring whose hover lists each domain's done/total; the day panel shows the per-domain indicators for the selected day. Projects and Library retain their own indicators. The selected day uses a neutral background with an accent outline so domain colors remain recognizable. Activity rows name their kind. Item details retain their specific actions, while Apps controls their owning domain.
+To change an item that is not a reminder, select it and edit it in its own app.
 
-Sources from an app the Studio owner turned off (Finance, Nutrition, Goals, and Library) are different from an Apps filter choice: the owner's setting removes their occurrences from the agenda and Emails for every member, and their reminder emails stop. They return, with no catch-up for the time the app was off, when the app is turned back on ([Available apps](/concepts/studios#available-apps)).
+What already happened does not appear: past transactions, logged meals, check-ins, and focus sessions stay in their apps.
 
-## Sources on the agenda
+## Show only some apps
 
-| Source | Origin | Editable here |
-| --- | --- | --- |
-| Reminder | Calendar reminders (one timed day, or several full days) | Yes |
-| Task reminder | Tasks with a reminder | No — open in Tasks |
-| Task due | Open tasks with a due date | No — open in Tasks |
-| Training, Habit, or Time block | Active scheduled activities, one per day they fall on | No — open in Activities |
-| Project | Projects with a deadline | No |
-| Goal | Goals with a start or target date | No |
-| Library | Items with an availability date | No |
-| Shopping list | Shopping lists with a date | No |
-| Meal plan | Nutrition meal plan slots | No |
-| Expires | Pantry items with an expiry date | No |
-| Payment | Active Finance recurring **expense** rules | No |
-| Income | Active Finance recurring **income** rules | No |
-| Transfer | Active Finance recurring **transfer** rules | No |
-| Debt | Finance debts (payment day and payoff) | No |
-| Savings | Savings goals with a target date | No |
+**Apps** hides or shows each app. At least one stays on, and the choice also applies to Today and Week in this Studio.
 
-The Tasks calendar panel still shows density by due date; those same deliveries also appear here as the **Task due** source.
+If the Studio owner turned an app off, its items leave the calendar for everyone and its reminder emails stop. They return when the app is turned back on, without catching up on missed emails. See [Available apps](/concepts/studios#available-apps).
 
-## Routes
+## See scheduled and sent emails
 
-```txt
-/@handle/today/calendar
-/@handle/now?settings=recently-deleted&list=reminders
-/@handle/today/calendar/emails
-```
+Open **More actions** (**⋯**) > **Emails**. **Upcoming** lists the reminder emails still to be sent, with their day and time. **Sent** shows the 100 most recent.
 
-Each event keeps the color of the app it comes from.
+## Good to know
+
+<AccordionGroup>
+  <Accordion title="How do I recover a deleted reminder?">
+    Open **More actions** (**⋯**) > **Recently deleted reminders**. Reminders stay there for 30 days. If the reminder's email time has already passed, that email is not sent. See [Undo and Recently Deleted](/platform/recently-deleted).
+  </Accordion>
+  <Accordion title="Why does Calendar say data is unavailable?">
+    The month could not load, or it has too many items to show in full. Agata says so instead of showing incomplete totals. Try again, or hide some apps.
+  </Accordion>
+  <Accordion title="Can the week start on Sunday?">
+    No. Weeks start on Monday.
+  </Accordion>
+</AccordionGroup>
+
+## On your phone
+
+Calendar has three layouts: **Agenda**, **3 days**, and **Month**. **Sources** does the job of **Apps**. In the phone app, items in **3 days** open but cannot be marked done there; use another layout for that.
 
 ## Related
 
-- [Reminders](/workspace/reminders)
-- [Tasks](/workspace/tasks)
-- [Projects](/workspace/projects)
-- [Goals](/apps/goals)
-- [Finance](/apps/finance)
-- [Nutrition](/apps/nutrition)
-
-## Undo after deleting
-
-Deleting a calendar reminder offers Undo, which restores the same reminder. A
-reminder time that has already passed is not replayed.
-
-## Navigation feedback
-
-Month and date selections respond immediately. A month you have not opened yet
-shows placeholders while it loads. Changing month keeps the selected day,
-moved to the last day of the month when needed.
-
-Opening Emails shows the toolbar at once and loads the email list. The
-Upcoming and Sent tabs load together.
-
-## Updates after saving
-
-Saving a reminder refreshes the calendar and keeps the selected date and
-source filters.
-
-## Unavailable calendar data
-
-If a new month cannot load, Calendar says so and offers a retry instead of
-showing an empty month. The toolbar remains available to select another
-period.
-
-If a source has too many events for the period, Calendar and Today say the data is unavailable rather than showing incomplete totals. Choose fewer sources or a shorter period. Emails keeps the reminders it could load and says when the list is partial.
+- [Reminders](/workspace/reminders): every option, including email
+- [Today](/workspace/today): one day in detail
+- [Plan your week](/workspace/week): move work between days
+- [Recurring rules](/apps/finance/recurring): where payments and income come from

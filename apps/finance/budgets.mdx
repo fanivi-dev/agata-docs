@@ -1,0 +1,82 @@
+---
+title: "Budgets"
+description: "Set spending limits by category and period, see what is safe to spend, and get warned before you go over."
+icon: "chart-pie"
+---
+
+A budget caps what you spend in a period, for one category or for everything. Open **Budgets** in [Finance](/apps/finance) to see how much is left and which limits need attention.
+
+## Create a budget
+
+<Steps>
+  <Step title="Choose how it repeats">
+    Select **New budget** and pick **Monthly**, **Quarterly**, or **Yearly**. **Custom** is one limit between two dates.
+  </Step>
+  <Step title="Choose what it covers">
+    Pick a category, or leave it empty to cover **All expenses**.
+  </Step>
+  <Step title="Set the limit and the warning">
+    Enter the amount and a name. **Warn me at** is 80% unless you change it to 70%, 90%, or 100%.
+  </Step>
+</Steps>
+
+There is one budget per category and currency. If you create another for the same pair, it updates the one you have.
+
+## What counts toward a budget
+
+A budget counts every paid and pending expense in its period with the same category and currency. That includes debt payments and expenses from archived accounts. It leaves out income, transfers, and movements that are still **Scheduled**. Periods follow your time zone.
+
+## Read the status
+
+| Status | What it means |
+| --- | --- |
+| **Near limit** | Paid and pending spending reached your warning level |
+| **Pending fills the limit** | You reach the limit once pending expenses are paid |
+| **Limit reached** | Paid spending equals the limit |
+| **Over budget** | Paid spending is above the limit |
+
+Use the **Needs attention**, **On track**, and **No spend** filters to narrow the list. A custom budget appears only in the months its dates cover.
+
+Open a budget to see what is left, how much you can safely spend each day (today included), which costs are fixed or flexible, and its last six periods.
+
+## Read the month overview
+
+The overview adds up your **monthly** budgets only. If you have a monthly **All expenses** budget, it uses that one alone, so nothing is counted twice.
+
+The projection for the end of the month starts on day 7, when there is enough spending to read a pace. Fixed recurring costs, such as rent, count once and don't raise the pace.
+
+## Change a budget
+
+A new amount applies from the current period onward; past periods keep the amount they had. Changing **Repeats** starts over and discards the earlier amounts.
+
+Deleting a budget doesn't touch your transactions, and you can [restore it](/platform/recently-deleted). Monthly budgets can suggest an amount from your past months.
+
+## Get an email alert
+
+Turn on **Also email me** in the budget. It is off by default. You get at most two emails per budget and period:
+
+- a warning when paid and pending spending reaches your warning level
+- an alert when paid spending goes over the limit
+
+If you go over before a warning is sent, you get only the second one.
+
+<AccordionGroup>
+  <Accordion title="Who gets the email?">
+    Only the person who created the budget, while they still have access to Finance.
+  </Accordion>
+  <Accordion title="Why didn't I get one?">
+    Agata checks when you, the budget's creator, change an expense or the budget on the web. A change by another member, by Aura, or in the phone app doesn't send an email by itself; your next change on the web does the check.
+
+    Only the current period counts, so an expense dated in another period sends nothing. The email is also skipped if spending drops back before it goes out.
+  </Accordion>
+</AccordionGroup>
+
+## On your phone
+
+You can create, edit, and delete budgets and see what is paid and pending in each.
+
+## Related
+
+- [Transactions](/apps/finance/transactions): the expenses your budgets read
+- [Accounts and categories](/apps/finance/accounts#organize-with-categories): set up the categories you want to cap
+- [Forecast](/apps/finance/forecast): look further ahead than this period

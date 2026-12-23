@@ -1,73 +1,84 @@
 ---
-title: "Accounts and access"
-description: "Create an account, sign in, recover your password, manage security, and delete your account."
+title: "Sign-in and security"
+description: "Sign in, reset your password, use Google, manage your account and sessions, or delete your account."
+icon: "shield-check"
 ---
 
-## Sign in and sign up
+You can sign in to Agata with an email and password, or with Google. After that,
+manage your account from **Account**, in the menu at the foot of the side
+navigation.
 
-You can use an email and password, or Google.
+## Create an account
 
-| Address | Use |
-| --- | --- |
-| `/sign-in` | Sign in |
-| `/sign-up` | Create an account |
-| `/forgot-password` | Ask for a link to reset your password |
-
-With an email and password, open the link Agata emails you before signing in for
-the first time. Use the same browser where you created the account.
-
-After signing in, Agata opens your personal Studio, which is created with your
-account. If you came from a link, it takes you there instead.
+Go to `/sign-up`. With an email and password, open the link Agata emails you
+before signing in for the first time, in the same browser where you signed up.
 
 Passwords need at least **10 characters**, with a **letter** and a **number or
 symbol**.
 
+Your personal Studio is created with your account and opens after you sign in.
+If you came from a link, that page opens instead.
+
 ## Reset your password
 
-Use **Forgot password?** The link in the email works for **10 minutes**.
-Changing your password this way signs you out everywhere else.
+On the sign-in page, use **Forgot password?**. The link in the email works for
+**10 minutes**. Changing your password this way signs you out everywhere else.
 
 ## Use Google with an account you already have
 
-If your Google email matches your Agata account and that email is verified,
-Google opens the same account. If it is not verified yet, Agata does not join
-them, to protect the account:
+If your Google email matches your account and that email is verified, Google
+opens the same account.
 
-1. Sign in with your email and password.
-2. Verify your email if asked.
-3. Sign in with Google again.
+If the email is not verified yet, Agata keeps them apart to protect the account:
 
-If you did not create that password or do not know it, use **Forgot password?**
-first. Do not verify an account whose password someone else may know.
+<Steps>
+  <Step title="Sign in with your password">
+    Use the email and password of your Agata account.
+  </Step>
+  <Step title="Verify your email">
+    Open the link in the email if Agata asks for it.
+  </Step>
+  <Step title="Sign in with Google">
+    Google now opens your account.
+  </Step>
+</Steps>
 
-## Your account
+<Warning>
+  If you did not create that password or do not know it, use **Forgot password?**
+  first. Do not verify an account whose password someone else may know.
+</Warning>
 
-Open **Account** from the menu at the foot of the side navigation, or press
-**⌘,** / **Ctrl+,** for **Preferences**.
+## Change your account settings
 
 | Section | What you can change |
 | --- | --- |
 | **Personal details** | Photo, display name, and `@username` |
-| **Security** | Password, other sessions, connected agents, and deleting the account |
-| **Preferences** | Theme, language, and time zone |
+| **Security** | Password, sessions, connected agents, and deleting the account |
+| **Preferences** | Theme, [language, and time zone](/concepts/locale-and-i18n), and points and badges |
 | **Connections** | [People you know](/platform/connections) in Agata |
 
-Changing your name or username does not change your Studio's address.
+Photos can be up to 2 MB. A username has 3 to 30 lowercase letters, numbers, or
+underscores. Changing your name or username does not change your Studio's address.
 
-## Security
+You cannot change your email yourself. Use **Contact support to change it** in
+**Personal details**.
+
+## Keep your account safe
+
+In **Account** > **Security**:
 
 - **Change password** needs the current one, signs out your other sessions, and
   sends you an email.
 - **Sign out other sessions** signs out every device, this one included.
-- **Connected agents** lists the assistants you have [connected](/platform/mcp-server)
+- **Connected agents** lists the assistants you [connected](/platform/mcp-server),
   and lets you revoke them.
-- There is no second factor yet, and you cannot change your email yourself:
-  **Contact support to change it** is in **Personal details**.
+
+Agata does not have two-factor authentication yet.
 
 ## Delete your account
 
-**Account** > **Security** > **Delete account** deletes it for good after you
-type `DELETE`.
+Go to **Account** > **Security** > **Delete account** and type `DELETE`. It cannot
+be undone.
 
 - **Removed:** your sign-in, photo, chats with Aura and her memory, connections,
   notifications, preferences, and every Studio you own with its files.
@@ -75,9 +86,20 @@ type `DELETE`.
   **Deleted user**.
 - **Kept for legal reasons:** billing records.
 
-Before deleting it:
+Agata lets you delete it only if:
 
-- You must have signed in within the last 15 minutes.
-- No Studio you own can have other members. Transfer it or remove them first.
-- You cannot have an active plan or membership. A canceled one counts until its
-  period ends.
+- You signed in within the last 15 minutes.
+- No Studio you own has other members. Remove them first.
+- You have no active plan or membership. A canceled one counts until its period
+  ends.
+
+## On your phone
+
+**Account** has your preferences, theme, help, and **Sign out**. Personal
+details, security, and connections open on the web.
+
+## Related
+
+- [Language and time zone](/concepts/locale-and-i18n): change how dates look
+- [Studios](/concepts/studios): what happens in the Studios you own
+- [Common questions](/getting-started/faq): quick answers

@@ -1,65 +1,67 @@
 ---
-title: "Product model"
-description: "How Agata is composed: studios, members, apps, and data."
+title: "How Agata fits together"
+sidebarTitle: "How it fits together"
+description: "The pieces of Agata: your account, Studios, members, subscribers, apps, and Aura."
+icon: "layers"
 ---
 
-Agata is not a single screen: it is a **studio** with several
-apps that share identity, membership, and shell. A Studio reaches its
-members, who run it, and, for a created Studio that sells, paying
-subscribers, who see only the rows shared with their tier.
+Everything you do in Agata happens inside a **Studio**. Your account opens
+Studios, each Studio holds content in its apps, and people reach that content as
+members or subscribers.
 
-## Layers
+## The pieces
 
-```mermaid
-flowchart TD
-  U[User] --> P[Studio]
-  P --> T[Members]
-  P --> S[Subscribers]
-  P --> D[Today]
-  P --> W[Work]
-  P --> A[Domain apps]
-```
-
-| Layer | What it decides |
+| Piece | What it is |
 | --- | --- |
-| **User** | Login, preferences, locale, and direct ownership of Studios. |
-| **Studio** | Identity (`handle`), owned by exactly one user account; personal (members only) or created (members and subscribers). |
-| **Members** | Invited collaborators, seats, and access per area. Billing belongs to the Studio. |
-| **Subscriber** | Paid audience of a created Studio. Sees what is shared with subscribers and its tier reaches, never Team only items. Not a seat. |
-| **App** | Which domain screens and data you use. The owner can turn the optional apps off for everyone ([Available apps](/concepts/studios#available-apps)). |
+| **Account** | You: sign-in, language, preferences, and the Studios you own |
+| **Studio** | A space with its own content, people, plan, and AI credits |
+| **Members** | People who run the Studio with you, each with a role |
+| **Subscribers** | People who pay to see what a Studio shares |
+| **Apps** | The parts of a Studio, such as Work, Finance, or Notes |
+| **Aura** | The AI agent that works in every Studio with your own access |
 
-## Studio apps
+## Your account and your Studios
 
-| App | Always on | Notes |
+You get a personal Studio when you sign up, and you can create more. A Studio
+has one owner. You can also be a member of Studios that other people own.
+
+Content stays in its Studio. A task in one does not appear in another, and each
+has its own [plan](/platform/billing-plans). See [Studios](/concepts/studios).
+
+## Members and subscribers
+
+They are two different things:
+
+| | Member | Subscriber |
 | --- | --- | --- |
-| Work | **Yes** | Projects, Tasks, and Tags; cannot be turned off |
-| Aura | **Yes** | Cannot be turned off |
-| Notes | | Members need access to it; the owner cannot turn it off |
-| Goals, Finance, Library, Classes, Nutrition, Focus | | The owner can turn each off |
+| Why they are there | To work with you | To see what you share |
+| How they arrive | Your invitation | Your [storefront](/platform/sharing#storefront) |
+| What they see | Every item in the areas you give them | Only items shared with their tier |
+| Can they edit | Yes, if their role allows it | No |
+| Takes a member place | Yes | No |
 
-**Always-on** here means the app never needs a member app grant. Today and
-Routines are granted per section and cannot be turned off either. The
-owner-controlled switch is separate and sits above permissions: an app turned
-off in Studio settings is unavailable to every role.
+Only Studios you create can have subscribers. A personal Studio can have
+members, but not subscribers.
 
-## Personal and created Studios
+## Apps
 
-| | Personal | Created |
-| --- | --- | --- |
-| How many | One per account, created at sign-up | Any number, from **New studio** |
-| Plan | Free or Pro | Pro from the first confirmed payment |
-| Membership | Owner plus invited members within capacity | Roles + invitations |
-| Audience | Members only; non-members get a not-found page | Members, plus subscribers while it sells ([storefront](/concepts/studios#storefront)) |
-| Lifecycle | Goes with the account; cannot be deleted or transferred | Pending until paid, paused when Pro ends, can be deleted or handed off |
-| Optional apps | The owner turns Finance, Nutrition, Library, Goals, Classes, and Focus on or off for everyone | Same |
+Now, Today, Work, Notes, Activities, and Aura are part of every Studio. Finance,
+Nutrition, Library, Goals, Classes, and Focus are optional, and the owner can
+[turn each one off](/concepts/studios#available-apps) for everyone.
 
-## Limits
+Apps share the same content. A task from Work appears in Today, and a goal can
+link to a routine. Each member can have access to some areas and not to others.
 
-Free covers only the personal Studio; every created Studio requires its own confirmed Pro payment and pauses if coverage ends. Member capacity, AI credits, and storage depend on each Studio plan. See [Billing](/platform/billing-plans).
+## Common mix-ups
 
-## What the model is not
+- You cannot use Agata without a Studio. You always have your personal one.
+- Studios have no public or private setting. What people outside the team see
+  depends on what you share.
+- There is no directory of Studios and no way to follow one for free.
 
-- There is no useful “account without a studio” for the product: you always operate in a studio.
-- Apps are not separate SaaS products: they share your account and Studio.
-- A subscriber is not a team member. The storefront is not the studio shell.
-- There is no follow relationship, no Public/Private Studio setting, and no public directory of Studios.
+## Related
+
+- [Members and roles](/platform/members): who can do what
+- [Share with subscribers](/platform/sharing): open items to people who pay
+- [All apps](/apps/overview): what each app is for
+- [Glossary](/concepts/glossary): the words Agata uses

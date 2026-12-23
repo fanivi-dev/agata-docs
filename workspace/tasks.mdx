@@ -1,336 +1,136 @@
 ---
 title: "Tasks"
-description: "The Tasks tab (My tasks): list views, task details, subtasks, templates, and must-dos."
+description: "Create tasks, give them a day, break them into subtasks, and keep the ones that cannot slip in sight."
+icon: "circle-check"
 ---
 
-**My tasks** is the **Tasks** tab of **Work** (`/@handle/tasks`), between **Projects** and **Tags**. It lists tasks across every [project](/workspace/projects), with the scopes **All** (default), **Mine**, **Due today**, **Overdue**, and **Favorites**.
-Projects are the Work entry point; the Studio page is `/@handle` and the **agent chat** lives at `/@handle/chat`.
+A task is one thing to do. Every task lives in a [project](/workspace/projects),
+and the **Tasks** tab of **Work** (`/@handle/tasks`) shows the tasks of all your
+projects together. To change how that list looks, see
+[Task views and templates](/workspace/task-lists).
 
-## What you can do
+## Create a task
 
-- View the task list as a **Grid** of cards, a **List**, or a **Kanban** board grouped by status or priority
-- Filter the list by one or more assigned studio members
-- Open task details in a large centered dialog while keeping the list behind it
-- Enter **selection mode** from the list toolbar (select control, or shortcut `X`) for bulk changes
-- Assign project, tags, dates, and reminders
-- **Assign** the task to one or more studio members and see who created it
-- Write the body in the **rich-text editor**
-- Capture tasks on the fly (**C** opens the palette with Task selected)
-- Save a root task as a reusable **template** and create new tasks from it
-- Optionally put a root task in a project [epic](/workspace/projects#epics) or [Focus period](/workspace/projects#focus-periods)
-- Mark a dated task as a **must-do** so it stays in Notifications on and after its due day
-- See list and Studio shortcuts with **?** — [Keyboard shortcuts](/workspace/keyboard-shortcuts)
+<Steps>
+<Step title="Open the form">
+Select **Create task**, or press **C** on the Tasks tab. You can also tell Aura
+what you need to do.
+</Step>
+<Step title="Write a name">
+It is the only thing you have to fill in. The task goes to **General** unless
+you pick another project in the title of the form.
+</Step>
+<Step title="Add details if they help">
+Due date, priority, reminder, tags, status, and **Keep visible** are one click
+each. **Epic** and **Focus period** appear when the project has open ones.
+</Step>
+<Step title="Select Create task">
+Turn on **Create more** first to keep the form open for the next one.
+</Step>
+</Steps>
 
-Assignment follows the [single-member Studio rule](/concepts/studios#assignment-in-a-single-member-studio): new records default to the sole eligible member, while assignment controls stay hidden. Existing records keep their assignments.
+## Work on a task
 
-Task details include the saved rich-text body in the initial page content.
-Editing becomes available when the editor is ready.
+Select a task to open its own page. There you can edit:
 
-## List navigation
+- its status: to do, in progress, done, or canceled
+- its priority: low, medium, or high
+- the due date, the reminder, and the people it is assigned to
+- the description, videos, subtasks, and comments
 
-View, grouping, and selection-mode controls respond immediately and keep your
-page and selection. Changing the scope, sort, date, search, or filters loads
-the matching tasks; the toolbar stays usable while they load.
+**All properties** shows the rest: project, epic, Focus period, tags, and
+reminder. A task can have up to 5 [tags](/workspace/tags).
 
-Changing the dataset clears bulk selections and the range-selection anchor,
-including when the requested dataset is still loading. Keyboard record actions
-wait for matching results. Scope tabs remain real links, preserving modified
-clicks and opening in a new tab. Calendar counts from an older filter are not
-shown under a newly requested filter. Numbered pagination selects the requested
-page immediately and stays usable while matching rows load.
+In the description, type `/` to insert a heading, checklist, table, or image, or
+select text to format it. Everyone's edits merge as they type, including Aura's.
+See the [editor shortcuts](/workspace/keyboard-shortcuts#rich-text-editor).
 
-## List views and filters
+## Plan when to do it
 
-In the list, **status** and **priority** show as read-only badges. Clicking the card (or the row title) opens its details in a large centered dialog; the favorite star remains a quick action (visible on hover, or always if the task is already a favorite). Property changes happen on the task **detail** or, for several at once, in **selection mode** (sticky bottom bar: status, priority, project, date, delete). In selection mode, **Shift+click** selects ranges.
+Give a task a **due date** and it appears in [Today](/workspace/today), your
+[week](/workspace/week), and the [Calendar](/workspace/calendar). Once the date
+passes, it shows as **Overdue**.
 
-Rows/cards with a past due date show an **Overdue** badge.
+To put a task off, open its **⋯** menu and choose **Snooze**: **Tomorrow**,
+**Next Monday**, or **Next week**.
 
-**Display** holds the layout (**Grid**, **List**, or **Kanban**), **Sort by** **Due date** (ascending by default: past dates first, then today and upcoming dates; descending puts the latest dates first; undated tasks come last either way), and **Group by** (none, project, or status) for the **Grid** and **List** views. On **Kanban**, **Columns by** (status or priority) and **Show columns** take the place of **Group by**. A dot on **Display** marks a changed view, and **Reset** restores Grid, ascending due date, no grouping, status columns, and every column in one step without touching filters or search. If there are no assignees, no label is shown and no empty space is reserved on any surface.
-
-The **Grid** view gives every card a fixed 10.5rem height and shows up to
-three rows when four columns fit — 12 tasks per page. The page scrolls when
-the grid is taller than the screen.
-Grid cards use 15px titles and 13px footer text with comfortable spacing.
-The title stays at the top. Status and priority sit under it as icons; each
-name is in a tooltip. The status circle is an outline for To do, half filled
-for In progress, filled for Done, and an outline struck by a slash for Canceled. That
-same circle is used wherever a task status is shown. The
-subtask progress ring sits on that same line, and assignee avatars sit at the
-end of it. Tags share the next line with one
-parent task, epic, or Focus period, also shown as an icon whose tooltip names
-it. The status circle and the priority bars open their pickers, and the
-subtask ring opens the same checklist as a project card. The footer holds the
-due date, which opens a calendar, and the project name, which links to that
-project's tasks.
-On smaller screens the grid scrolls rather than shrinking cards below their
-column minimum. Numbered pagination remains available below the grid.
-
-The **Kanban** view places tasks in status columns, or in priority columns
-(**Low**, **Medium**, **High**) when **Columns by** is set to priority; the
-choice stays in the page URL. **Show columns** hides columns
-you do not use; at least one stays visible. Hidden columns are the same saved
-preference as the project board, so they follow you across devices. The
-**Assignees** filter accepts one or more studio members and shows tasks
-assigned to **any** selected person. It also narrows calendar counts and the
-selected-day task list. Drag tasks between columns to change their status or
-priority, or reorder them within a column. Use the `+` in a column header to
-open the task form with that status or priority already selected.
-
-The **list** view keeps the title, tag, due date, subtask progress, project, status, and assignees on one line. Titles use a compact 12rem maximum width and show an ellipsis when they overflow; hover over a title to read its full text.
-
-The list scrolls with the rest of the page, with pagination below it.
-
-On narrow screens, status, priority, and project stay visible below the task
-title. Collection scopes scroll horizontally and toolbar actions wrap to stay
-reachable.
-
-Studio content is visible to every member with the area. Collaboration is based on **who created** each item and **who is assigned** (tasks and calendar reminders) or **who owns it** (routines), not on private rows.
-
-On task detail, the **more properties** toggle sits alongside status, priority,
-due date, and assignees. It shows or hides tags, project, epic, Focus period,
-and reminder below without a separate disclosure row or chevron. Secondary
-properties use labeled rows so they are easy to identify. The epic and Focus
-period rows appear on root tasks in a project and list the project's open
-items; a closed selection stays visible and read-only.
-
-## Creating a task
-
-**Create task** opens a compact **New task** dialog, or a bottom sheet on
-phones, whose title ends in a project picker: **New task in General**. **Name**
-is the only labeled field. Due date, priority, reminder, tags, status, and
-**Keep visible** are chips that show the property's name or value and open
-their picker in place. **Epic** and **Focus period** chips appear when the
-chosen project has open ones.
-
-The footer holds **Use a template**, a **Create more** switch that keeps the
-dialog open for the next task, **Cancel**, and **Create task**; on phones it
-keeps only **Use a template** and **Create task**. **Create more** clears the
-name and keeps the selected template for the next task. Closing the dialog with a
-typed name asks before discarding it.
-
-Opened from a project — its **New task** button or a board column's **+** — the
-dialog starts in that project, with the epic and Focus period chips preselected
-from the project's active epic filter and Focus period scope.
-
-## Opening task details
-
-Opening a task from the list, grid, or board opens its
-[own page](/getting-started/navigation#opening-items) (`/@handle/tasks/<taskId>`), with its
-editable title, properties, description, videos, subtasks, and comments. A
-loading placeholder shows while the details load. Browser **Back** returns to
-the list with its view and filters.
-
-Task, parent, subtask, template, and project links use client navigation,
-preserving the shared Studio layout. Selection
-mode keeps its existing selection behavior.
-
-## Detail layout
-
-Task and [note](/workspace/notebook) details share the same document layout:
-title, compact primary properties, secondary property rows, rich-text body,
-child pages, then comments. Each keeps its own properties and permissions.
-
-**Videos** sits after the description and before subtasks. A task can hold up to three videos: an uploaded file, or a YouTube or Vimeo address. Each video has a title, an optional caption, and a purpose of explanation or completion evidence. Videos are optional: **Add video** lives in **More properties** and opens a dialog to upload a file or paste a link. Once a task has videos, they appear as a card grid with a count; each card shows its purpose, its state (upload progress, processing, or a failed upload with **Retry**), and a menu to edit the title and caption, reorder, or remove it. Readers with access open a ready video in a viewer dialog that plays it, shows its caption, and steps through the task's other ready videos. Uploading a video or watching it does not change the task status. Duplicate and template copies leave every video on the source task. The same block appears on a subtask's own page and in the task detail dialog opened from a project. The block is hidden while entity videos are switched off.
-
-The **Subtasks** section has a compact heading with the resolved/total summary
-beside it. Child rows follow, with the inline **Add a subtask** control beneath
-the list. Subtasks retain their completion controls and progress indicator.
-With write access and at least two subtasks, drag a row by the handle that
-appears on hover or focus (always visible on touch) to reorder; the new order
-saves immediately and rolls back with an error toast if it fails.
-
-**Comments** shows its count beside the heading. When commenting is available,
-a full-width bordered text area and a visible **Add comment** button appear
-under the heading. Existing comments follow the composer; an empty section
-shows **No comments yet**. A comment's edit and delete actions appear on that
-comment's hover or focus for users with write access.
-
-The task's **⋯** menu includes **Copy as markdown**. It copies the title, the
-description, and subtasks. Headings, lists, checklists, quotes, code, tables,
-links, and images in the description stay in the copy. Done subtasks are
-checked. Comments, properties, and the video cards are left out.
+Tasks do not repeat. For something you do again and again, use a
+[routine](/workspace/routines) or a repeating [reminder](/workspace/reminders).
 
 ## Must-dos
 
-A must-do is an ordinary task with a personal **Keep visible** preference that keeps it visible on its due day. It does not create a second note or a calendar reminder.
+A must-do is a task that stays in front of you until you deal with it. Turn on
+**Keep visible** on a task with a due date, or ask Aura to create a must-do.
 
-- On the due day, it appears in the Studio's **Inbox › Notifications** (`/@handle/inbox`), under the **Must do** group. The title links to the task and the row shows its due date and project.
-- The Notifications count includes open must-dos plus unread reminder **Notices** (the second group; see [Reminders](/workspace/reminders)). The **Inbox** link at the foot of the Studio navigation shows a small dot while either is pending.
-- If it is still open after midnight, it remains in Notifications as **Overdue**.
-- **Done** completes it, **Tomorrow** moves its due date, and **Stop keeping visible** removes only your personal pin. Each one shows a toast with **Undo**.
-- Completing, canceling, archiving, deleting, or clearing the due date removes all attention pins for that task. Reopening does not restore them automatically.
-- Pins are personal: another studio member can pin the same task independently.
+On its due day it appears in **Inbox** > **Notifications**, under **Must do**. If
+you do not finish it, it stays there as **Overdue**. From that row you can
+choose **Done**, **Tomorrow**, or **Stop keeping visible**.
 
-Create one with the **Keep visible** chip in the task form or by asking Aura to create a must-do. Future pins remain hidden until their due date.
+**Keep visible** is personal: it changes nothing for the rest of the Studio.
+Completing, canceling, archiving, or deleting the task, or clearing its date,
+turns it off for everyone. Reopening the task does not turn it back on.
 
-## Subtasks as subpages
+<Tip>
+Save must-dos for work that cannot slip. If you need an email at a set time, use
+a [reminder](/workspace/reminders) instead.
+</Tip>
 
-A subtask is a **task with its own page**: it has a URL, rich-text description, properties, assignees, tags, attachments, and comments. From the parent task, each row opens that subpage, and the subpage keeps a visible link back to its parent.
+## Break it into subtasks
 
-To keep the hierarchy predictable:
+Select **Add a subtask** on the task's page. Each subtask has its own page, with
+its own description, people, dates, and comments. Drag subtasks to reorder them.
 
-- There is only **one level**: a subtask cannot create other subtasks.
-- The project is inherited from the parent task. When you move the parent, its subtasks move with it.
-- A parent task cannot be completed or canceled while it still has open subtasks; only done and canceled subtasks count as resolved. Agata blocks the change in the app, tells you how many subtasks are still open, and offers **Show subtasks**.
-- Sending a parent task to Recently Deleted also sends its active subtasks; restoring it recovers the ones that were deleted with it.
-- Restoring a task preserves its previous archive state. A completed or canceled task remains archived; reopening it returns it to active work. Permanent deletion requires the task to be in Recently Deleted first, including bulk deletion.
-- Subtasks are not duplicated in the task list, boards, or project counts. They are found from their parent task and via global search; if they have a date or reminder, they also appear in Calendar.
+- There is one level: a subtask cannot have subtasks.
+- Subtasks always share the project of their parent task and move with it.
+- You cannot complete or cancel a task while it has open subtasks. **Show
+  subtasks** takes you to them.
+- Subtasks stay out of lists, boards, and counts. Find them in the parent task,
+  in search, or in the Calendar if they have a date.
 
-Moving a task to another project clears its epic and ends its Focus period membership.
+## Finish, archive, or delete
 
-## Task templates
+A done or canceled task stays in your list. To clear it away, choose **Archive
+task** in its **⋯** menu. Archived tasks still appear in their project and in
+global search, and still count toward progress. Reopening an archived task that was done or canceled brings it back to the list.
 
-Any root task can become a reusable template and create new tasks from it later.
+**Delete task** moves it to [Recently Deleted](/platform/recently-deleted) with
+its subtasks. You have 30 days to restore them together.
 
-- **Turn into template**: open the task's ⋯ menu and choose **Turn into template**. Only root tasks can become templates; subtasks cannot. The task is marked as a template and archived automatically, so it leaves the normal lists.
-- **Manage**: templates are real tasks — open one and edit it in the usual panel (title, body, subtasks, comments, tags, assignees all stay editable). Choose **Templates** in the Visibility filter on the Tasks page to list them; a **Template** badge marks them. A template always stays archived and cannot be completed — the ⋯ menu's **Turn back into task** restores it as a normal task.
-- **Use**: open **New task** and pick a template from **Use a template** in the dialog footer. The rest of the dialog stays the normal create form: picking a template prefills its priority and tags, plus its project unless the dialog opened from a project, and notes what else it copies, while everything stays editable — set the name (blank reuses the template's) and the due date, reminder, priority, status, epic, period, and tags chips per task. A template's own ⋯ menu also has **Create task from template**, which creates the task right away. The task lands in the project shown in the dialog title, which switches to the template's project when you pick a template — pick another project to override. **Use a template** loads the Studio's current templates when the form opens. Retry reloads the list.
-- The new task inherits the template's title, priority, project, rich-text body, subtasks, comments (copied as new comments written by you), tags, and assignees; prefilled fields can be changed before creating.
-- A task created from a template shows a **Template** property under "more properties" that links back to the template. It appears only while that template still exists as a template; duplicates and tasks created before this change don't have it.
-- Not inherited: due date, reminders, favorite, must-do pin, status (starts as To do unless you choose another), and archive state — set them in the create form or later.
-- Images are not copied to templates yet: image nodes are dropped from the body of the created task.
-- Assignees who left the studio and deleted or out-of-scope tags are skipped silently instead of failing the creation.
-- Templates never appear in task lists or Calendar.
-- Saving, editing, and using templates needs write access to Work; deleting a template is the normal task delete.
+## More about tasks
 
-## List order
+<AccordionGroup>
+<Accordion title="Who are new tasks assigned to?">
+In a Studio with several members, you choose one or more people. When you are
+the only member, tasks are
+[assigned to you](/platform/members#assignment-in-a-single-member-studio) and the
+option is hidden.
+</Accordion>
+<Accordion title="What happens when I move a task to another project?">
+Its subtasks go with it. The task leaves its epic and its Focus period, because
+those belong to the old project.
+</Accordion>
+<Accordion title="Can I add videos?">
+Yes, up to 3 per task: upload a file or paste a YouTube or Vimeo link. Mark each
+one as an explanation or as evidence that the work is done.
+</Accordion>
+<Accordion title="How long can a description be?">
+Up to 50,000 characters and 20 images of up to 5 MB each.
+</Accordion>
+<Accordion title="Can I copy a task somewhere else?">
+**Copy as markdown** in the **⋯** menu copies the title, description, and
+subtasks. Comments, properties, and videos are left out.
+</Accordion>
+</AccordionGroup>
 
-My tasks prioritizes actionable work by date: first tasks with today's or a future date (nearest to farthest), then tasks **with no date**, and overdue tasks last. Within each group, last update is the tie-breaker.
+## On your phone
 
-## Routes (product)
+Create, edit, complete, and favorite tasks from the **Work** tab, add subtasks
+and comments, and turn on **Keep visible**. To assign people, set a reminder,
+format the description, or add images and videos, choose **Open on web**.
 
-| Route | Use |
-| --- | --- |
-| `/@handle/tasks` | My tasks |
-| `/@handle/tasks/:taskId` | Detail |
-| `/@handle/now?settings=recently-deleted&list=tasks` | Recently Deleted Tasks |
-| `/@handle/projects` | Projects |
-| `/@handle/tags` | Tags |
+## Related
 
-## Mobile app
-
-The **Work** tab opens on **Tasks**, with segments for **Tasks**, **Projects**,
-and **Tags**. Its summary says what is due today and overdue, and a pill counts
-the tasks done this week, rising as you complete them. Scope chips (All, Mine,
-Due today, Overdue, Favorites, Filters) narrow the list. **Add a task** opens
-Quick capture. Open tasks are grouped into **Keep visible**, **Overdue**,
-**Today**, and **Upcoming** (tasks with no due date come last), and each row
-completes with one tap; a row shows its project, epic, and subtask count.
-**Show N done today** closes the list with today's completed tasks. **All
-tasks** opens the full Tasks screen, and **Boards, timelines and bulk edits**
-opens the web task list. The **Projects** segment lists active and archived
-projects; a project opens its workspace overview (see
-[Projects](/workspace/projects#mobile-app)).
-
-The native Tasks screen supports search, status, priority, project, tag and
-scope filters (All, Assigned to me, Due today, Overdue, Favorites, Open; a
-`?scope=` link such as Today's Loose ends **Review** opens it on one); task creation and editing; due dates, tags and the personal
-**Keep visible** switch (on an open task with a due date, not on subtasks);
-comments, subtasks and completion; and permission-gated trash recovery. From the Tasks list, **Task templates on web**
-opens the templates filter and **Bulk task actions on web** opens the full task
-list with its selection tools.
-
-Open a task in the web app for assignment, reminders, rich-text body and
-image attachments, and template controls. The native task form also offers
-**Open full Work on web** for the full project and tag catalog when a Studio
-has more options than the native picker page.
-
-**Recently deleted** for tasks opens from the My tasks toolbar or command palette and lands in Studio settings at `/@handle/now?settings=recently-deleted&list=tasks`. It searches deleted tasks (the same fields as the task list search) across the recoverable set, shows when each task was deleted, and paginates results. Tasks deleted with their [project](/workspace/projects) are not listed here; they come back when the project is restored. Tasks become eligible for automatic permanent deletion after 30 days; a daily cleanup removes them, so a task may stay listed and restorable briefly past that date, without a guaranteed grace period. Restore before 30 days or permanently delete sooner. Restoring a parent also restores the subtasks deleted with it and preserves their archive state. Permanent deletion follows the existing permission check and confirmation.
-
-### Shortcuts (task list)
-
-Press `?` for the overlay. Minimum set: `C` create, `X` selection, `J`/`K` move focus, `Enter` open, `Space` (in selection) toggle, `Esc` exit selection.
-
-### Recurrence
-
-Tasks **do not** have a repeat or recurrence property. For something that repeats, use a [routine](/workspace/routines) or a repeating [reminder](/workspace/reminders).
-
-The Work header tabs open **Projects**, **Tasks**, and **Tags**. All are also available from the command palette, where Projects is listed first.
-
-The workload summary used by Today and Aura counts archived tasks as completed or canceled, and leaves them out of open, overdue, and due today. See [Archive](#archive).
-
-## Relation to the rest
-
-| Surface | Relation |
-| --- | --- |
-| [Projects](/workspace/projects) | Every task lives in a project |
-| [Tags](/workspace/tags) | Cross-cutting classification |
-| [Calendar](/workspace/calendar) | Time view |
-| [Focus](/apps/pomodoro) | Focus sessions |
-| [Goals](/apps/goals) | Higher-level objectives |
-
-## Plan limits
-
-Tasks and reminders are unlimited on every plan, within abuse safeguards. See [Billing](/platform/billing-plans).
-
-## Archive
-
-**Archive** only affects the **active list** (My tasks and live-work pickers). It is not a deletion.
-
-Archiving or unarchiving from a task row's `…` menu shows a toast with **Undo**.
-
-| Leaves | Stays in |
-| --- | --- |
-| Task list (default view) | [Project](/workspace/projects) detail (Kanban, table, timeline, progress) |
-| Open-work agenda | [Tags](/workspace/tags) |
-| | Global search (with optional filter) |
-| | Metrics and summaries (e.g. completed in the period) |
-
-Marking a task **done** or **canceled** keeps it in the task list, the **Done** filter, the project board, and search; only **Archive task** hides it from the task list. Reopening an archived done or canceled task unarchives it. **Archived** in the **Visibility** filter shows only archived tasks.
-
-Archived task details show a neutral notice with **Unarchive task**, which returns the task to the task list. The action is disabled while a change is pending and is hidden for tasks in Recently Deleted; restore those first.
-
-Deleted task details show an error notice with a **Restore task** action, visible only when you can edit the task and disabled while a change is pending. **Delete permanently** stays in the ⋯ menu.
-
-Archived tasks appear in contextual views such as a project, and stay out of other lists by default. Search matches the start of words in the task name, body, comments, tag names, project name, epic name and objective, and subtask names; case and accents are ignored and every word must match (`pollo horno`). It does not match inside words. List search uses the active list filters, including scope, due date, project, and archive state, and keeps the list's sort. Global search ranks by relevance and **includes** archived tasks.
-
-## Rich-text editor
-
-The task detail is a **document page** (same model as the
-[note](/workspace/notebook)): flush title, compact properties, and
-body with no sticky toolbar. Formatting appears in the **selection bubble**,
-the **insertion strip** on an empty line, and the `/` menu. Click and drag
-across blocks (or in the left margin) to select a range for bulk delete or
-drag-and-drop reorder; the left-margin handle moves a single block or the
-whole selection. The placeholder
-reads `Write here, or type / for commands…`. Edits sync live, so concurrent edits
-across tabs, devices, Studio members, and Aura merge automatically
-without conflict banners. If saving fails, a message says so, and closing the tab
-before your last edit is saved asks for confirmation. Editor shortcuts
-are listed in [Keyboard shortcuts](/workspace/keyboard-shortcuts#rich-text-editor).
-
-The body has generous limits: **50 000** characters, **20** images, and
-**5 MB** per image.
-
-## Task organization
-
-Choose tags, project and priority with the detail property controls. AI requests begin in Aura, beside the page.
-
-## Usage tips
-
-- Use a **must-do** only for work that should stay in Notifications until it is resolved; use an email reminder when delivery at a specific time matters.
-- Long body text goes in the detail editor, not only in the title.
-- Plan work in a project; use My tasks to see what is active for you across projects.
-
-## Undo after deleting
-
-Bulk changes finish every started request before reporting the result. The
-result distinguishes confirmed successes, unchanged rows, rejected rows and
-rows whose outcome could not be confirmed after a transport failure. A partial
-result does not roll back successful changes. Unresolved selections remain
-available for review; check refreshed records before retrying an uncertain
-outcome. Project reassignment reports the exact root tasks it accepted.
-
-Deleting a task, a bulk selection of tasks, a subtask, or a comment shows an Undo
-toast for 10 seconds after the deletion. A bar shows the
-time left, and ⌘Z (Ctrl+Z on Windows and Linux) undoes while the toast is up,
-unless you are typing in a field. After restoring a task, **Open** takes you
-back to it. Bulk Undo restores
-only the rows that deletion removed, all at once; a task that was already in
-Recently Deleted, or was deleted again later, stays in Recently Deleted.
-Subtasks go to Recently Deleted like any
-task and keep their position. Removing a tag from a task offers Undo, which links
-the tag again without touching other tags. Clearing a reminder offers Undo only
-while the reminder is still cleared and its time is still in the future; an
-expired reminder is never rescheduled. A task's Today attention pin is not
-reinstated. When the toast has gone, restore from Recently Deleted.
+- [Task views and templates](/workspace/task-lists): filter, group, and reuse tasks
+- [Projects](/workspace/projects): the home of every task
+- [Boards, epics, and periods](/workspace/boards): plan a project's work
+- [Reminders](/workspace/reminders): get a notice at a set time

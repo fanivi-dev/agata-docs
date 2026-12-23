@@ -1,0 +1,87 @@
+---
+title: "Recurring rules"
+description: "Set up monthly payments, income, and transfers once, then confirm, skip, change, or stop them."
+icon: "calendar-sync"
+---
+
+A recurring rule adds the same expense, income, or transfer every month, so you don't have to type rent, salary, or subscriptions again. Open **Transactions** in [Finance](/apps/finance), then the **Rules** tab.
+
+## Create a rule
+
+<Steps>
+  <Step title="Select New recurring">
+    Choose the type, then enter the amount, name, account, and category.
+  </Step>
+  <Step title="Set the day of the month">
+    Pick a day from 1 to 31. In shorter months, days 29 to 31 fall on the last day.
+  </Step>
+  <Step title="Decide when it starts and ends">
+    Leave **Transaction for** the current month on, or turn it off to start next month. **Duration** is **Open-ended** or **Ends after N months**, up to 120.
+  </Step>
+</Steps>
+
+An expense rule can link a debt and an income rule can link a savings goal. Every transaction it creates takes that link. Rules repeat monthly only.
+
+## Confirm each month
+
+When you open the current month or a past one, Agata adds each rule's transaction for that month, once, as **pending**. Mark it paid when the money moves. This includes transfers: a rule never changes a balance until you do.
+
+Future months show the same movements under **Scheduled from rules**, up to 60 months ahead. They stay out of balances, totals, and budgets until you act:
+
+- **Mark paid** records it as paid.
+- **Add as pending** records it as pending.
+- **Skip this month** leaves that month out. Transfers can't be skipped.
+
+## Skip a month
+
+If an expense or income won't happen one month, open that month and choose skip in the rule's menu. Only a pending transaction can be skipped; a paid one stays.
+
+To bring it back, choose **Undo skip for** that month in the rule's menu, or select the skipped month in the rule's **Schedule**. The transaction returns with any edits you made, or is added when the month starts. You can undo a skip only while the rule is running, not once it is archived or finished.
+
+## Change a rule
+
+Edit the rule to change future months. **Also apply to** the month you are viewing decides whether that month changes too. Paid transactions never change, and neither do pending ones you edited by hand, which show **Edited**.
+
+You can also edit one month's transaction. By default the change stays there. Turn on **Also update the recurring rule** to use the new values from that month onward; other months you edited by hand keep theirs. Use **Re-link to rule** to let later rule changes reach an edited transaction again.
+
+## Stop or delete a rule
+
+Archive a rule to stop it and keep it for later. Delete it when you no longer need it. Both ask whether the current month is included.
+
+| | Archive | Delete |
+| --- | --- | --- |
+| Pending transactions in the months you choose | Removed | Removed |
+| Paid transactions | All kept | Kept, except those dated after today in those months |
+| Earlier months | Kept | Kept, paid or pending |
+| To bring it back | **Unarchive** | Restore it from Recently Deleted |
+
+**Archive all active** and **Unarchive all** are in the overflow menu. They apply to every rule in the Studio, even those your filters hide. Finished rules don't change.
+
+<AccordionGroup>
+  <Accordion title="What comes back when I restore a rule?">
+    The rule and the transactions removed with it, along with their effect on balances. A month that already has a transaction is left as it is. Skipped months stay skipped, and an archived rule stays archived.
+  </Accordion>
+  <Accordion title="What happens when I delete a rule permanently?">
+    The transactions that were kept stay in your ledger as ordinary ones, without a rule.
+  </Accordion>
+</AccordionGroup>
+
+## Get reminded
+
+Every active rule appears in [Calendar](/workspace/calendar) on its day. Set **Calendar time** to give it an hour and time zone.
+
+Expense rules can also email you. Turn on **Email reminder** and choose the same day, 1 day before, or 3 days before, and the time. The reminder goes only to you.
+
+## See what you commit each month
+
+The summary in **Rules** shows what is left each month after your recurring expenses, how much you have committed, and what share of your recurring income that takes. The **so far** section splits the month's planned expenses into charged, skipped, and still to come.
+
+## On your phone
+
+Open **Rules** beside **Ledger** to add, edit, archive, skip, or delete rules.
+
+## Related
+
+- [Transactions](/apps/finance/transactions): the ledger your rules add to
+- [Forecast](/apps/finance/forecast): see what your rules do to your balance over time
+- [Savings and debts](/apps/finance/savings-and-debts): fund a goal or pay a debt every month

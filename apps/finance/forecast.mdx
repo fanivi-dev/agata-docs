@@ -1,0 +1,74 @@
+---
+title: "Forecast"
+description: "Project your balance up to 24 months ahead and test decisions with scenarios, without changing your records."
+icon: "trending-up"
+---
+
+**Forecast** shows where your balance is heading if your recurring income and expenses continue. Use scenarios to test a decision, such as a new rent or a trip, before you make it. Open **Forecast** in [Finance](/apps/finance).
+
+## Read your forecast
+
+**Baseline** is the projection from your own records. The summary shows:
+
+- **End balance**: what you would have at the end
+- **Lowest month**: the month with the smallest balance
+- **Monthly surplus**: what is left in an average month
+- **Savings covered**: how many of your open goals the surplus could fund
+
+A warning appears if any month ends below zero. The chart and the list below it show each month's income, expenses, and closing balance.
+
+Set how far to look in **Display**: 3, 6, 12, or 24 months. You can start from this month or up to 23 months ahead. A forecast covers one currency at a time.
+
+## What the forecast counts
+
+| Period | What is included |
+| --- | --- |
+| This month | Your paid and pending income and expenses, plus active rules not added yet |
+| Later months | Active recurring income and expense rules, within their start and duration |
+| Any month in a scenario | The above, plus the scenario's own items |
+
+The starting point is the current balance of your active accounts in that currency.
+
+Transfers are left out, and so is income linked to a savings goal. A debt counts only if a [recurring rule](/apps/finance/recurring) pays it: a minimum payment on its own doesn't appear.
+
+## Test a decision with a scenario
+
+<Steps>
+  <Step title="Create the scenario">
+    Select **New scenario** and name it. Start from **Current account balances**, a **Custom amount**, or zero.
+  </Step>
+  <Step title="Add what would change">
+    Select **Add item** and enter an expense or income. Make it **One-off** or **Monthly**, with a start month and, if you like, an end month.
+  </Step>
+  <Step title="Compare">
+    Switch between the scenario and **Baseline** to see the difference.
+  </Step>
+</Steps>
+
+Turn an item off to leave it out without deleting it. To try a variation, duplicate the scenario from the overflow menu; its items are copied too.
+
+Nothing in a scenario touches your real money: it doesn't create transactions or rules, and it doesn't change your budgets.
+
+## Fine print
+
+<AccordionGroup>
+  <Accordion title="How is Savings covered worked out?">
+    Agata shares the projected surplus once, starting with the goal due soonest and then the one with the least left to save. A goal can use only the surplus from before its target date. A goal without a date can use the whole period, and one whose date has passed gets none.
+  </Accordion>
+  <Accordion title="What happens when I delete a scenario?">
+    Agata asks you to confirm, then removes the scenario and its items. [Restoring it](/platform/recently-deleted) brings those items back.
+  </Accordion>
+  <Accordion title="Can a scenario use another currency?">
+    Yes. Each scenario keeps its own currency, and reads only the accounts and rules in it.
+  </Accordion>
+</AccordionGroup>
+
+## On your phone
+
+You can create and edit scenarios and their items. The projected balance is only on the web.
+
+## Related
+
+- [Recurring rules](/apps/finance/recurring): the more complete they are, the better the forecast
+- [Savings and debts](/apps/finance/savings-and-debts): the goals your surplus can fund
+- [Budgets](/apps/finance/budgets): control spending in the current period

@@ -1,73 +1,90 @@
 ---
-title: "Memberships"
-description: "Sell access to what your Studio shares: requirements, plans, fees, and how subscribers join, change, or cancel."
+title: "Paid memberships"
+description: "Sell access to what your Studio shares: requirements, tiers, fees, and how subscribers join or cancel."
+icon: "badge-dollar-sign"
 ---
 
-**Memberships** let a Studio you created sell access to what it shares with
-subscribers. A subscriber is not a member of your team: they take no seat, use
-no AI credits, and need no Agata plan.
+With **memberships**, people pay a subscription to see what your Studio shares.
+Set them up in **Studio settings** > **Memberships**
+(`/@handle/now?settings=memberships`), which only the owner can open.
+Subscribers take no member place, use no AI credits, and need no Agata plan.
 
-## How it works
+## Start selling
 
-1. You set up payouts and publish up to three plans, also called tiers.
-2. Your [storefront](/concepts/studios#storefront) opens at `/@handle`.
-3. A visitor picks a tier, signs in or creates an account, and pays.
-4. They see what you share with subscribers and their tier reaches, including
-   [classes and programs](/apps/classes). They never see Team only items.
-
-Use **View as** > **Subscriber** to check what each plan unlocks.
+<Steps>
+  <Step title="Set up payouts">
+    Select **Set up payouts** and complete the steps with Stripe, which handles
+    the payments.
+  </Step>
+  <Step title="Create a tier">
+    Set its name, price, and billing period.
+  </Step>
+  <Step title="Share something">
+    Open the items you want to offer and [share them](/platform/sharing) with
+    subscribers.
+  </Step>
+  <Step title="Share your storefront">
+    Your [storefront](/platform/sharing#storefront) opens at `/@handle`. Send
+    people that link.
+  </Step>
+</Steps>
 
 ## Selling requirements
 
-- A Studio you created. Personal Studios never sell.
-- An active Agata **Pro** plan for that Studio, not set to cancel.
+- A Studio you created. A personal Studio cannot sell.
+- An active [Pro plan](/platform/billing-plans) for that Studio, not set to cancel.
 - Payouts set up with Stripe.
-- At least one active plan.
+- At least one active tier.
 
-The Memberships section of Studio settings (`/@handle/now?settings=memberships`)
-marks each one as **Required** or **Met**. When the Studio stops selling, the
-storefront closes and current subscribers keep access until their paid period
-ends.
+Each requirement shows **Required** or **Met**. If one stops being met, the
+storefront closes. Current subscribers keep access until their paid period ends.
 
 ## Plans
 
-- Up to **3 active plans**, in **EUR**, billed monthly or yearly. There is no free tier.
-- Plans are ordered, and a higher one includes the lower ones. You can share an
-  item with every subscriber or from a minimum plan.
-- Every plan includes the shared catalog. **Owner chat** is optional and lets
-  subscribers [message you](/platform/messages).
-- The price and billing period cannot change once the plan is on sale. Create
-  another plan instead.
-- A plan with subscribers is archived instead of deleted: they keep paying and
-  keep access until they cancel. If items are shared from that plan, Agata asks
-  which plan to move them to.
+A plan is also called a tier. You can have up to **3 active plans**, in **EUR**,
+billed monthly or yearly. There is no free one.
 
-## Fees
+- Plans have an order, and a higher one includes everything in the lower ones.
+- **Owner chat** is optional. It lets subscribers [message you](/platform/messages).
+- You cannot change the price or billing period of a plan on sale. Create another
+  plan instead.
+- A plan with subscribers is archived, not deleted. They keep paying and keep
+  their access until they cancel.
+- If items are shared from a plan you remove, Agata asks which plan to move them to.
+
+## Fees and refunds
 
 Agata keeps **10% plus payment processing** of each payment. The rest goes to
 your payout account.
 
+To return a payment, use **Refund** on the subscriber's row.
+
 ## Join and manage a subscription
 
-- **Join:** pick a tier on the storefront. From a locked item, you return to it
-  after paying.
-- **Change tier:** in **Subscriptions**, or with **Upgrade to …** on a locked
-  item. Agata shows the new price first. Moving up charges the difference for
-  the rest of the period now; moving down credits what you did not use on the
-  next invoice. Switching between monthly and yearly starts a new period.
-- **Manage:** opens the payment page, where you can change the payment method or
-  cancel.
-- **Cancel:** you keep access until the end of the period you paid for.
+- **Join.** Pick a tier on the storefront, sign in or create an account, and pay.
+- **Change tier.** Use **Subscriptions** in **Studios**, or **Upgrade to …** on a
+  locked item. You see the new price first.
+- **Manage.** Opens the payment page, to change the payment method or cancel.
+- **Cancel.** You keep access until the end of the period you paid for.
 
-Find your subscriptions in the Studios dialog, under **Subscriptions**.
+<AccordionGroup>
+  <Accordion title="What do I pay when I change tier?">
+    Moving up charges the difference for the rest of the period now. Moving down
+    credits what you did not use on the next invoice. Switching between monthly
+    and yearly starts a new period.
+  </Accordion>
+  <Accordion title="What if a renewal payment fails?">
+    You keep access until the paid period ends. If it is still unpaid then,
+    access stops.
+  </Accordion>
+  <Accordion title="What if a subscriber joins my team?">
+    Members already see everything subscribers see. When they accept the
+    invitation, Agata offers to end the subscription with its current period.
+  </Accordion>
+</AccordionGroup>
 
-If a renewal payment fails, access continues until the paid period ends. If it
-is still unpaid then, access stops.
+## Related
 
-## For owners
-
-- See your subscribers and refund a payment from their row.
-- A member of your team already sees everything subscribers see. If someone
-  accepts an invitation while subscribed, Agata offers to cancel the
-  subscription at the end of its period.
-- You cannot delete or hand off a Studio while it has active subscriptions.
+- [Share with subscribers](/platform/sharing): what people get for their money
+- [Messages and Inbox](/platform/messages): owner chat
+- [Classes](/apps/classes): sell courses and programs

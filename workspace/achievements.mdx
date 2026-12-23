@@ -1,113 +1,78 @@
 ---
 title: "Achievements"
-description: "Points, levels and badges for real progress in a Studio: what earns points, the daily limits, the badge catalog, and why undo or trash never counts twice."
+description: "Earn points, levels, and badges for work you finish, and see how each one counts."
+icon: "trophy"
 ---
 
-Achievements turn finished work into points, levels and badges. Points are
-**personal and per Studio**: you earn them for what you finish in that
-Studio, and nobody else, including the Studio owner, can see them. Open the
-page from **Achievements** in the account menu, which shows your level, or the
-command palette (*achievements*, *points*, *badges*).
+**Achievements** turns finished work into points, levels, and badges. They are personal and separate in each Studio: nobody else can see yours, not even the owner. Open **Achievements** from your account menu, which also shows your level (`/@handle/achievements`).
 
-## Where it shows
+## Earn points
 
-- **Account menu.** The **Achievements** row shows your level. It has no level
-  when it cannot load; there is no error in the shell.
-- **Achievements page** (`/@handle/achievements`). A filter bar with **All**,
-  **Earned** and **In progress**, a summary line with your level, total points,
-  points this week and the distance to the next level, and **Details** with
-  points by badge and every rule with its daily limit. Below it, the ten badge
-  families, then **Recent points** grouped by day.
-- **Badge detail.** Each family opens a dialog with every tier, its threshold,
-  the date you earned it or your progress, and the rule that feeds it.
-- **Celebrations.** A new badge or level shows one toast, and the chip or card
-  that earned it moves briefly. Several badges from one action (a bulk
-  complete) share one toast. Nothing celebrates again after a reload, and
-  reduced motion shows the same change without animation.
-
-## How points work
-
-Each award belongs to one source, such as a task or a routine day, and is
-either active or revoked. Your total is the sum of active awards.
-
-| You | Points | Daily limit |
+| What you do | Points | Daily limit |
 | --- | --- | --- |
-| Complete a task | 10 (subtasks 5) | 30 tasks |
-| Finish a task on time | +5 | 30 tasks |
+| Complete a task | 10 (subtask: 5) | 30 tasks |
+| Finish a task on time | 5 extra | 30 tasks |
 | Reach a goal milestone | 25 | 10 |
 | Reach a goal | 100 | 3 |
 | Complete a routine for the day | 5 | 20 |
-| Complete a focus session | 1 per 5 focused minutes | 120 points |
+| Complete a focus session | 1 for every 5 minutes | 120 points |
 | Check in | 5 | 1 |
 | Log a workout | 10 | 3 |
 
-- Task templates and canceled tasks never earn.
-- **On time** needs a due date, completion on or before that day, and a task
-  created before the day it was completed. The created-day check stands in
-  for "the due date was set at least a day earlier", which Agata does not
-  record.
-- A goal counts once it has existed for at least a day.
-- A new award starts only for something done today or yesterday, so filling
-  in old days or backdating a completion does not add points. Restoring or
-  re-completing something that already earned brings its award back.
-- Only focus phases that you complete count, never breaks.
-- An award over a daily limit is kept as **Daily limit reached** and does not
-  come back later.
+What [Aura](/apps/agent) or a [connected AI](/platform/mcp-server) does for you earns the same points, with the same limits. **Recent points** marks it as **Aura** or **Agent**.
 
-Writes made by [Aura](/apps/agent) or by an agent connected through the
-[MCP server](/platform/mcp-server) earn exactly like your own, under the same
-limits, and show an **Aura** or **Agent** label in Recent points.
+## Level up
 
-## Levels
+Early levels come quickly and later ones take longer.
 
-Level *n* needs 50 × *n* × (*n* + 1) points: level 1 at 100, level 2 at 300,
-level 3 at 600, level 4 at 1,000, level 5 at 1,500. Under 100 points you are
-at level 0. Early levels come in the first week; later ones take longer.
+| Level | Total points |
+| --- | --- |
+| 1 | 100 |
+| 2 | 300 |
+| 3 | 600 |
+| 4 | 1,000 |
+| 5 | 1,500 |
 
-## Badges
+After that, level *n* needs 50 × *n* × (*n* + 1) points.
 
-Each family has tiers. A tier is earned once your count crosses its
-threshold, and earned tiers are never taken away.
+## Collect badges
 
-| Badge | Tiers | Counts |
+Each badge has several tiers. Once you earn a tier, you keep it. Select a badge to see its tiers, your progress, and what counts.
+
+| Badge | Tiers | What counts |
 | --- | --- | --- |
-| Getting things done | 1 · 10 · 50 · 250 · 1000 | Completed tasks |
-| On time | 10 · 50 · 200 | Tasks finished on time |
-| Goal reached | 1 · 5 · 20 | Goals reached |
-| Milestones | 5 · 25 · 100 | Goal milestones reached |
-| Steady routine | 7 · 30 · 100 · 365 | Your longest run of days keeping a routine |
-| Routine keeper | 25 · 100 · 500 | Routine days completed |
-| Deep focus | 10 · 50 · 250 | Hours of completed focus |
-| Daily check-in | 7 · 30 · 100 | Days you checked in |
-| In motion | 10 · 50 · 200 | Workouts logged |
-| Full day | 1 · 10 · 50 | Days with a task, a routine day, a focus session and a check-in |
+| Getting things done | 1, 10, 50, 250, 1,000 | Completed tasks |
+| On time | 10, 50, 200 | Tasks finished on time |
+| Goal reached | 1, 5, 20 | Goals reached |
+| Milestones | 5, 25, 100 | Goal milestones reached |
+| Steady routine | 7, 30, 100, 365 | Your longest run of days with a routine |
+| Routine keeper | 25, 100, 500 | Routine days completed |
+| Deep focus | 10, 50, 250 | Hours of completed focus |
+| Daily check-in | 7, 30, 100 | Days you checked in |
+| In motion | 10, 50, 200 | Workouts logged |
+| Full day | 1, 10, 50 | Days with a task, a routine, a focus session, and a check-in |
 
-Badges use the icon of the app they come from and show their tier with dots,
-not colors.
+## When points do not count
 
-## Fair by design
+- **Old days.** Points start only for something done today or yesterday. Filling in earlier days adds none.
+- **Over the daily limit.** The action is listed as **Daily limit reached** and does not earn points later.
+- **On time.** The task needs a due date, must be done by that day, and must have been created on an earlier day.
+- **Goals.** A goal must exist for at least a day before you reach it.
+- **Focus.** Only completed focus phases count, not breaks.
+- **Templates and canceled tasks.** They never earn points.
 
-Points come from the same state as the work, so they cannot be farmed:
+## If you undo or delete something
 
-- **Undo and toggles.** Each source has one award. Marking a task not done
-  revokes it (**Task reopened**); completing it again restores the same award.
-  Any sequence of toggles nets zero or one award.
-- **Trash and delete.** Moving a source to trash revokes its award (**Moved to
-  trash**); restoring it brings the award back. Deleting it revokes it for
-  good (**Deleted**).
-- **Bulk, Aura and MCP.** Every write path applies the same daily limits, and
-  a bulk action celebrates once.
-- **Badges.** A tier is granted only when the count of active awards crosses
-  its threshold, so complete-then-undo cannot unlock one.
-- **Honest and kind.** Nothing rewards spending, weight, nutrition amounts, or
-  mood, energy or sleep values. A broken streak loses nothing you earned.
+Each task, routine day, or session earns once. Reopening or deleting it takes the points back. Completing or restoring it returns the same points, so repeating an action never adds more. Permanent deletion removes them for good.
 
-## Your choice
+A broken streak loses nothing you already earned. Nothing rewards spending, weight, food amounts, or how you say you feel.
 
-Turn off **Show points and badges** in **Account › Preferences** to hide the
-chip and the celebration toasts. Points keep counting and the Achievements
-page stays reachable, so you can turn it back on at any time.
+## Hide points and badges
 
-When Achievements launched, earlier tasks, goals, routines, focus sessions,
-check-ins and workouts were counted once, without celebrations. The page
-says so the first time you open it.
+Turn off **Show points and badges** in **Account** > **Preferences**. This hides your level in the menu and the messages when you earn something. Points keep counting, and the Achievements page stays available.
+
+## Related
+
+- [Routines](/workspace/routines): build a streak
+- [Goals](/apps/goals): set milestones to reach
+- [Focus](/apps/pomodoro): sessions that count toward Deep focus

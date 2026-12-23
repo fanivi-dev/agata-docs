@@ -1,46 +1,87 @@
 ---
-title: "Aura"
-description: "Where to find Aura in the app, and what her conversations, images, and history do."
+title: "Chat with Aura"
+description: "Write or speak to Aura, add images, find earlier chats, share one with your team, or delete it."
+icon: "message-circle"
 ---
 
-**Aura** is the studio AI agent, always scoped to a studio. Aura is its only name in navigation, chrome, chat, and memory.
+You talk to Aura in chats. She sits in the center of the Studio, beside the page
+you have open. For what she can do and what she asks first, see [Meet
+Aura](/aura).
 
-<Card title="Aura documentation" icon="robot" href="/aura">
-  What Aura can do, what she asks before doing, credits, and scheduled actions.
-</Card>
+## Start a chat
 
-## Product entry
+Press **⌘J** / **Ctrl+J** to go to her field, or **⌘⇧O** / **Ctrl+Shift+O** for a
+new chat. A new chat shows a few suggestions for the open page. Selecting one
+sends it.
 
-- **Aura** holds the center of every member page. With no page open she fills it; when you open an app, its page takes the right and the conversation stays. A page can also fill the screen, with a short Aura field at the bottom.
-- **⌘J** / **Ctrl+J** moves you to Aura's field, and **⌘⇧O** / **Ctrl+Shift+O** starts a new conversation. Neither sends anything.
-- **Chats** in the side navigation lists your pinned chats and then the latest, yours and those shared with the team; shared rows show the author's avatar, and a running chat shows a spinner and what Aura is doing, such as **Checking your day**. The icon is the app the chat has open beside it. **All chats** opens History. Conversations live at `/@handle/chat/:conversationId`, and each one opens beside the view it had in this browser.
-- **What is open.** Aura's field shows the page, record, or picked items she will use; remove the token to leave them out. She outlines in the view what she names or changes, opens what she adds when a view is open, and offers **Undo** in the chat for records she added.
-- **History** opens a search and preview overlay. **Open** (Enter) opens a filtered result; authors can **Rename** (⌘⇧E / Ctrl+Shift+E) or **Delete** (⌘⇧D / Ctrl+Shift+D) their chats. With an empty search, **Move all chats to Recently Deleted** moves your own chats after confirmation; chats shared by others stay. Only the author can restore a chat, and there is no deadline. Permanent deletion from Recently Deleted removes the chat's messages and images after confirmation.
-- **A new conversation** shows up to three suggestions for the open page, or for the Studio when there is none. Selecting one sends it. The day itself is on [Now](/workspace/now).
-- **Header** — the chat's title opens History, and its **⋯** menu holds **Scheduled**, **Memory**, and, for the author, rename, pin, share or make private, archive, and move to Recently Deleted.
-- **Recently Deleted Chats** is a secondary page opened from History. Archived chats stay in History and can be unarchived or moved to Recently Deleted there.
-- New chats are private by default. Chats are the only private content in a Studio: the author can share one with the team (read-only for everyone else) and make it private again.
-- The composer supports images and dictation. Paste images, drop them anywhere on the composer, or use the attachment button (up to 4 images, 5 MB each). The microphone button records up to one minute with a visible timer; stop to transcribe it and add the result to the draft, or discard the recording.
-- Type **/** in the composer to pick a quick prompt for the current page and the sections you can access; the prompt is inserted into the draft so you can edit it before sending. **Escape** stops a reply that is still streaming.
-- Chat images are private to the people who can read the chat, and an image's address does not give access to it. Moving a chat to Recently Deleted keeps its images; permanently deleting the chat removes them.
-- Each Studio has space for Aura images: **20 MiB on Free and 50 MiB on Pro**. The credits popover in the composer opens a usage view (space used, limit, file count) with **delete all**, which removes every Aura image in the Studio and frees the space.
+Type **/** to pick a ready-made prompt. It goes into your draft, so you can edit
+it first. Press **Escape** to stop an answer.
 
-Addresses below start at `/@handle/chat`.
+## Ask about what is open
 
-| Route | Use |
-| --- | --- |
-| `/` | New chat |
-| `/trash` | Recently Deleted Chats: the author's deleted chats; search, restore, and permanent delete |
-| `/:conversationId` | Aura conversation |
+Aura's field shows the page or items she will use. Remove one to leave it out.
+She marks on the page what she names or changes.
 
-## More about Aura
+See [Aura and the view](/getting-started/navigation#aura-and-the-view) for how
+the chat and the page share the screen.
 
-- [What Aura can do](/aura)
-- [Credits](/aura/credits)
-- [Scheduled actions](/aura/scheduled-actions)
-- [Connect another AI to Agata](/platform/mcp-server)
+## Add images or speak
 
-## Undo after deleting
+- **Images.** Paste them, drop them in the field, or use **Add image**. You can
+  add up to 4, of 5 MB each.
+- **Voice.** Select the microphone and speak for up to a minute. Your words go
+  into the draft, so you can check them before sending.
 
-Deleting a chat, or all of your chats, offers Undo. Delete all restores exactly the chats it removed and
-reports any that could not be restored. Other people's chats are never touched.
+The amount of dictation a day depends on your [plan](/aura/credits#other-limits).
+
+## Find an earlier chat
+
+**Chats** in the side navigation shows your pinned and latest chats, and the ones
+shared with the team. **All chats** opens **History**, where you can search and
+preview them.
+
+Use a chat's **⋯** menu to rename, pin, or archive it. Archived chats stay in
+**History**.
+
+## Share a chat
+
+Chats are private until you share them. Choose **Share with the team** in the
+**⋯** menu. Members can then read the chat, but only you can write in it. **Make
+private** closes it again.
+
+<Note>
+  Members who cannot open an area, such as Finance, will still see what Aura found
+  there in a chat you share.
+</Note>
+
+## Delete a chat
+
+Move it to **Recently deleted** from its **⋯** menu. To clear everything, use
+**Move all chats to Recently deleted** in **History**. It moves only the chats you
+started, and you can undo it.
+
+Deleted chats stay in their own list, which opens from **History**. Only the
+author can restore one, and there is no deadline. Deleting a chat permanently
+also removes its messages and images. Only owners and admins can do that, and
+only with their own chats.
+
+## Free up image space
+
+Aura images share a space in each Studio: 20 MiB on Free and 50 MiB on Pro. Open
+**Image storage** from the credits in Aura's field to see how much is used.
+
+Owners and admins can delete their own images there, one by one or all at once.
+Other people's images are kept. Deleted images cannot be recovered.
+
+Only people who can read a chat can see its images.
+
+## On your phone
+
+You can write, speak, and read your chats. **Memory**, **Scheduled**, and deleted
+chats have their own pages.
+
+## Related
+
+- [AI credits](/aura/credits): what a message costs
+- [Scheduled actions](/aura/scheduled-actions): ask for something later
+- [Connect another AI](/platform/mcp-server): use Agata from Claude or Cursor

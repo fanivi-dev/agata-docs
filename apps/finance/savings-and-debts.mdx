@@ -1,0 +1,86 @@
+---
+title: "Savings and debts"
+description: "Save toward a target, record contributions and debt payments, and plan the order and date you pay debts off."
+icon: "piggy-bank"
+---
+
+**Savings** tracks money you set aside for a target. **Debts** tracks what you owe until it reaches zero. Both are sections of [Finance](/apps/finance), and both move through ordinary transactions.
+
+## Create a savings goal
+
+In **Savings**, select **New goal**. Enter a name, the **Target amount**, and the **Savings account** where contributions land. You need an active account in the goal's currency. A **Target date** is optional and lets Agata work out how much to save each month.
+
+| Status | What it means |
+| --- | --- |
+| **On track** | You are keeping the pace your target date needs |
+| **Behind pace** | You are more than about 5% below that pace, or the date passed |
+| **Due soon** | Less than two months are left |
+| **No deadline** | The goal has no target date |
+| **Completed** | You reached the target |
+
+## Add a contribution
+
+Select **Add contribution** on the goal and enter the amount, the account, and the date. Agata records it as paid income linked to the goal, so the account balance goes up too. It counts as savings, not as income, in your month totals.
+
+<Note>
+A contribution is money coming in. If you are moving money you already have, a transfer between accounts keeps your balances right but does not raise the goal.
+</Note>
+
+To save every month, open the goal and link an income rule with **Link existing**, or create one with **New recurring**. Each month counts once you mark it paid. If this month's day has passed, a new rule starts next month. Unlinking the rule stops future contributions and keeps past ones.
+
+## Add a debt
+
+In **Debts**, select **New debt**. Enter a name, the **Current balance**, and the **Payment account**. Add what you know about its terms: interest rate, **Minimum payment**, **Payment day**, lender, and target payoff date.
+
+The current balance can't be higher than the **Original balance**, except on credit cards and lines of credit, which can grow. If you leave the original empty, it starts at the current balance.
+
+To see related debts together, create a debt group and use **Move to group**.
+
+## Record a debt payment
+
+Select **Add payment** on the debt. Agata records it as a paid expense, lowers the debt, and counts it in your budgets. The full amount comes off the balance: Agata uses the interest rate for projections but never adds interest to what you owe. Edit the balance when your lender does.
+
+To pay every month, use **Create recurring** or **Link existing** on the debt.
+
+A debt is settled when it reaches zero, or when you choose **Mark settled**. Use **Reopen debt** if you need it again; it also reopens if its balance rises above zero.
+
+## Plan how to pay debts off
+
+Choose what to **Pay first** in **Display**:
+
+- **Highest interest** costs you less over time. Debts without a rate go last.
+- **Smallest balance** closes debts sooner.
+
+Pay the minimum on every debt and put anything extra on the one at the top.
+
+Open a debt to compare paying only the minimum, adding an extra amount, or making one lump payment now. The debt-free date for all your debts appears only when every active debt has a payment large enough to clear it. **Set payment** marks the ones that don't have one.
+
+## Delete a goal, debt, or group
+
+Your transactions always stay, and you can [restore](/platform/recently-deleted) all three.
+
+<AccordionGroup>
+  <Accordion title="What happens to a deleted goal's contributions?">
+    They stay in your accounts and keep counting as savings, not income. Restoring the goal brings its links back. Deleting it permanently removes the links, so they count as ordinary income from then on.
+  </Accordion>
+  <Accordion title="What happens to a deleted debt's payments?">
+    They stay as expenses. Restoring the debt brings its payments back. Deleting it permanently removes the payment records and links, but not the transactions.
+  </Accordion>
+  <Accordion title="What happens to the debts in a deleted group?">
+    They stay and appear as **Ungrouped** until you restore the group.
+  </Accordion>
+  <Accordion title="Can a goal or debt have no account?">
+    No. You can change the account, but each one always has one. New ones start on your primary account.
+  </Accordion>
+</AccordionGroup>
+
+## On your phone
+
+You can add goals, contributions, debts, payments, and groups in **Savings** and **Debts**.
+
+## Related
+
+- [Transactions](/apps/finance/transactions#link-a-debt-or-savings-goal): link a movement you already recorded
+- [Recurring rules](/apps/finance/recurring): how monthly payments are confirmed
+- [Forecast](/apps/finance/forecast): see which goals your surplus can cover
+- [Goals](/apps/goals): track goals that are not about money

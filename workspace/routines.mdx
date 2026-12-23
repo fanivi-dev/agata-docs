@@ -1,185 +1,108 @@
 ---
 title: "Routines"
-description: "Recurring routines (training, habits, and time blocks) and their tracking."
+description: "Create habits, trainings, and time blocks that repeat, mark your days, and keep your streaks."
+icon: "repeat"
 ---
 
-**Routines** models recurring habits and time blocks (beyond a one-off task): streaks, per-day logs, reminders. It is the **Routines** tab of [Activities](/apps/activities) (`/@handle/activities/routines`); its categories are [Activities categories](/apps/activities#categories) at `/@handle/activities/categories`. Activities is always on, so every Studio has it. Before 2026-11-07 Routines was its own Workspace app at `/@handle/routines`; those addresses, including shared habit links, no longer open.
+A routine is something you do again and again: a habit, a training, or a block of time. Agata puts it on the right days and keeps its history and streak. Open **Routines** inside [Activities](/apps/activities) (`/@handle/activities/routines`). For something you do once, use a [task](/workspace/tasks).
 
-Habit and time-block links in Studio lists and cards open the routine's [own page](/getting-started/navigation#opening-items).
+## Create a routine
 
-## Mobile
+<Steps>
+  <Step title="Start a new one">
+    Select **New routine** in Routines, or **New activity** on the Activities day.
+  </Step>
+  <Step title="Name it and pick its kind">
+    Choose **Training**, **Habit**, or **Time block**. A habit cannot become a time block later, or the reverse. Each name can be used once in the Studio.
+  </Step>
+  <Step title="Set when it happens">
+    Choose how it repeats, then its **Start time** and **End time**. Without a time, it runs from 09:00 to 10:00.
+  </Step>
+  <Step title="Save it">
+    Select **Create activity**. Turn on **Create more** first to add several habits or time blocks in a row.
+  </Step>
+</Steps>
 
-The Agata mobile app keeps Routines inside Activities at the web's paths. The
-Activities home is the day (the week strip, the check-in, and Today's plan
-with its Now block), and **Routines** (`/activities/routines`) lists training, habits, and
-time blocks with kind scopes, a category filter, search, this week's marks,
-and streaks. **New routine** has one kind control: Training authors steps and
-the schedule together (every training owns its routine, so there is no link
-step), and Habit and Time block use the routine form with recurrence,
-weekday-specific times, sharing, categories, the person it is for in
-multi-member Studios, and reminders. One routine detail (`/activities/routines/:activityId`)
-serves every kind with day tracking and undo, **Start training** and **Mark as
-done** (which logs a session from the day's steps), a habit's paginated
-history, and restore from Recently deleted; editing, archive controls, reset
-history, and delete are in the detail's **⋯** menu, and a training's step
-opens a native **Edit exercise**. Routine categories are Activities categories (native Activities categories screen). Access
-and editing follow your access to Activities in the current Studio.
+A training also asks for its exercises. See [Create a training](/apps/activities/training#create-a-training).
 
-Nutrition-managed meal blocks remain read-only in Routines and are changed in
-Nutrition. Permanently deleting a routine with stored images remains on the
-web so its attached files are cleaned up safely.
+## Choose a kind
 
-## What you can do
+| Kind | Use it for | Streak | In Calendar |
+| --- | --- | --- | --- |
+| **Habit** | Reading, stretching, taking vitamins | Yes | Yes |
+| **Training** | Anything with steps to follow and log | Yes | Yes |
+| **Time block** | Sleep, work, meals, transport | No | No |
 
-- **Choose who it is for.** A routine belongs to at most one member, because completion and streaks are kept per routine, not per person. A new routine is for its creator (else the Studio's sole assignable member); the **For** chip picks another member or **No one**. Email reminders go to the owner, else the creator.
-- Define a routine with schedule and recurrence (daily / weekly / monthly / custom), including slots per weekday
-- Editing weekly recurrence also updates its weekday time slots: removed days lose their slots, retained days keep their times, and added days use the routine's default times. Clearing the weekday selection or switching to another recurrence type clears weekday slots. A schedule edit starts on the editor's today: past days, month grids, streaks, completion rates, and week history keep the schedule that was in force on each day, while editing again on the same day updates today's schedule instead of adding another boundary. The detail schedule, routine lists, and future reminders use the latest schedule.
-- **New routine** opens **New activity**, one dialog for every kind: **Name**, then a kind control (**Training** · **Habit** · **Time block**). Habit and Time block show a row of chips: the recurrence (**Daily**, **Weekly** with its days and per-day times, **Monthly**, or **Custom** with its interval and unit), **Start time**, **End time**, **Email reminder** (with **Remind me**; not on time blocks), and **Details**, which opens a details field in place. Without a chosen time, a habit or time block starts at 00:00 and ends at 01:00. Submit with **Create activity**. For a habit or time block, the footer's **Create more** switch keeps the dialog open for the next routine: it clears the name and details and keeps the kind, times, recurrence, and email reminder. It is hidden on phones. **Training** is described in [Training](#training) below. The Routines tab, the Activities hub and quick capture all open this dialog
-- Choose the **type** on create (training, habit or time block); a habit or time block keeps its type after it is created
-- New habits and time blocks receive a random color automatically. A color explicitly supplied on creation is preserved; the assigned color stays the same across occurrences.
-- **Habits:** mark complete / cancel the day (with optional reason), streaks and completion rate derived from their logs. Habits can be shared with subscribers. Subscribers see `/@handle/activities/routines/:id` with the name, description, image, and recurrence — no logs, streaks, owner, or reminders.
-- **Time blocks:** hold time in the day (sleep, meals, transport…); they do not appear in Calendar. No manual marking and no streak. In the Activities day, a block that has ended folds into **Earlier today** without creating a log
-- **Meal blocks:** each enabled Nutrition meal slot also appears as a daily time block managed by the Studio's **Slots** settings. Meal blocks cannot be deleted — disabling the meal slot hides the block, re-enabling brings it back. A Studio always keeps at least one active meal block, so Routines is never empty. Meal blocks are owned by the Studio, not by a member: they have no **For** owner, belong to no one's personal routine totals, and follow the Studio's meal slots for everyone. A planned meal can override its block's schedule for that day; the Activities day follows that override for the current week
-- **The day lives in Activities.** The [Activities hub](/apps/activities#the-hub-is-the-day) (`/activities`) shows every routine of the day in **Today's plan**: the day bar, **Earlier** (with **Earlier today**), a **Now** block (**Mark done** for habits, **Start training** and **Mark as done** for training, and a **⋯** menu to cancel the day with or without a reason), and **Later today**, each row with its start and end time, length, kind icon, and photo or tile. A habit or training row ends with a ring that fills with the routine's time and marks it done when selected; a time block has no ring. Free gaps have an add button. Beside the plan sit this week's numbers and habit marks. The date title with **‹** and **›** (and **Today** when you are on another day) moves through the days; selecting the title opens a date picker. A habit is due when it is not archived, it is not a time block, and the schedule engine says it occurs that day — the same rule as the Today habits total, the Today day strip, and the Activities **This week** habits row. A weekly habit with no selected weekdays, and a monthly habit, occur on every day on or after they were created. A custom habit occurs on the dates counted from its creation by its interval. Selected weekdays and weekday time slots still limit a habit to those days. Done means that day's log is completed and not canceled. Skipping a day keeps the streak
-- A routine whose end time is at or before its start continues to midnight on that day
-- **The Routines list** (`/activities/routines`) shows every routine grouped as Training, Habits, and Time blocks, with **All**, **Training**, **Habits**, and **Time blocks** scopes and counts, search over the routine's text, its training's steps, and its categories ([Activities search](/apps/activities#search)), a **Category** filter, and **List** or **Cards** under **Display**. Each row shows the routine's kind, schedule (days and time), this week's marks (done, skipped, missed, today, to do, not scheduled; a scheduled day before today with no mark is missed), and its streak or when it was last done; time blocks are shown in the day only. Archived routines leave the groups; the **Status** filter in the bar opens **Archived** routines with their count, and **⋯** opens **Recently deleted**
-- **Archive** without deleting the routine: it stops counting in the Activities day (agenda, progress, day streaks); it stays reachable through the **Archived** status on the Routines list so you can unarchive or edit it. Deleting is separate and keeps the archive state. Canceling one day stays a log, not a delete
-- **Reset history** (habits, detail ⋯ menu): deletes logs, streaks, and completion rate so the habit behaves as newly created, without losing the current schedule, schedule versions, or settings
-- The **detail** has the same anatomy for every kind: the **hero** (the cover photo as a band with **Change cover** or **Add cover**; over its foot the kind, the name edited in place, a line that says what the routine is, **Active**, the ⋯ menu with **Cancel day**, **Routine settings** for a training, **Remove cover**, **Reset history** and **Delete**, and the property chips **Repeats**, the time, **For** where the Studio has several members, **Categories**, **Share** on habits and trainings, and **Reminders**) beside the **Now** card, which holds the kind's one primary action; then the **Pulse** card with this week's chain and the kind's numbers; then the kind's part beside a rail. A **time block**'s Now card counts down to the next block and offers **Remind me to wind down** 30 minutes before it; its Pulse shows the hours it holds per week and **How it fits** with the Studio's other timed routines; its part holds **Hours** (a 24-hour dial with draggable start and end), **Your day** (the block beside the other routines of the day, with a Now marker) and **Schedule** (one row per group of days that share hours); it has no done/not-done and no streak. A **habit**'s Now card is a round **Mark done** button with **Not today** and, once done, **Undo**, above the fire mark with the streak and, once done, the next stop; its Pulse shows the week's days and the next milestone (3, 7, 21 and 30 days in a row, with the date a run would reach it); **The road ahead** has **Month** (the month's calendar with the current run, each run day's step and the milestones pinned, where selecting a past day opens it in **Selected day** to **Mark done**, **Mark missed**, mark it canceled or restore it) and **Year** (the year's figures and a tile per month that opens that month); its rail holds **Patterns** (days done and the best weekday after two full weeks), **Longest runs** and **Why this habit** (the routine's description). Selecting a status saves it immediately. The grids mark a day only when that habit occurs on it; unscheduled days stay empty. A **training**'s Now card shows today's session with **Start training** and **Mark as done without logging**; its Pulse chain is the day picker, with sessions this week, the streak against the best one and time trained over eight weeks; its part holds three tabs: **Day** (the picked day's session), **Calendar** (the same **The road ahead** as a habit, over the routine's day logs) and the **Exercise library** (see [Training](#training)). Category names are managed in Activities's **Categories** tab. Routines are **not** linked to a project
-- Active scheduled habits appear in the studio [Calendar](/workspace/calendar) automatically. Time blocks stay in Routine and do not appear in Calendar. Email reminders with an offset remain optional
-- Every routine can have a cover image: **Add a cover image** or **Change cover** on the detail opens upload from device or **AI generation** (pre-filled prompt, preview, then confirm), and **Remove cover** in the ⋯ menu deletes it. A habit or time block shows its photo as its tile in Activities; without one, the tile uses the routine's color and initial.
-- Use the detail categories picker and goal linking controls to organize routines manually. AI requests begin in Aura, beside the page.
-- Routines use [Activities categories](/apps/activities#categories), the catalog shared with custom metrics and check-ins, with up to 5 per routine. A training's categories belong to its routine, so its workout shows the same set. The **Category** filter narrows the list to one category through `?category=<id>` and offers the categories assigned to listed routines. **Manage categories** beside the picker renames, deletes, restores, or permanently deletes them: deleting hides a category and keeps its assignments for restoration; permanent deletion removes the assignments. Names are unique among active categories. Activities › **Categories** (`/activities/categories`) counts each category's Training, Habits, and Time blocks; a count opens this list filtered to that category and kind. Before 2026-11-07 routines had their own catalog; its categories moved into Activities categories, merging with an existing category of the same name.
+## Set the schedule
 
-Ownership follows the [single-member Studio rule](/concepts/studios#assignment-in-a-single-member-studio): in a single-member Studio new routines belong to the sole eligible member and the **For** control stays hidden. In a multi-member Studio a new routine belongs to its creator unless another member is picked.
-
-## Training
-
-A **training** is a routine with steps: its schedule and its Activities workout are one record. There is nothing to link or unlink.
-
-- In **New routine**, **Training** shows **Paste your plan** with **Read routine** (or **Continue to review**) and **or Build it by hand**, above the same chips. Reading finds the days and steps, asks about lines it could not read, and opens the review; **Create activity** saves the schedule and the steps together. Until **Repeats** is picked, the plan's days make a weekly schedule (every day when the plan names no day); until a time is picked, the training runs 09:00–10:00. **Build it by hand** asks for the name and sport and creates the routine without steps; **Plan exercises** opens its detail ready to add them.
-- The Pulse chain has one node per day, Monday first: done days show a check and the minutes logged, today rings in the accent with its start time, and rest days stay quiet. The node picked (today, else the next scheduled day) opens below as the session card: the day's status, title, and step and set totals. When a day has at least three steps and starts and ends with a duration-only step, those are grouped as **Warm-up** and **Cool-down** around **Main**. Each step row shows its exercise's reference picture, name, dose and what it was last logged at, and one chip per set (one chip for a time or distance); selecting a chip edits that day's sets, reps, and rest in place. The day's ⋯ menu holds **Rename**, **Move day**, **Select exercises** for moving, duplicating, or deleting several steps, and **Clear day**. The rail beside it holds **History** and one card with **How to run it** and **Files and videos**. **Routine settings** edits the sport, target duration, usual intensity, summary, how to run it and categories.
-- **Exercise list.** A training keeps each exercise once (name, measure, usual dose, how to do it, caution, and up to 6 images and 3 videos), and its days place them; changes reach every day that uses it, and each day keeps its own dose. Exercises are created and placed on days in the **Exercise library** tab, which lists them with their reference picture, usual dose, days (the picked day stands out) and last time, and offers **Edit exercise**, **Add to days**, **Merge**, **View history**, and **Delete** (only for an exercise on no day). The training shows the current exercise's first reference large, its how-to, and **Last time** from any day. Details: [Exercise list](/apps/activities#exercise-list). Public routine pages do not show references.
-- **Start training** opens the full-screen training (`/activities/routines/train/:workoutId`, `?day=` for another weekday). Saving a session marks the routine done for that day, and **Mark as done** (or ticking it in Today) logs a session for that day with the steps planned for it, unless the day already has one.
-- **History** lives inside the training. Its rail card shows the recent sessions, and **Show all** swaps the plan for every session of that training, newest first by month, with **Show older** and **Back to plan**. A session opens its detail (steps, sets, minutes, notes) with **Delete**, which offers **Undo**, and **Edit**, which reopens the full-screen training on that session (`/activities/routines/train/:workoutId?session=:sessionId`) pre-filled; **Save changes** corrects it. A session is always a planned training done: nothing logs a free-standing one.
-- On **Today**, **Start activity** opens the training directly.
-- Renaming the routine renames its workout. Sharing a training shares the routine and its steps with the same audience. Deleting either one moves both to Recently Deleted, and restoring either restores both.
-
-## Adherence summary
-
-Aura's adherence summary covers active and archived habits, time blocks, weekly adherence, streaks, and daily load. Archived habits do not lower adherence.
-
-## Activities and how you feel
-
-**Activities and how you feel** helps you explore how your activity records
-sit alongside your day and sleep ratings. It is its own card under the hub's
-**Activities** card.
-
-- **A pattern.** The headline says what the comparison found, such as
-  **More good days with Weekly review** or **Fewer good nights after Late
-  workout**. Two rows of dots follow, one dot per rated day (or night), filled
-  when it was rated 3 of 3: one row for days with the activity, one for
-  **Other days**. Under them sit the gap in points and, when the evidence is not
-  clear yet, a rough estimate of how many more weeks of check-ins could make it
-  clear. An evidence chip (**Clear**, **Emerging**, **Too early**) explains
-  itself on hover. The arrows page through every pattern in ranked order;
-  **See all patterns** opens the explorer.
-- **Too early.** While no activity has enough data, the card lists the two
-  activities closest to a first comparison with what each still needs (rated
-  days with it, without it, or more weeks) and a progress bar. **Rate today**
-  scrolls to the check-in and focuses **Your day**; it is hidden once today is
-  rated or without edit access.
-- With no tracked activity at all, the card explains the requirements, and
-  **How these comparisons work** opens the method.
-
-The explorer's header shows the period in one line (dates and the last 60
-days) and its footer one line: patterns, not causes. It lists patterns on the
-left in two groups, **Better days and nights** and **Tougher days and nights**,
-strongest evidence first, each row with the gap and a small plot of its likely
-range against zero. **All**, **Your day** and **Following night** filter the
-list, with counts. The selected pattern shows on the right, kept short: the gap
-with both rows of dots, counts and shares (an info button explains the dots),
-then **How sure is this?** as one line: the evidence chip (hover for its
-reason), **Settled** or **Not settled yet** with the likely range, and how many
-more weeks could make it clear. **Why** unfolds the range plots, the
-weekday-matched gap and the sentences behind the verdict. **Rating mix** (1, 2
-and 3 ratings on each side) is folded too, activities **Often logged the same
-days** carry their note in a tooltip, and **Open activity** opens the routine.
-**How these comparisons work** replaces the detail with the method, its
-evidence levels open and **What it takes** and **Limits** folded.
-
-The comparison uses your own check-ins and routines assigned only to you,
-or created by you with no assignee. It excludes time blocks, hidden and
-deleted routines, and other members' check-ins. A completion counts only
-when its log is completed and not canceled. **Other days** means there is no
-completion record; it does not establish that you did not do the activity.
-
-The window covers the last 60 finished calendar days, ending yesterday.
-Each routine's comparison starts with its first completion or skip in that
-window, so earlier days do not become an assumed baseline. Your day rating
-belongs to the activity's own day; sleep belongs to the following morning,
-which can include today's sleep check-in. Missing ratings are omitted,
-rather than counted as poor results. Each day counts once. A pattern needs
-at least six rated observations on each side, an observation span of at
-least 21 days, and a difference of at least 15 points in the share of good
-ratings (3 of 3). Gaps are whole percentage points, shown as **points**.
-
-How the evidence is judged:
-
-- **Likely range.** An approximate 95% interval for the difference, using
-  Wilson intervals and the Newcombe difference method. These exploratory
-  ranges assume independent observations; days can influence one another,
-  and scanning several activities can produce chance patterns.
-- **Repeats.** Whether the direction repeats across the two halves of the
-  observed period, is mixed, or needs more data. Repeating requires at least
-  three observations on each side in each half, with both differences at
-  least ten points in the same direction.
-- **Evidence level.** **Clear** when the likely range stays clear of zero and
-  the direction repeats; **Emerging** when one of the two holds; **Too early**
-  when neither does.
-- **Ranking.** Patterns are ordered by the edge of the likely range nearest
-  zero (the lower edge for gains, the upper edge for losses), so a pattern
-  whose range sits further from zero comes first, then by repetition, by the
-  smaller side's sample, and by the size of the gap.
-- **When it could be clear.** For a pattern whose range still includes zero,
-  the estimate scales both sides at the observed pace until the half of the
-  range facing zero fits inside the gap. It names the side that limits it
-  (days with the activity, days without it, or both). Over 12 weeks it reads
-  “more than 12 weeks”. It is a planning aid, not a power calculation.
-- **Weekdays.** A comparison using the weekdays represented on both sides,
-  where there are at least six observations per side and at least half of
-  each side is covered. Each weekday receives the same weight on both sides,
-  based on the smaller observation count, to reduce differences caused by
-  weekday mix. The explorer says whether matching weekdays keeps, shrinks
-  (under half), or reverses the gap, or that there is too little overlap.
-- **Often logged the same days.** Up to two other activities completed on at
-  least 80% of the rated completion days, with at least four overlapping days.
-
-A clear, repeating, weekday-matched pattern still does not establish cause:
-timing, other activities, missing records, and factors you do not track can
-influence the result.
-
-## Routes
-
-| Route | Use |
+| Repeats | What it means |
 | --- | --- |
-| `/activities/routines` | The Routines list: `?kind=training\|habits\|blocks`, `?category=`, `?searchTerm=`, `?view=cards`, and `?status=archived`. The day view is the Activities hub (`/activities?date=YYYY-MM-DD`).  |
-| `?settings=recently-deleted&list=routines` | Recently Deleted Routines. Logs and archive state stay. Restore keeps the same routine and schedules only a future reminder; Delete removes it permanently after confirmation. Rows show the scheduled permanent-deletion date; routines are purged automatically 30 days after deletion |
-| `/activities/routines/:activityId` | Detail (every kind) |
-| `/activities/routines/train/:workoutId` | Full-screen training; `?day=` picks the weekday, `?session=` edits that logged session |
+| **Daily** | Every day |
+| **Weekly**, with days | Only on those days, each with its own time if you want |
+| **Weekly**, no days | Once in each calendar week, on any day |
+| **Monthly** | Once in each month, on any day |
+| **Custom** | Every few days, weeks, or months |
 
-Routines are unlimited on every plan, within abuse safeguards.
+For habits and trainings, change the schedule from the chips at the top of the routine. A change applies from today: past days, streaks, and rates keep the schedule they had.
 
-## Auditing
+A time block has its own editors. In **Hours**, drag the moon or the sun, or type the times. In **Schedule**, choose **Different hours on some days** to split days off.
 
-An external reviewer, such as an accountant or coach, can review Activities, routines included, as
-an expiring, read-only **Auditor** member. Owners and admins grant read access to
-this section with a required expiry date; the reviewer produces their report
-outside Agata. See [Auditors](/platform/auditors).
+## Mark your days
 
-## Undo after deleting
+Open a habit and select **Mark done**, or mark it from the day in Activities or from [Today](/workspace/today). **Undo** takes it back.
 
-Deleting a routine offers Undo for 10 seconds. Restoring it brings back its
-logs and links; removing its attached images is not undoable.
+To correct a past day, select it under **The road ahead** and choose **Mark done**, **Mark missed**, or **Canceled**. A training has the same calendar in its **Calendar** tab, which changes only the day's mark. To log what you did, see [Training](/apps/activities/training).
 
-Routine insight totals and adherence include only routines assigned to the viewer. Another member's routines remain visible individually when the viewer has Activities access, but never enter their personal totals.
+## Skip a day without losing your streak
+
+Select **Not today** on a habit, or **Cancel day** in the **⋯** menu, and add a reason if you want. A canceled day keeps your streak going but does not add to it. A scheduled day that you leave unmarked counts as missed.
+
+## Follow your streak
+
+A streak counts the scheduled days you completed in a row. If a routine happens once a week or once a month, it counts weeks or months.
+
+A habit's page shows your best streak and the next milestone: 3, 7, 21, and 30 in a row. It also has the **Month** and **Year** views, your **Longest runs**, and your best weekday, which appears after two full weeks.
+
+You can ask Aura for an adherence summary. It covers only the routines assigned to you.
+
+## Choose who it is for
+
+A routine belongs to one person at most, because it has one history and one streak. A new routine is yours. In a Studio with several members, use the **For** chip to pick someone else or **No one**. If each person needs their own streak, create one routine for each.
+
+Habits and trainings can be shared with **Subscribers** from their **Share** chip. Subscribers see the name, description, image, and schedule, plus the steps of a training. They never see your marks, streaks, sessions, or caution notes. See [Share with subscribers](/platform/sharing).
+
+## Pause, reset, or delete
+
+- **Active** switch: turn it off to archive the routine. It leaves your day and keeps its history. Find it in Routines under **Status** > **Archived**.
+- **Reset history** in the **⋯** menu clears the marks and streaks of a habit or training and keeps its settings. It cannot be undone. Logged training sessions stay.
+- **Delete** moves the routine to [Recently Deleted](/platform/recently-deleted) for 30 days, with its history. Restoring a training brings back its exercises too.
+
+## Fine print
+
+<AccordionGroup>
+  <Accordion title="How do reminders work?">
+    Turn on **Email reminder** for a habit or training and choose 30 minutes, 1 hour, or 1 day before. The email goes to the person the routine is for, or to its creator when it is for no one. A time block offers **Remind me to wind down**, 30 minutes before it starts.
+  </Accordion>
+  <Accordion title="Why are there meal blocks I did not create?">
+    Each meal slot you use in [Nutrition](/apps/nutrition) appears as a daily time block. Change its time or turn it off in Nutrition. You cannot delete it from Routines, and it does not belong to any member.
+  </Accordion>
+  <Accordion title="Can a routine cross midnight?">
+    Yes. If its end time is at or before its start time, that day's part runs until midnight.
+  </Accordion>
+  <Accordion title="Can I add a photo?">
+    Yes. **Add a cover image** lets you upload one or generate it with AI, which uses [AI credits](/aura/credits). Without a photo, the routine shows a color and its initial.
+  </Accordion>
+  <Accordion title="Is there a limit?">
+    Every plan includes unlimited routines, within a high safety limit that prevents abuse.
+  </Accordion>
+</AccordionGroup>
+
+## On your phone
+
+The phone app creates, edits, archives, and marks every kind of routine. **Archive routine**, **Edit schedule**, and **Reset history** are in the routine's **⋯** menu.
+
+## Related
+
+- [Training](/apps/activities/training): plan exercises and log sessions
+- [Categories](/apps/activities#categories): group your routines
+- [Reminders](/workspace/reminders): get a nudge for something that is not a routine

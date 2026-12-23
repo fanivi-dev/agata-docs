@@ -1,62 +1,66 @@
 ---
-title: "Studio apps"
-description: "Domain mini-apps: goals, finance, library, classes, nutrition, Activities, focus, aura."
+title: "All apps"
+description: "What each Agata app is for, and which ones a Studio can turn off."
+icon: "layout-grid"
 ---
 
-Besides the Work core, Agata includes **domain apps** with their own shell and theme.
+A Studio is made of apps that share the same people, calendar, and Aura. Open them from **Apps** at the foot of the side navigation, or press `⌘K` (`Ctrl+K` on Windows) and type a name.
 
-<CardGroup cols={2}>
-  <Card title="Goals" icon="bullseye" href="/apps/goals">
-    Goals and progress with links to other entities.
+## Everyday apps
+
+These are always on.
+
+<Columns cols={2}>
+  <Card title="Today" icon="sun" href="/workspace/today">
+    Your day in order: tasks, routines, meals, and reminders.
+  </Card>
+  <Card title="Tasks and projects" icon="circle-check" href="/workspace/tasks">
+    What has to get done, on its own or inside a project.
+  </Card>
+  <Card title="Notes" icon="notebook-pen" href="/workspace/notebook">
+    Write things down and keep them in notebooks.
+  </Card>
+  <Card title="Activities" icon="activity" href="/apps/activities">
+    Routines, training, check-ins, and trends.
+  </Card>
+  <Card title="Aura" icon="sparkles" href="/aura">
+    The assistant that reads your Studio and does things for you.
+  </Card>
+</Columns>
+
+## Apps you can turn off
+
+<Columns cols={2}>
+  <Card title="Focus" icon="timer" href="/apps/pomodoro">
+    Timers for focused work, with your history and a target.
   </Card>
   <Card title="Finance" icon="wallet" href="/apps/finance">
-    Accounts, transactions, budgets, debts, and savings.
-  </Card>
-  <Card title="Library" icon="books" href="/apps/library">
-    Items, collections, and media/reading tracking.
-  </Card>
-  <Card title="Classes" icon="play" href="/apps/classes">
-    Recorded lessons and ordered programs for a Studio audience.
+    Accounts, transactions, budgets, savings, and debts.
   </Card>
   <Card title="Nutrition" icon="utensils" href="/apps/nutrition">
-    Planned and eaten meals, recipes, and groceries (shopping list and pantry).
+    Planned and eaten meals, recipes, and groceries.
   </Card>
-  <Card title="Activities" icon="heart-pulse" href="/apps/activities">
-    Check-ins, metrics, and workouts.
+  <Card title="Library" icon="library" href="/apps/library">
+    What you want to read, watch, or listen to, and who you follow.
   </Card>
-  <Card title="Focus" icon="timer" href="/apps/pomodoro">
-    Focus timers and sessions.
+  <Card title="Goals" icon="target" href="/apps/goals">
+    Goals with progress you can measure, and boards to picture them.
   </Card>
-  <Card title="Aura" icon="robot" href="/apps/agent">
-    Studio AI chat.
+  <Card title="Classes" icon="graduation-cap" href="/apps/classes">
+    Video lessons and programs for your members and subscribers.
   </Card>
-</CardGroup>
+</Columns>
 
-## App visibility
+## Turn an app on or off
 
-The Studio **owner** decides which of these apps exist in the Studio. In
-Studio settings > General, the **Available apps** card turns Finance,
-Nutrition, Library, Goals, Classes, and Focus on or off for everyone. Admins
-see the card read-only. Every Studio starts with all of them on.
+The Studio owner does this in **Studio settings** > **General** > **Available apps**. Every Studio starts with all of them on, and admins can see the settings but not change them.
 
-| Area | Availability |
-| --- | --- |
-| Finance, Nutrition, Library, Goals, Classes, Focus | Owner turns each on or off |
-| Now, Today, Work, Notes, Tags, Activities (with Routines) | Always on |
-| Aura, Inbox, Studio settings | Always on |
+An app that is off disappears for everyone, the owner included: from navigation, search, Today, and Aura. Its reminders stop. Its data is kept and comes back when you turn it on again. See [Available apps](/concepts/studios#available-apps).
 
-An app that is off is unavailable to everyone, the owner included: it leaves
-navigation, search, capture, and shared catalogs, its addresses redirect,
-Aura refuses it, and its records and reminders disappear from Today and
-other cross-app surfaces. Its data and member access are kept; turning it back
-on restores them. Which members may open an app that is on is separate: see
-[Memberships and section access](/concepts/studios#members). Full behavior:
-[Available apps](/concepts/studios#available-apps).
+An app can be on and still not appear for you, because each member's access is set separately. See [Members and roles](/platform/members).
 
-## How to switch apps
+## Related
 
-- Shell launcher
-- Command palette (⌘K)
-- Links within the same Studio
-
-Each app has its own accent color.
+- [Find your way around](/getting-started/navigation): open apps, tabs, and items.
+- [Studios](/concepts/studios): what a Studio is and its settings.
+- [Agata on your phone](/getting-started/mobile): what the phone app covers.

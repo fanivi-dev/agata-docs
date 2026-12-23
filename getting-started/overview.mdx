@@ -1,90 +1,72 @@
 ---
 title: "What is Agata"
-description: "Product vision: a personal assistant that turns goals into next steps, grounded in a unified studio."
+description: "One place for your tasks, money, habits, and notes, with an assistant who tells you what comes next."
+icon: "compass"
 ---
 
-Agata is a **personal assistant** that turns what you want into a plan and supported next steps. It is grounded in a **studio** of day-to-day and work tools. Studios can also **share** selected items — such as recipes, Library items, goals, published notes, and habits — with people who are not members.
+Agata keeps your work and your life in one place and helps you decide what to do
+next. You say what you have on your mind, and **Aura**, the assistant, puts each
+thing where it belongs.
 
-## In one sentence
+## The idea
 
-> A personal assistant that turns goals into next steps, grounded in one studio of specialized apps. Now is where it opens; Aura is the agent.
+Most days are spread over many apps: one for tasks, one for money, one for
+habits, one for notes. In Agata they share the same day. A payment, a training
+session, and a deadline show up together, and Aura can read them all when you ask
+"what should I do now?".
+
+You do not have to set anything up first. Agata opens on **Now**, which shows one
+thing to do and why. The detail is there when you want it.
 
 ## Who it is for
 
-| Mode | Who | Focus |
-| --- | --- | --- |
-| **Personal** | One person | Full life + productivity; optionally share selected items |
-| **Members / brand** | Studio with members | Collaboration on notes, tasks, projects; share lists without adding every reader |
+- **You, on your own.** Every account starts with a free personal Studio, with
+  every app on.
+- **A family or a small team.** Invite people and choose which areas each one can
+  open.
+- **People who sell what they know.** Create a Studio, share recipes, classes, or
+  plans, and charge for a [membership](/platform/memberships).
 
-## The three layers you will see in the app
+## What is inside
 
-```txt
-Studio  →  identity + members + billing
-     └── Studio apps  →  tasks, finance, Activities…
-     └── Share     →  Team only or Subscribers
-```
+<Columns cols={2}>
+<Card title="Now and Today" icon="zap" href="/workspace/now">
+The next thing to do, and everything planned for the day.
+</Card>
+<Card title="Aura" icon="sparkles" href="/aura">
+Ask, plan, or tell her what happened. You decide what she does alone.
+</Card>
+<Card title="Work and Notes" icon="folder-kanban" href="/workspace/projects">
+Projects, tasks, and a place to write.
+</Card>
+<Card title="Apps for the rest" icon="layout-grid" href="/apps/overview">
+Activities, Finance, Nutrition, Goals, Library, Classes, and Focus.
+</Card>
+</Columns>
 
-Detail: [Product model](/concepts/product-model) and [Studios, members, and subscribers](/concepts/studios).
+All of it lives in a **Studio**: a space with its own people, content, and plan.
+You can have more than one, and their content stays separate. See
+[How Agata fits together](/concepts/product-model).
 
-## Product surfaces
-
-### Core
-
-- **Inbox** — Notifications (`/@handle/inbox`), Messages (`/@handle/inbox/messages`), and personal Requests (`/@handle/inbox/requests`).
-- **Now** — where Agata opens ([detail](/workspace/now)): the next action and the decisions that wait for you.
-- **Today** — the daily page ([detail](/workspace/today)): Today, Week, and Calendar tabs.
-- **Routines** — training, habits, and time blocks ([detail](/workspace/routines)): the Routines tab of Activities; their categories are Activities categories.
-- **Work** — Projects, Tasks (My tasks), and Tags ([detail](/workspace/projects)). Projects is the entry point. The Tasks list is not the Inbox.
-- **Notes** — rich-text writing and groups ([detail](/workspace/notebook)).
-
-### Apps
-
-- [Goals](/apps/goals) · [Finance](/apps/finance) · [Library](/apps/library) · [Classes](/apps/classes)
-- [Nutrition](/apps/nutrition) · [Activities](/apps/activities) · [Focus](/apps/pomodoro)
-
-### AI
-
-- **Aura** — the Studio's agent, in the center of every member page; conversations live at `/@handle/chat`.
-
-### Platform
-
-- Accounts and sign-in
-- [Plans and billing](/platform/billing-plans)
-- [Connections](/platform/connections) (people network), the Activity log (owners and admins), and [feedback](/platform/feedback)
-
-## How navigation feels
-
-- The side navigation on the left, Aura in the center, and the page you asked for on the right ([Navigation](/getting-started/navigation)). Inbox stays inside the current Studio; Your studios and Subscriptions open in one large dialog
-- **⌘K** to jump between areas
-- Each app can tint the UI with its **theme**
-
-Short guide: [Navigation and shell](/getting-started/navigation).
-
-## First steps
+## Your first steps
 
 <Steps>
-  <Step title="Enter the app">
-    Sign-in / sign-up. See [Auth](/platform/auth).
-  </Step>
-  <Step title="Open or create a studio">
-    Everything lives under `/@handle/…`. See [First studio](/getting-started/first-studio).
-  </Step>
-  <Step title="Start from Now, or tell Aura">
-    **Now** (`/@handle/now`) shows the next action, and Aura's field below it takes anything you want to say. **Today** (`/@handle/today`) is the daily page: see what is due now, change day if needed, and add a reminder or schedule a task.
-  </Step>
-  <Step title="Explore the apps">
-    Finance, Activities, Notes, and more, depending on what you need today.
-  </Step>
+<Step title="Create your account">
+Sign up at `agata.in`. Your personal Studio is ready when you get in.
+</Step>
+<Step title="Tell Aura what is on your mind">
+Tasks, plans, expenses, all at once. She sorts them.
+</Step>
+<Step title="Do the first thing on Now">
+Mark it done, and the next one appears.
+</Step>
+<Step title="Open one app">
+Start with the one you need this week and leave the others for later.
+</Step>
 </Steps>
 
-## Quick glossary
+## Related
 
-| Term | Meaning |
-| --- | --- |
-| **Studio** | The container for your apps, members, and content |
-| **App** | Domain (tasks, finance…) with routes and a theme |
-| **Account** | Owns Studios directly; each Studio has its own members and billing |
-| **Plan** | Free or Pro — member capacity and AI credits for each Studio |
-| **Quick capture** | Create entities without leaving the current flow |
-
-More: [Glossary](/concepts/glossary).
+- [Set up your Studio](/getting-started/first-studio): your first day, step by step
+- [Find your way around](/getting-started/navigation): the parts of the screen
+- [Plans and billing](/platform/billing-plans): what is free and what is not

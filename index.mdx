@@ -1,53 +1,120 @@
 ---
 title: "Agata documentation"
-description: "What Agata does and how to use it: Studios, apps, Aura, plans, and connecting your own AI."
+sidebarTitle: "Home"
+description: "Learn to plan your day, run your projects, and work with Aura in Agata."
+icon: "house"
+mode: "custom"
 ---
 
-**Agata** is a personal assistant that turns what you want into next steps. Your
-tasks, notes, routines, money, and meals live in one **Studio**, and **Aura**,
-its AI agent, works on them with you.
+<div className="ag-home">
 
-<CardGroup cols={2}>
-  <Card title="What is Agata" icon="compass" href="/getting-started/overview">
-    The idea, the layers, and your first steps.
+<div className="ag-hero">
+  <img className="ag-hero-mark" src="/images/agata-mark.webp" alt="" width="132" height="132" noZoom />
+
+# Learn Agata
+
+Your tasks, notes, routines, money, and meals live in one **Studio**, and **Aura** works on them with you. Start with the basics, or go straight to what you need.
+</div>
+
+<div className="ag-start">
+<Columns cols={3}>
+  <Card title="Set up your Studio" icon="rocket" href="/getting-started/first-studio" cta="Start here">
+    Your first day: add a task, talk to Aura, and turn on the apps you want.
   </Card>
-  <Card title="Your first Studio" icon="house" href="/getting-started/first-studio">
-    Set up a Studio and find your way around.
+  <Card title="Meet Aura" icon="sparkles" href="/aura" cta="See what she can do">
+    What she does on her own, what she asks first, and what it costs.
   </Card>
-  <Card title="Aura" icon="sparkles" href="/aura">
-    What she can do, what she asks first, and what it costs.
+  <Card title="Connect another AI" icon="plug" href="/platform/mcp-server" cta="Connect it">
+    Work with your Studio from Claude, ChatGPT, Cursor, and others.
   </Card>
-  <Card title="Connect another AI" icon="plug" href="/platform/mcp-server">
-    Use Agata from Claude, Cursor, and other assistants.
-  </Card>
-</CardGroup>
+</Columns>
+</div>
 
 ## Every day
 
-| Page | Address | What it is for |
-| --- | --- | --- |
-| [Now](/workspace/now) | `/@handle/now` | Where Agata opens: the next action and what waits for your decision |
-| [Today](/workspace/today) | `/@handle/today` | The day, the week, and the calendar |
-| [Projects](/workspace/projects) and [Tasks](/workspace/tasks) | `/@handle/projects`, `/@handle/tasks` | Work with a goal, a date, or other people |
-| [Notes](/workspace/notebook) | `/@handle/notes` | Writing, groups, and publishing |
-| [Activities](/apps/activities) and [Routines](/workspace/routines) | `/@handle/activities` | Habits, training, check-ins, and trends |
+<div className="ag-list">
+<Columns cols={2}>
+  <Card title="Know what to do next" icon="zap" href="/workspace/now" horizontal>
+    **Now** shows your next action and what waits for your decision.
+  </Card>
+  <Card title="Plan your day" icon="sun" href="/workspace/today" horizontal>
+    **Today** holds everything due, with the week and the calendar.
+  </Card>
+  <Card title="Get work done" icon="circle-check" href="/workspace/tasks" horizontal>
+    **Tasks** and **Projects**, alone or with your team.
+  </Card>
+  <Card title="Write things down" icon="notebook-pen" href="/workspace/notebook" horizontal>
+    **Notes**, in groups, private to your team or published.
+  </Card>
+</Columns>
+</div>
 
 ## Apps
 
-| App | Address | What it is for |
-| --- | --- | --- |
-| [Goals](/apps/goals) | `/@handle/goals` | Goals, milestones, and vision boards |
-| [Finance](/apps/finance) | `/@handle/finance` | Accounts, budgets, savings, debts, and forecasts |
-| [Nutrition](/apps/nutrition) | `/@handle/nutrition` | Meals, recipes, groceries, and the pantry |
-| [Library](/apps/library) | `/@handle/library` | What you read, watch, listen to, and follow |
-| [Classes](/apps/classes) | `/@handle/learning/classes` | Recorded lessons and programs |
-| [Focus](/apps/pomodoro) | `/@handle/focus` | Focus timers and history |
+<div className="ag-apps">
+<Columns cols={4}>
+  <Card title="Activities" icon="activity" href="/apps/activities">
+    Habits, training, and how you feel
+  </Card>
+  <Card title="Finance" icon="wallet" href="/apps/finance">
+    Accounts, budgets, savings, and debts
+  </Card>
+  <Card title="Nutrition" icon="utensils" href="/apps/nutrition">
+    Meals, recipes, and groceries
+  </Card>
+  <Card title="Goals" icon="target" href="/apps/goals">
+    What you aim for, and how far along
+  </Card>
+  <Card title="Library" icon="library" href="/apps/library">
+    What you read, watch, and follow
+  </Card>
+  <Card title="Focus" icon="timer" href="/apps/pomodoro">
+    Timers and your focus history
+  </Card>
+  <Card title="Classes" icon="graduation-cap" href="/apps/classes">
+    Recorded lessons and programs
+  </Card>
+  <Card title="All apps" icon="layout-grid" href="/apps/overview">
+    What is on, and how to change it
+  </Card>
+</Columns>
+</div>
 
-## People and plans
+## Your Studio and account
 
-- [Studios, members, and subscribers](/concepts/studios): who can see and change what.
-- [Billing and plans](/platform/billing-plans): Free, Pro, and add-ons.
-- [Memberships](/platform/memberships): sell access to what you share.
-- [Accounts and access](/platform/auth): sign-in, security, and deleting your account.
+<div className="ag-links">
+<Columns cols={3}>
+<Column>
 
-New to the words Agata uses? See the [glossary](/concepts/glossary).
+### People
+
+- [Members and roles](/platform/members)
+- [Share with subscribers](/platform/sharing)
+- [Paid memberships](/platform/memberships)
+- [Messages and Inbox](/platform/messages)
+
+</Column>
+<Column>
+
+### Your data
+
+- [Undo and Recently Deleted](/platform/recently-deleted)
+- [Activity log](/platform/audit-logs)
+- [Sign-in and security](/platform/auth)
+- [Language and time zone](/concepts/locale-and-i18n)
+
+</Column>
+<Column>
+
+### Plans and help
+
+- [Plans and billing](/platform/billing-plans)
+- [AI credits](/aura/credits)
+- [Common questions](/getting-started/faq)
+- [Glossary](/concepts/glossary)
+
+</Column>
+</Columns>
+</div>
+
+</div>

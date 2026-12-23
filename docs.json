@@ -1,102 +1,269 @@
 {
-  "$schema": "https://mintlify.com/docs.json",
+  "$schema": "https://context7.com/schema/docs7.json",
   "theme": "mint",
   "name": "Agata Docs",
   "description": "What Agata does and how to use it: Studios, apps, Aura, plans, and connecting your own AI.",
   "colors": {
-    "primary": "#6366F1",
-    "light": "#818CF8",
-    "dark": "#4F46E5"
+    "primary": "#5B5FE0",
+    "light": "#8694FC",
+    "dark": "#4A4DC9"
   },
-  "favicon": "/favicon.svg",
-  "navigation": {
-    "groups": [
-      {
-        "group": "Getting started",
-        "pages": [
-          "index",
-          "getting-started/overview",
-          "getting-started/first-studio",
-          "getting-started/navigation",
-          "getting-started/faq"
-        ]
-      },
-      {
-        "group": "Concepts",
-        "pages": [
-          "concepts/product-model",
-          "concepts/studios",
-          "concepts/apps-and-shell",
-          "concepts/locale-and-i18n",
-          "concepts/glossary"
-        ]
-      },
-      {
-        "group": "Today",
-        "pages": [
-          "workspace/now",
-          "workspace/today",
-          "workspace/notebook",
-          "workspace/command-palette",
-          "workspace/achievements",
-          "workspace/keyboard-shortcuts"
-        ]
-      },
-      {
-        "group": "Work",
-        "pages": [
-          "workspace/tasks",
-          "workspace/projects",
-          "workspace/tags",
-          "workspace/calendar",
-          "workspace/reminders"
-        ]
-      },
-      {
-        "group": "Studio apps",
-        "pages": [
-          "apps/overview",
-          "apps/goals",
-          "apps/finance",
-          "apps/library",
-          "apps/classes",
-          "apps/nutrition",
-          "apps/activities",
-          "workspace/routines",
-          "apps/pomodoro"
-        ]
-      },
-      {
-        "group": "Aura",
-        "pages": [
-          "aura/index",
-          "apps/agent",
-          "aura/credits",
-          "aura/scheduled-actions"
-        ]
-      },
-      {
-        "group": "Platform",
-        "pages": [
-          "platform/auth",
-          "platform/billing-plans",
-          "platform/connections",
-          "platform/mcp-server",
-          "platform/memberships",
-          "platform/messages",
-          "platform/audit-logs",
-          "platform/auditors",
-          "platform/feedback"
-        ]
-      }
-    ]
-  },
+  "favicon": "/images/favicon.png",
   "logo": {
     "light": "/logo/light.svg",
     "dark": "/logo/dark.svg"
   },
+  "icons": {
+    "library": "lucide"
+  },
+  "background": {
+    "color": {
+      "light": "#FFFFFF",
+      "dark": "#191E28"
+    }
+  },
+  "styling": {
+    "eyebrows": "breadcrumbs"
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "Pricing",
+        "href": "https://agata.in/pricing"
+      },
+      {
+        "label": "Changelog",
+        "href": "https://agata.in/changelog"
+      }
+    ],
+    "primary": {
+      "type": "button",
+      "label": "Open Agata",
+      "href": "https://agata.in"
+    }
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Guide",
+        "icon": "book-open",
+        "groups": [
+          {
+            "group": "Get started",
+            "pages": [
+              "index",
+              "getting-started/overview",
+              "getting-started/first-studio",
+              "getting-started/navigation",
+              "getting-started/mobile"
+            ]
+          },
+          {
+            "group": "Plan your day",
+            "pages": [
+              "workspace/now",
+              "workspace/today",
+              "workspace/week",
+              "workspace/calendar",
+              "workspace/reminders"
+            ]
+          },
+          {
+            "group": "Get work done",
+            "pages": [
+              "workspace/tasks",
+              "workspace/task-lists",
+              "workspace/projects",
+              "workspace/boards",
+              "workspace/tags"
+            ]
+          },
+          {
+            "group": "Write and look back",
+            "pages": ["workspace/notebook", "workspace/achievements"]
+          },
+          {
+            "group": "Reference",
+            "pages": [
+              "workspace/command-palette",
+              "workspace/keyboard-shortcuts",
+              "getting-started/faq",
+              "concepts/glossary"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Apps",
+        "icon": "layout-grid",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": ["apps/overview"]
+          },
+          {
+            "group": "Activities",
+            "pages": [
+              "apps/activities",
+              "workspace/routines",
+              "apps/activities/training",
+              "apps/activities/check-ins",
+              "apps/activities/trends"
+            ]
+          },
+          {
+            "group": "Finance",
+            "pages": [
+              "apps/finance",
+              "apps/finance/transactions",
+              "apps/finance/recurring",
+              "apps/finance/budgets",
+              "apps/finance/accounts",
+              "apps/finance/savings-and-debts",
+              "apps/finance/forecast"
+            ]
+          },
+          {
+            "group": "Nutrition",
+            "pages": [
+              "apps/nutrition",
+              "apps/nutrition/meals",
+              "apps/nutrition/recipes",
+              "apps/nutrition/groceries"
+            ]
+          },
+          {
+            "group": "Library",
+            "pages": ["apps/library", "apps/library/subscriptions"]
+          },
+          {
+            "group": "Goals, focus, and classes",
+            "pages": ["apps/goals", "apps/pomodoro", "apps/classes"]
+          }
+        ]
+      },
+      {
+        "tab": "Aura and AI",
+        "icon": "sparkles",
+        "groups": [
+          {
+            "group": "Aura",
+            "pages": [
+              "aura/index",
+              "apps/agent",
+              "aura/scheduled-actions",
+              "aura/credits"
+            ]
+          },
+          {
+            "group": "Other assistants",
+            "pages": ["platform/mcp-server"]
+          }
+        ]
+      },
+      {
+        "tab": "Studio and account",
+        "icon": "users",
+        "groups": [
+          {
+            "group": "Your Studio",
+            "pages": [
+              "concepts/product-model",
+              "concepts/studios",
+              "platform/members",
+              "platform/auditors",
+              "platform/audit-logs",
+              "platform/recently-deleted"
+            ]
+          },
+          {
+            "group": "Share and sell",
+            "pages": [
+              "platform/sharing",
+              "platform/memberships",
+              "platform/messages"
+            ]
+          },
+          {
+            "group": "Your account",
+            "pages": [
+              "platform/auth",
+              "platform/billing-plans",
+              "platform/connections",
+              "concepts/locale-and-i18n",
+              "platform/feedback"
+            ]
+          }
+        ]
+      }
+    ]
+  },
   "footer": {
-    "socials": {}
+    "links": [
+      {
+        "header": "Agata",
+        "items": [
+          {
+            "label": "Features",
+            "href": "https://agata.in/features"
+          },
+          {
+            "label": "Pricing",
+            "href": "https://agata.in/pricing"
+          },
+          {
+            "label": "Changelog",
+            "href": "https://agata.in/changelog"
+          },
+          {
+            "label": "Blog",
+            "href": "https://agata.in/blog"
+          }
+        ]
+      },
+      {
+        "header": "Docs",
+        "items": [
+          {
+            "label": "Set up your Studio",
+            "href": "/getting-started/first-studio"
+          },
+          {
+            "label": "Meet Aura",
+            "href": "/aura"
+          },
+          {
+            "label": "Connect another AI",
+            "href": "/platform/mcp-server"
+          },
+          {
+            "label": "Common questions",
+            "href": "/getting-started/faq"
+          }
+        ]
+      },
+      {
+        "header": "Legal",
+        "items": [
+          {
+            "label": "Privacy",
+            "href": "https://agata.in/privacy"
+          },
+          {
+            "label": "Terms",
+            "href": "https://agata.in/terms"
+          },
+          {
+            "label": "Cookies",
+            "href": "https://agata.in/cookies"
+          },
+          {
+            "label": "Legal notice",
+            "href": "https://agata.in/legal-notice"
+          }
+        ]
+      }
+    ]
   },
   "search": {
     "prompt": "Search the docs…"
@@ -108,6 +275,10 @@
     "options": ["copy", "view", "chatgpt", "claude"]
   },
   "redirects": [
+    {
+      "source": "/concepts/apps-and-shell",
+      "destination": "/getting-started/navigation"
+    },
     {
       "source": "/platform/legal-readiness",
       "destination": "/platform/memberships"

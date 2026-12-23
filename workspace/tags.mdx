@@ -1,64 +1,67 @@
 ---
 title: "Tags"
-description: "Task labels managed in Work; Notes keeps its own."
+description: "Label tasks across projects, find everything with the same label, and keep the list tidy."
+icon: "tag"
 ---
 
-**Tags** classify tasks. Notes has its own separate [tags](/workspace/notebook). Task tags are managed under **Work**: **Tags** (`/@handle/tags`) is a tab beside Projects and Tasks, and the catalog is one list per Studio. Projects, routines, Activities check-ins, Library items, and recipes use categories owned by their app, and Finance uses its primary [Finance category](/apps/finance).
+A tag is a label for tasks, such as *Waiting* or *Phone calls*. Use tags for what
+cuts across projects. Open them in the **Tags** tab of **Work** (`/@handle/tags`).
 
-A tag never places a task in a project [epic](/workspace/projects#epics) or [Focus period](/workspace/projects#focus-periods); those are separate project relations. A closed Focus period keeps the tag names a task had when the period closed, so later tag edits do not rewrite that history. Task templates keep their tags and pass them to the tasks created from them.
+## Tag a task
 
-Tag names are unique among the live tags of a Studio. Writing tags or their task links needs Work write access, moving one to Recently Deleted needs Work delete access, and permanent deletion needs Work purge access.
+Select **Add tag** in the task form or on the task's page, and pick a tag or type
+a new name to create it. A task can have up to 5.
 
-## `/tags` list
+To tag several tasks at once, [select them](/workspace/task-lists#change-many-tasks-at-once)
+in the Tasks tab and add the tag.
 
-You can search tags by name and description, show only favorites, unused tags,
-or tags with a description, and sort by creation date, name, or how many tasks
-use them. Filters and sort are kept in the URL, so a link reopens the same
-list.
+## Create and edit tags
 
-Bulk actions (select mode): favorite, **recolor**, delete.
+Select **Create tag**, give it a name, and choose a color. Names can have up to
+100 characters, and two tags cannot share a name. You can add a description later
+to explain when to use it.
 
-## List navigation
+## See everything with a tag
 
-Numbered pages (`?page=`) split long lists. The page changes immediately while
-the matching tags load.
+Open a tag to see its tasks. **Add items** gives the tag to more tasks, and you
+can remove it from any of them there. You can also filter the
+[task list](/workspace/task-lists) by one or more tags.
 
-## What you can do
+## Tidy up your tags
 
-- Create and edit tags on `/tags` (name, color, favorite), or create a tag in place from a task's tag picker. **Create tag** opens the **New tag** form, which asks for a name; **Color** is a chip below it. The footer's **Create more** switch keeps the form open for the next tag: it clears the name and keeps the color. It is hidden on phones
-- View a tag's tasks, add tasks to it and remove them from it. Usage counts and the detail's linked items only include live tasks you can see: a task in Recently Deleted (or a template) drops out and comes back when it is restored, keeping its tag
-- Assign tags from the task form, task detail and task bulk actions
-- Filter unused and favorites, and sort by usage or name
+- **Unused** shows the tags that no task has.
+- **Favorites** shows the ones you starred. They also come first in the full
+  list.
+- Sort by **Usage** to see which tags matter most.
+- Select several to favorite, change their color, or delete them together.
 
-Tag-assignment pickers use a **+** icon button with an **Add tag** tooltip and
-accessible label. A task holds up to 5 tags; the tooltip explains the limit
-when it disables the button.
+## Delete a tag
 
-## Routes
+A deleted tag leaves your tasks and goes to
+[Recently Deleted](/platform/recently-deleted) for 30 days. Restore it and it
+returns to the same tasks. If another tag has taken its name, rename that one
+first.
 
-| Route | Use |
-| --- | --- |
-| `/tags` | List |
-| `?settings=recently-deleted&list=tags` | Recently Deleted Tags; assignments stay until restore or permanent delete |
-| `/tags/:tagId` | Detail |
+You need edit access to Work to create tags and add them to tasks. Deleting them
+needs permission to delete, which depends on [your role](/platform/members).
 
-Deleting a tag hides it and keeps its assignments. Restore fails when a live tag already has that name. Saving tags on a task does not drop assignments whose tags are in Recently Deleted. Each trash row shows when the tag was deleted and when it will be permanently deleted — tags are purged automatically 30 days after deletion, or sooner via **Delete permanently** after confirmation, which also clears the tag's assignments.
+## Tags or categories?
 
-## Tips
+Tags here are only for tasks. [Notes](/workspace/notebook) have their own tags,
+and projects, routines, recipes, library items, and transactions use the
+categories of their app.
 
-- Tags are unlimited on every plan, within abuse safeguards.
-- Favorites appear first in the Tags list.
+A tag also does not plan work. To group the tasks of one project, use an
+[epic](/workspace/boards#epics) or a
+[Focus period](/workspace/boards#focus-periods).
 
-## Linking picker
+## On your phone
 
-The task tag picker searches the Studio's tags. It loads up to
-100 matches at a time; **Load more** continues the current search. If the
-search fails, **Retry** runs it again.
+Create, edit, favorite, and delete tags in the **Work** tab, under **Tags**, and
+add or remove their tasks.
 
-## Undo after deleting
+## Related
 
-Deleting a tag, deleting several tags, or removing a tag from a task offers Undo.
-Bulk Undo restores exactly the tags that deletion removed, all or none: if an active
-tag already uses a restored tag's name, nothing is restored and the toast says
-so. Relinking after removing a tag from a task adds only that link. Tags keep
-their links while in Recently Deleted.
+- [Tasks](/workspace/tasks): everything else a task can hold
+- [Task views and templates](/workspace/task-lists): filter by tag
+- [Projects](/workspace/projects): sort projects with categories

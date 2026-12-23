@@ -1,75 +1,75 @@
 ---
 title: "Glossary"
-description: "Agata product terms in one place."
+description: "What each word in Agata means, in one sentence, with a link to learn more."
+icon: "book-a"
 ---
 
-| Term | Short definition |
-| --- | --- |
-| **Agata** | Personal assistant grounded in a Studio of connected apps |
-| **Studio** | The container for apps, members, and content, and the public identity (`handle`). Owned directly by one account. Studio page: `/@handle`. Formerly called **workspace** |
-| **Personal Studio** | The one Studio every account gets at sign-up. Free or Pro, members only, never sells; deleted only with the account. Signed-in `/` opens it at `/@handle` |
-| **Created Studio** | Any other Studio. Pro from its first confirmed payment; has members and subscribers |
-| **Storefront** | What non-members, signed out included, see at `/@handle` while a created Studio sells: hero, tiers with Join, and locked teasers. Derived, never configured ([detail](/concepts/studios#storefront)) |
-| **Subscriber** | Paid audience of a created Studio. Not a member and takes no seat. Sees what is shared with subscribers and its tier reaches, never Team only items |
-| **Visibility** | Who can see an item: **Team only** (the default) or **Subscribers**, optionally from a minimum tier. Members see items in the areas they can open. A personal Studio, or a Studio with no active tier, shows no audience control |
-| **Private chat** | An Aura chat only its author can open. Chats start private; the author can share one with the team and make it private again. The only private content in a Studio |
-| **Role** | A member's Studio role: **owner**, **admin**, **editor**, **viewer**, or the expiring **auditor**. A per-area role can only lower it ([detail](/concepts/studios#members)) |
-| **Former member** | Someone removed from a Studio. Their content stays; their assignments show **Former member** until reassigned |
-| **Membership plan** | Owner-defined subscriber plan, also called a tier (EUR, monthly or yearly, with the shared catalog and optional owner chat). A higher tier includes the lower ones. Distinct from the Agata Free/Pro plan |
-| **Inbox** | Studio attention inbox at `/@handle/inbox`: Studio Notifications, Messages (current Studio plus personal subscriber conversations), and personal Requests |
-| **Handle** | Stable Studio slug, unique in the shared username namespace. Personal Studio: username plus four digits (`@alex2346`). Renaming preserves it. Studio apps: `/@handle/<app>`; public page: `/@handle` |
-| **App / mini-app** | Domain with its own routes (tasks, finance, Activities…) |
-| **Shell** | Shared chrome: side navigation, Aura, the view and its header, ⌘K |
-| **View** | The app page open on the right, beside Aura. One at a time; it can fill the screen |
-| **Now** | Where Agata opens, at `/@handle/now`: the next action and the decisions that wait |
-| **Aura** | The Studio's agent, in the center of the shell; conversations at `/@handle/chat`. Always-on |
-| **Today** | Workspace app for the day. Tabs: Today, Week (`/today/week`), Calendar (`/today/calendar`) |
-| **Routines** | The Activities tab at `/activities/routines` for training, habits, and time blocks; their categories are Activities categories at `/activities/categories` |
-| **My tasks** | The Work tab labeled **Tasks**, at `/@handle/tasks`: tasks across every project, with scopes such as **All** and **Mine**. Not the Inbox and not Now |
-| **Project** | Work container; tasks belong to a project |
-| **Tag** | Reusable label for tasks, managed in Work |
-| **Activity** | A training, habit, or time block from Routines (distinct from a one-off task). Today, Week, and Calendar group them under **Activities** with the flame icon |
-| **Notes / note** | Rich-text writing and note metadata |
-| **Week** | The **Week** tab of Today (`/today/week`): a Mon–Sun view of everything dated that week, with the weekly goal; not an Activity, Goal, or a planned meal in Nutrition |
-| **Document** | The text of a task or note |
-| **Quick capture** | Create something without leaving the current screen |
-| **Plan** | Free or Pro for each **Studio**: member capacity and AI credits. Pro adds paid add-ons for extra members and AI credits. Selling memberships requires Pro |
-| **Plan limit** | Member capacity or the AI credit allowance of a Studio's plan. Studio content (tasks, projects, notes…) is unlimited, within abuse safeguards |
-| **Available apps** | The owner's switches that turn optional apps on or off for everyone in a Studio ([detail](/concepts/studios#available-apps)) |
-| **Activity log** | A Studio's sensitive action history (`/@handle/now?settings=activity`), also called the audit log; owners and admins only — the Auditor role does not see it |
-| **Connection** | Bidirectional person link used to speed member invites. Grants no Studio access |
-| **App theme** | Visual tint per app |
+The words you see in Agata and in these docs, grouped by where you find them.
 
-## IDs you will see in URLs
+## The basics
 
-| Segment | Example |
+| Term | Meaning |
 | --- | --- |
-| `handle` | Unique slug in Studio apps (`/@handle/<app>`) and the Studio page or storefront (`/@handle`) |
-| `/@<id>` | A Studio without a handle |
-| `/@handle/projects/:id` | Shared project (metadata only) |
-| `/@handle/nutrition/recipes/:id` | Shared recipe |
-| `/@handle/nutrition/plans/:id` | Shared meal plan |
-| `/@handle/library/:id` | Shared library item |
-| `/@handle/library/collections/:id` | Shared library collection |
-| `/@handle/goals/:id` | Shared goal |
-| `/@handle/nutrition/meals/:dateKey` | Shared meal day |
-| `/@handle/notes/:id` | Shared published note |
-| `/@handle/goals/boards/:id` | Shared board |
-| `/@handle/activities/routines/:id` | Shared routine (a habit, or a training with its steps) |
-| `/@handle/inbox` | Studio Inbox: Notifications |
-| `/@handle/inbox/messages` | Messages subpage |
-| `/@handle/inbox/requests` | Personal Requests subpage |
-| `/@handle/inbox/messages/:threadId` | Message thread inside the current Studio shell |
-| `/` | Signed-out: `/home`. Signed-in: the personal Studio; `?thread=`, `?inbox=requests`, `?studios=subscriptions`, and `?account=` deep-link inside it |
-| `/settings` | Signed-in redirect to the personal Studio's settings dialog |
-| `/home` | Public landing page |
-| `/@handle/now?settings=memberships` | Owner audience: Connect, plans, subscribers |
-| `:id`, `:projectId`… | One task, project, or note |
-| `:dateKey` | A day, `YYYY-MM-DD` |
+| **Studio** | The space that holds your apps, people, content, and plan. [Studios](/concepts/studios) |
+| **Personal Studio** | The one created with your account, for members only. [Studios](/concepts/studios) |
+| **App** | A part of the Studio for one subject, such as Finance. [All apps](/apps/overview) |
+| **View** | The page open beside Aura. [Aura and the view](/getting-started/navigation#aura-and-the-view) |
+| **Handle** | The name in a Studio's address, such as `@alex2346`. [Studios](/concepts/studios) |
+| **Aura** | The assistant who reads and changes your Studio for you. [Meet Aura](/aura) |
+| **Quick capture** | Creating something from where you are. [Search and commands](/workspace/command-palette) |
+
+## Your day
+
+| Term | Meaning |
+| --- | --- |
+| **Now** | The page that shows the next thing to do. [Now](/workspace/now) |
+| **Needs your OK** | Decisions that wait for your answer. [Now](/workspace/now) |
+| **Today** | Everything planned for the day. [Today](/workspace/today) |
+| **Week** | Everything dated from Monday to Sunday, with a weekly goal. [Plan your week](/workspace/week) |
+| **Reminder** | A notice at a day and time, once or repeating. [Reminders](/workspace/reminders) |
+| **Must-do** | A task that stays in Notifications until you deal with it. [Must-dos](/workspace/tasks#must-dos) |
+| **Routine** | A habit, training, or time block that repeats. [Routines](/workspace/routines) |
+| **Check-in** | A short record of how you slept or how your day went. [Check-ins](/apps/activities/check-ins) |
+
+## Work and notes
+
+| Term | Meaning |
+| --- | --- |
+| **Task** | One thing to do, always inside a project. [Tasks](/workspace/tasks) |
+| **Project** | A group of tasks with a shared result. [Projects](/workspace/projects) |
+| **General** | The project every Studio starts with. [Projects](/workspace/projects) |
+| **Epic** | A large piece of work inside a project. [Epics](/workspace/boards#epics) |
+| **Focus period** | A stretch of work in a project, with its own tasks and dates. [Focus periods](/workspace/boards#focus-periods) |
+| **Tag** | A label for tasks across projects. [Tags](/workspace/tags) |
+| **Category** | A label for the items of one app, such as projects. [Projects](/workspace/projects#organize-with-categories) |
+| **Template** | A task you reuse to create others. [Task templates](/workspace/task-lists#save-a-task-as-a-template) |
+| **Archive** | Hide something from your lists without deleting it. [Tasks](/workspace/tasks#finish-archive-or-delete) |
+
+## People and access
+
+| Term | Meaning |
+| --- | --- |
+| **Member** | Someone who belongs to your Studio and works in it. [Members and roles](/platform/members) |
+| **Role** | What a member may do: owner, admin, editor, viewer, or auditor. [Members and roles](/platform/members) |
+| **Auditor** | A member who can only read, until a date you set. [Auditors](/platform/auditors) |
+| **Former member** | Someone who left, whose work stays in the Studio. [Members and roles](/platform/members) |
+| **Connection** | A person you know in Agata, without access to your Studio. [Connections](/platform/connections) |
+| **Inbox** | Notifications, messages, and requests. [Messages and Inbox](/platform/messages) |
+| **Activity log** | The record of important changes in a Studio. [Activity log](/platform/audit-logs) |
+
+## Sharing and plans
+
+| Term | Meaning |
+| --- | --- |
+| **Subscriber** | Someone who pays to see what a Studio shares. [Share with subscribers](/platform/sharing) |
+| **Team only** | Visible to members and nobody else, the default. [What you can share](/platform/sharing#what-you-can-share) |
+| **Tier** | A paid level of a Studio's membership. [Paid memberships](/platform/memberships) |
+| **Storefront** | The public page of a Studio that sells memberships. [Storefront](/platform/sharing#storefront) |
+| **Plan** | Free or Pro, chosen for each Studio. [Plans and billing](/platform/billing-plans) |
+| **AI credits** | What Aura uses to work, renewed every month. [AI credits](/aura/credits) |
 
 ## Related
 
-- [Product model](/concepts/product-model)
-- [Plans](/platform/billing-plans)
-- [Memberships](/platform/memberships)
-- [Messages](/platform/messages)
+- [How Agata fits together](/concepts/product-model): how these pieces connect
+- [What is Agata](/getting-started/overview): start here if you are new
+- [Common questions](/getting-started/faq): short answers

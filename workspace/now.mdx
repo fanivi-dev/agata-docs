@@ -1,74 +1,100 @@
 ---
 title: "Now"
-description: "Where Agata opens: the next action, the decisions that wait for you, doing one thing at a time, and what Aura may do alone."
+description: "See the one thing to do next, answer the decisions that wait for you, and set what Aura may do alone."
+icon: "zap"
 ---
 
-**Now** (`/now`) is where Agata opens. Aura and Agata keep track of what is
-next; you do one thing at a time. It reads and writes the same records as the
-apps: a task completed in Now is completed in Work and Today.
+**Now** (`/@handle/now`) is where Agata opens. It shows one action at a time: what to do next and why. To see the whole day as a schedule instead, open [Today](/workspace/today).
 
-Now takes Aura's place in the center of the shell and keeps her field at the
-bottom. Say or type anything: a question about a decision is answered in
-place, and everything else starts a conversation. When Aura saves records she
-lists them as understood, each with **Undo**.
+Both pages use the same records, so a task you complete in Now is also done in Today and Work.
 
-A role that cannot open Now starts on the first app it can open.
+## Do the next thing
 
-## Views
+Now picks one item and says why it is first, for example "It is due today". Below it you see what comes later today and what Aura changed, with **Undo**.
 
-| View | Route | What it shows |
-| --- | --- | --- |
-| Now | `/now` | One action, why it is the one, and what comes after it. Also what Aura changed today, with Undo |
-| Needs your OK | `/now/ok` | Decisions one at a time: money to set aside, expenses to sort, tasks without a day, and invitations. The side navigation lists them; `?decision=` says which one is open |
-| Doing | `/now/doing` (`?item=`) | One action while it happens: its steps, a note, a clock, Pause and Done |
-| How Aura works | `/now/aura` | What Aura does alone, what it asks first, what it never does, and your own rules |
+- **Start** opens the item in **Doing**. A training opens in its own trainer.
+- **Done** completes it.
+- **Not now** brings it back in an hour.
+- **Skip it** replaces **Not now** on an event, and hides it for the day.
 
-The week and each area of your life open as views beside Aura:
-[Week and Calendar](/workspace/today) and the apps.
+**Doing** shows one item with its steps and a clock, plus **Pause** and **Done**. On a task, what you write there becomes a comment when you finish. **I'm stuck** asks Aura for the smallest next step.
 
-## How the next action is chosen
+## How Now chooses
 
 The order is fixed and does not use AI:
 
-1. What you are already doing.
-2. A closed day, or a first visit with nothing recorded.
-3. Something on the clock now, or starting within 15 minutes.
-4. After a poor night, an offer to skip today's training.
-5. Something with a time that has passed.
-6. The best item without a time: overdue, then due today, then by priority.
-7. In the evening, closing the day; before that, free time.
+1. What you already started.
+2. Something happening now, or starting within 15 minutes.
+3. If you logged a poor night, an offer to skip today's training.
+4. Something whose time has passed.
+5. The best item without a time: overdue tasks, then tasks due today by priority, then reminders and routines.
+6. Free time, or closing the day in the evening.
 
-**Not now** brings an item back in an hour. On an event the choice is
-**Skip it**, for the whole day. Closing the day moves its open tasks to
-tomorrow.
+## Close the day
+
+From 8 PM, when nothing else is waiting, Now shows what you did today. From 10 PM it does so even if something is still open. Select **Good night** to close the day.
+
+Closing moves the tasks left open to tomorrow, as long as **Today** is set to **Does it** in **How Aura works**. **Undo** puts them back, and **Reopen the day** opens the day again.
+
+## Answer what needs your OK
+
+**Needs your OK** collects decisions that only you can make. It appears in the side navigation while something waits.
+
+| Decision | What you can do |
+| --- | --- |
+| Money for a savings goal | Set it aside, change the amount, or skip the month |
+| Late tasks | Move them to tomorrow or next week |
+| Expenses without a category | Accept the suggested categories |
+| Old tasks without a date | Archive them or keep them |
+| Invitations | Accept or decline |
+
+**Not now** hides a decision until tomorrow.
 
 ## What Aura may do
 
-Each person sets one permission per app and Studio, plus one for writing to
-other people: **Does it**, **Asks first**, or **Never**.
+Open **How Aura works** to choose a level for each app, and one for writing to other people. The levels are yours alone and apply to this Studio.
 
 | Level | What happens |
 | --- | --- |
-| Does it | Aura makes changes you can take back, such as new records, edits, a reminder done, or an expense, and shows Undo |
-| Asks first | Every change in that app waits for your OK |
-| Never | Aura refuses and says so |
+| **Does it** | Aura makes changes you can take back and shows **Undo** |
+| **Asks first** | Every change in that app waits for your OK |
+| **Never** | Aura refuses and says so |
 
-Every app starts at **Does it** and writing to people at **Asks first**.
-Whatever the level, Aura asks before she changes more than 10 records at once,
-opens something to subscribers, deletes, or moves money through transfers or
-savings, and for changes with no way back, such as editing the text of a note.
-Your role in the Studio still applies. When a request needs
-several OKs, **Approve all** answers them together; a delete keeps its own
-button. Settings saved before there was one per app carry over, never looser
-than they were. Aura never answers
-invitations. Rules are up to 20 sentences that Aura reads in every
-conversation; a rule never lifts an approval. You can ask Aura to add or change
-one: she shows you its text and waits for your OK.
+Apps start at **Does it**. Writing to people starts at **Asks first**.
 
-## Limits
+Whatever the level, Aura always asks before she:
 
-- Nothing reaches you outside the app from Now: it has no push notifications.
-- Undo puts back the fields Aura changed. A record edited since stays as it is.
-  Some changes have no Undo, such as a habit's day, the text of a note or a
-  transfer; see [Undo](/aura#undo).
-- Sleep is the quality you log in a check-in (poor, fair, good), not hours.
+- deletes something
+- moves money through transfers or savings
+- changes more than 10 records at once
+- shows something to subscribers
+- edits the text of a note, or makes another change with no way back
+
+She never answers invitations, and your role in the Studio still limits what she can do. When a request needs several OKs, **Approve all** answers them together, except deletions.
+
+## Give Aura your own rules
+
+In **How Aura works**, select **Add a rule** and write a sentence such as "No meetings before 10". Aura follows up to 20 rules in every conversation. You can also ask her to add or change one; she shows you the text first. A rule never removes an approval.
+
+## Good to know
+
+<AccordionGroup>
+  <Accordion title="Why did I land on a different app?">
+    If your role in the Studio cannot open Now, you start on the first app it can open.
+  </Accordion>
+  <Accordion title="Does Now send notifications?">
+    No. Now has no push notifications. For email, use a [reminder](/workspace/reminders).
+  </Accordion>
+  <Accordion title="What does Undo not cover?">
+    Undo puts back the fields Aura changed. A record you edited since stays as it is. A habit's day, the text of a note, and a transfer have no Undo.
+  </Accordion>
+  <Accordion title="Is Now in the phone app?">
+    No. The phone app opens on [Today](/workspace/today).
+  </Accordion>
+</AccordionGroup>
+
+## Related
+
+- [Today](/workspace/today): your whole day as a schedule
+- [Meet Aura](/aura): what she can do and how to ask
+- [Scheduled actions](/aura/scheduled-actions): have Aura do something at a set time

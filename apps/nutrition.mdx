@@ -1,356 +1,77 @@
 ---
 title: "Nutrition"
-description: "Meals (planned and eaten), recipes, and groceries (shopping list and pantry)."
+description: "Plan and log meals, save recipes, and keep the shopping list and pantry in one place."
+icon: "utensils"
 ---
 
-**Nutrition** covers the studio food cycle. Its pages are **Meals**, **Recipes**, **Groceries**, and **Categories**, in the menu on the title of its header ([Navigation](/getting-started/navigation#side-navigation)).
+**Nutrition** covers food at home, from what you plan to cook to what you need to buy. Open it from **Apps** (`/@handle/nutrition`). It starts on **Meals**, on the current week.
 
-## Aura and bulk operations
+<Columns cols={2}>
+  <Card title="Plan and log meals" icon="salad" href="/apps/nutrition/meals">
+    One week with what is planned and what was eaten, plus daily targets.
+  </Card>
+  <Card title="Recipes" icon="chef-hat" href="/apps/nutrition/recipes">
+    Save recipes, scale the servings, and cook step by step.
+  </Card>
+  <Card title="Groceries" icon="shopping-basket" href="/apps/nutrition/groceries">
+    What to buy, what is at home, and a view for the store.
+  </Card>
+</Columns>
 
-Aura can review a week, revise a recipe, copy all or some meals into another
-week, and add shopping items from the recipes you plan. When it removes an
-ingredient, step, or tool from a recipe, it says which one.
+## How the parts connect
 
-It can create, edit, archive, and restore shopping lists, mark items as bought
-or pending, adjust pantry quantities, and put away what you bought. Shopping
-amounts follow the planned servings when the recipe says how many it serves;
-units are never converted, and Aura tells you which amounts it could not scale.
-One request changes up to 50 things.
+1. Save a recipe with its ingredients, servings, and nutrition.
+2. Plan it for a day of the week.
+3. Send its ingredients to the shopping list.
+4. Buy them, then put them away in the pantry.
+5. Cook, and log what you ate.
 
-Buying food, putting it in the pantry, and eating it are three separate
-actions: marking an item as bought does not change the pantry, putting it away
-does not log a meal, and logging a meal does not use up stock.
+<Note>
+Buying, putting away, and eating are three separate actions. Marking an item as bought does not change the pantry, and logging a meal does not use up stock.
+</Note>
 
-Assignment follows the [single-member Studio rule](/concepts/studios#assignment-in-a-single-member-studio): new records default to the sole eligible member, while assignment controls stay hidden. Existing records keep their assignments.
+## Organize with categories
 
-A logged meal is one person's intake, so it belongs to at most one member. A new log is yours unless you pick someone else (the creator, else the sole member). Plans, planned meals, recipes, shopping and pantry items still take several people.
+**Categories** is one list shared by recipes, meals, and groceries. Create a category there or from any category picker. Each row shows how many recipes, meals, and groceries use it, and each count opens those items.
 
-## Modules
+A meal logged from a plan and an item put away in the pantry keep their categories. Names must be unique among active categories.
 
-| Tab | Use |
+You can delete a category only when nothing uses it. Otherwise archive it: it stays on its items and leaves the pickers.
+
+Food categories, such as **Produce** or **Dairy**, are a separate fixed list. They put store mode in aisle order.
+
+## Ask Aura
+
+Aura can do most of this for you. Try asking her to:
+
+- Draft next week's meals from your recipes and pantry.
+- Copy some or all of the meals you planned into another week.
+- Add the ingredients of the recipes you planned to the shopping list.
+- Log a meal, or correct one you logged.
+- Save a recipe, or change one. She asks you to approve it first.
+- Update pantry quantities, or put away what you bought.
+- Set your daily calorie and protein targets.
+
+She matches shopping amounts to the planned servings when the recipe says how many it serves. She never converts units, and tells you which amounts she could not scale. One request changes up to 50 things.
+
+## Who can see it
+
+Members with access to Nutrition see all of it. Recipes and meal plans start as **Team only**, and you can share them with your subscribers.
+
+| Shared | What subscribers see |
 | --- | --- |
-| **Meals** | Landing: one week with what is planned and what was eaten, in a grid or list |
-| **Recipes** | Recipes and ingredients |
-| **Groceries** | What to buy and what is at home: the shopping list and the pantry |
-| **Categories** | The Nutrition category catalog shared by recipes, meals, and groceries. A category that still classifies items cannot be deleted; archive it instead — archived categories stay on their items and leave the pickers |
+| Recipe | The recipe page |
+| Meal plan | The week's plan |
+| Logged meal | Title, photo, meal, and the recipe if it is shared too |
 
-Every search field in Nutrition is kept in the page address. It
-matches every word you type as the start of a word, in any order and any
-field (`pollo horno`), ignoring case and accents; partial words in the middle
-(`ppl` for *apple*) do not match. What each list searches is listed with it
-below; deleted lists search the same text as their live list.
+Subscribers never see a meal's macros, notes, or people, and groceries are always for members only. See [Share with subscribers](/platform/sharing).
 
-Deleted lists are opened from the filter bar in their owning section: deleted
-meals and plans in Meals, deleted recipes in Recipes, and deleted pantry items
-and shopping items in Groceries. Deleted lists land in Studio settings,
-filtered to that list. To see archived stores, select **Archived stores** in
-the Groceries filter bar; their rows and unarchive actions appear alongside the
-shopping list and pantry on the same page.
+## On your phone
 
-## Meals: planned and eaten in one week
+The phone app has Meals, Recipes, Groceries with store mode, and Categories, with **Recently deleted** in the **⋯** menu. Recipe covers, tutorial videos, and shared pages open on the web.
 
-Meals opens on the current Monday–Sunday week. To view another week:
+## Related
 
-- **Week navigator** — the week line at the top of the grid or list card shows the week's range (for example *Nov 9 – 15*) with how far it is from today, between **Previous week** and **Next week**, in both Week and List views. Away from the current week, **This week** returns to it. Selecting the range opens a picker with quick weeks, a calendar with week numbers and dots on days with meals logged (among the viewed week, the week before, and recent days the page already loaded), and a field that takes typed dates such as *next week*. ← and → step weeks and T returns to this week while the navigator has focus. Changing week keeps the weekday you were viewing.
-- **Search** — finds logged and planned meals of the viewed week. A logged meal
-  matches on its title, notes, meal type, recipe name, and categories; a
-  planned meal on its custom title, notes, meal type, recipe name, and
-  categories. The week's totals and suggestions ignore the search.
-
-The week navigator is the only date control; the filter bar has no separate Date filter, so **This week** is the way back to today. A day in the current week always resolves to today. The day goes in `?dateKey=`; no parameter means today.
-
-Changing the day or switching between **Week** and **List** is immediate. Moving
-to another week loads that week, with placeholders until it is ready, and keeps
-your member filter and search. The browser's Back button returns to the
-previous date and view.
-
-On desktop, the filter bar has its own card. The week line, prompts, and grid or list share a second card below it. In Week view that card fills the remaining height, and meal rows stretch evenly to fill it. On phones, a strip of seven days replaces the grid: each day shows one dot per meal slot (logged, planned, to confirm, or suggested), and selecting a day lists its meals below.
-
-The week is one **7 days × meal slots** grid (breakfast, lunch, dinner, snack by default; **Display > Meal slots** chooses which show). The **Meal slots** modal also sets each meal's schedule. Configure meals and times, then choose **Save** to apply the changes for the Studio. **Cancel** or closing the modal discards unsaved changes. Each enabled meal appears in [Routine](/workspace/routines) as a daily time block at that schedule. These meal blocks are Studio-owned, with no member as owner. Meal blocks are managed by Nutrition — they cannot be deleted from Routine; disabling a slot hides its block without deleting it. Every Studio starts with all four slots (Breakfast, Lunch, Snack, Dinner) and always keeps at least one active: the last checked slot in the modal is locked and explains why. Planned meals and logged meals live in the same cells:
-
-| State | Meaning |
-| --- | --- |
-| *Eaten* | A logged meal on today or earlier |
-| *Planned* | A planned meal after today |
-| *To confirm* | A planned meal on today or earlier that nobody has logged yet |
-
-A planned meal that was logged shows once, as eaten. A planned meal in a cell that already has a logged meal (logged from Today, quick capture, or Aura) counts as replaced and asks for nothing.
-
-- **Day header** — the day and date, its kcal once any meal has them, and a bar for the protein / carbs / fat split (exact values on hover). Today's date is highlighted.
-- **Chips** — title, kcal, servings, schedule, and avatars of who eats it. Logged meals have a neutral fill and a check, so the accent stays on what needs action. If there are no avatars, the general audience is implicit and no extra label is shown.
-- **Quick add** — the `+` in each cell (faint on empty cells from today on, and revealed on hover or focus elsewhere) opens suggestions based on what the household repeats most in that slot (logged and planned), plus saved recipes. A saved recipe is added as one serving, whatever the recipe makes; a repeated meal keeps the servings it had last time. A day before today logs the pick; a later day plans it.
-- **Log meal** — one compact dialog (a bottom sheet on phones) for logging and planning. Type a **Title** or pick one of the recent meals under it, choose the **Meal**, and set the rest from chips: date (**Today** by default), **Recipe** (fills an empty title and adds macros), servings, **Categories**, who it is for, and **Notes**. An eaten meal has a **For** chip with one person (you by default; **No one** leaves it unattributed); a planned meal has **Assigned to**, which takes several people (leave it empty to plan for everyone). Switching between *Eaten* and *Planned* carries your last pick across: one person becomes a one-person plan, and a plan's people give the eaten meal its owner (you first, if you are among them). A date after today plans the meal; today and earlier log it. The dialog has an *Eaten / Planned* switch for new meals and for planned meals whose day has come. Planning adds a **Repeat on** chip for other days of the same week and an optional **Schedule** chip that overrides the meal slot's block in Routine for that day only. An edited log also has a chip for who can see it. Closing with a typed title asks before discarding it. A new meal defaults to the meal type that fits the current time in your time zone. When adding a meal, the footer has a **Create more** switch that keeps the dialog open for the next dish, with the date, meal, *Eaten / Planned* choice, schedule, categories, and people kept (repeat days are cleared); it is hidden on phones. Saving a planned meal — including moving it to a day in another week and repeating it on other days — either saves everything or nothing. If someone changed that meal meanwhile, Agata tells you instead of overwriting it.
-- **Planned meals** — a planned chip has a dashed outline; a meal *to confirm* is tinted with the Nutrition accent and has a check button that logs it as planned in one tap. Opening a planned meal whose day has come asks *did you eat it?* with **Ate it** and **Ate something else** (switches the sheet to *Eaten* so you log what you ate, for one person). **Ate it** and the check button log one meal for each person the meal was planned for, or one for you when it was planned for everyone. Either way the log is linked to the plan. Choosing **No one** in the **For** chip of an eaten meal logged from a plan creates one log that belongs to no one. If the first log of a planned meal was deleted and you log it again, only the people without a live log from that batch get a new one; the others keep theirs. Logging it on another day or meal is a plain log, and the plan keeps it to confirm.
-- **Empty week** — with nothing planned or logged, last week's meals appear in their cells as dashed suggestions. **Repeat last week** adds them all, and selecting one keeps only that meal; the remaining suggestions stay for that week until you reload or leave it. **Hide** turns suggestions off on this device, and **Display > Suggest last week's meals** turns them back on. Empty cells keep their `+`. Without a previous week, or with suggestions off, a prompt explains how to start.
-- **Meals to confirm** — while any are left, a prompt inside the card names them and offers **Log N as planned**, which logs them all in one step. Meals for later days are never logged ahead.
-- **Display** — in Week view, the **Show meals** chips show or hide individual enabled meal rows, including rows with meals, and keep at least one visible; the **Suggest last week's meals** switch sits below them. This only changes the current view; meals, totals, and the Studio’s **Meal slots** settings stay intact. **Reset** shows every meal and turns suggestions back on. **Meal slots** (applies to everyone in this Studio) opens the modal.
-- **More menu** — the `⋯` in the filter bar: **Repeat last week** copies last week's plan into this week, or what was eaten last week when it had no plan (cells that already have a meal are kept; one batch), and **Clear week plan** moves that week's plan to Recently Deleted with its slots after confirmation (logged meals stay; restore does not log them or restart reminders). **Recently Deleted Meals** and **Recently Deleted Meal Plans** open the matching Recently Deleted lists.
-- **Week line** — daily kcal average, protein per day, and planned slots out of the week's cells, shown once the week has a meal. Selecting it opens **Week details** (a card under the week on phones): today's kcal (or meals logged when today is outside the viewed week), the same averages, gaps (empty slots so far, with how many are to confirm), the macro split of logged meals, the most repeated dish, and the week plan's sharing selector (see Collaboration). Eaten totals count logged meals only and divide by days with entries. The member filter (the household's avatars before the search, which open a menu with each member) changes the totals when shown; search does not.
-
-kcal and macros **are derived from the linked recipe × servings**. A logged meal with no recipe takes macros entered by hand: its **Macros** chip opens kcal, protein, carbs, and fat fields (each optional, cleared with ×), and the known values count in totals and averages. A meal with neither shows `—` and does not count. With a linked recipe, the **Macros** chip opens the recipe summary, plus the scaled macros when at least one value is known.
-
-### Week and month summaries
-
-- **Week summary** — a summary line under the week (Week and List views): logged days out of the week's days so far, the daily kcal average, and a meter of progress against the calorie target when one is set. Selecting it opens the details: logged days and meals, **Daily targets**, **Macros** (kcal, protein, carbs, and fat per logged day, how many meals have macros, and the period's totals), **Meals by type**, and **Plan followed**.
-- **Month view** — `?view=month` shows the same summary for a calendar month, expanded in the card, with a month navigator whose picker marks days with meals. The filter bar's search and facets do not apply in this view.
-- **Member** — the household's avatar filter sets `?member=`; the summaries then read that member's logs and targets. Without it they read yours.
-- **Daily targets** — in the `⋯` menu (Studio members who can edit content), or **Set targets** / **Edit** in the summary details. Each person can have an optional daily calorie and protein target. The summary shows the average per logged day against the target and the period roll-up (*logged of target across N logged days*). Only days with known values count, so a day without logs never reads as falling short. Targets are dated: a change applies from the day it was made, and past days keep the target that was in force on them. Targets are neutral progress: no praise for eating less and no warning colour for going over.
-- **Log reminder** — in the `⋯` menu when you can write to Calendar. It adds an Agenda reminder that repeats every day at the chosen time (20:00 by default) and sends its Inbox notice through the usual reminders pipeline. Edit or remove it in Calendar.
-
-Deleting a logged meal moves it to Recently Deleted and keeps its link to the planned meal. While the log is in Recently Deleted, that planned meal shows as *to confirm*. Restoring the log brings the eaten state back, unless the slot was logged again in the meantime. Clear week plan moves the plan to Recently Deleted with its slots; it does not log meals or restart reminders. Restoring that plan fails when the same week already has a live plan. Every Recently Deleted page — recipes, meals, meal plans, pantry items, shopping items — shows when each record was deleted and when it will be permanently deleted: records are purged automatically 30 days after deletion, or sooner via permanent delete after confirmation.
-
-## Recipes: read it, cook it, log it
-
-Recipe links in Studio lists and cards open the recipe's [own page](/getting-started/navigation#opening-items).
-
-- **List** — recipe-card grid or compact list (**Layout** under **Display** in the filter bar), with search over name, description, notes, ingredients, steps, tools, and categories (best matches first until you pick a sort), **Sort by** under **Display** (recently updated / name / recently created), and *Show N more* pagination. **Recently Deleted Recipes** lists deleted recipes. Restore keeps the same recipe, including ingredients, steps, tools, categories, and project links.
-- **Category filter** — chips with counts, AND mode (a recipe must carry every selected category). Nutrition categories are separate from the food categories used for ingredients and groceries.
-- **Create** — one compact dialog (a bottom sheet on phones). Type a **Name** and set the rest from chips: **Description**, **Servings**, **Categories** (hidden until the Studio has one), **Ingredients**, and **Steps**. Description, Ingredients, and Steps open as fields in the dialog; paste ingredients and steps one per line and they are added in order once the recipe exists. **Create & open** then opens the recipe page, where you add tools and a cover.
-
-### Recipe detail
-
-The detail reads as a recipe, not a form. The cover's colors (or, without a
-photo, the color of its initial) blur in behind the header. The header shows the
-categories, the name, a line with the servings it makes, the total time, and how
-many ingredients and steps it has, then the description. **Start cooking** is
-the main action; **Log meal**, **Edit**, and the **More** menu sit beside it.
-
-Below come **Ingredients**, **You'll need** (tools), and **Steps**, with a
-right column for nutrition, your log, organizing, the tutorial video, and
-details. Everything you do while cooking happens in place; what you rarely
-change lives in **Edit**.
-
-### Ingredients
-
-- **Servings** — the stepper next to the heading scales every amount on screen
-  (and what **Send to shopping** sends) without changing the recipe. *Amounts
-  scaled from N servings* and **Reset** appear while it differs from the
-  servings the recipe makes. The servings the amounts are written for is
-  **Makes** in Edit.
-- **Check off** — the box on each row marks an ingredient as ready while you
-  cook. Checks belong to the page you have open; they are not saved.
-- **Food category** — a colored dot and label on each row. Choose another one,
-  or *No category*, from its menu. Pantry and shopping items use the same list.
-- **Edit and reorder** — click a name, or use **Edit** in the row's menu, to
-  change quantity, unit, and name in place (`Enter` saves, `Esc` cancels). Drag
-  the handle to reorder, or use **Move up** and **Move down** in the menu; the
-  handle and menu appear on hover and stay visible on touch screens. **Remove**
-  deletes the row; Undo in the toast adds it back at the same position.
-- **Add** — the last row adds an ingredient: typing `200 g rice` fills quantity
-  and unit, fractions such as `1/2`, `1 1/2`, `½`, and `0,5` are accepted, and
-  pasting a list adds one row per line. Maximum **200 ingredients** per recipe.
-- **Send to shopping** — creates one shopping item per ingredient at the
-  servings shown, linked to the recipe; the toast links to
-  the list. It skips names already on the list or in the pantry and is disabled
-  while the recipe has no ingredients.
-
-### You'll need
-
-Tools (name only) as one line of chips. **+ Tool** adds one (paste a list to add
-one per line); each chip's menu moves it earlier or later or removes it, with
-Undo.
-Maximum **200** per recipe. Tools are not sent to shopping.
-
-### Steps
-
-A numbered checklist with a progress bar. Click a number to mark the step done;
-the next open step shows *Up next*. When every step is done, a strip offers
-**Log meal** for the servings shown. Progress is not saved. The pencil edits a
-step in place (`⌘/Ctrl+Enter` saves, `Esc` cancels, **Remove** deletes it, and
-Undo puts it back at the same number), the handle reorders it, and the last row
-adds a step (paste a numbered method to add one per line). Maximum **200** per
-recipe.
-
-### Cook mode
-
-**Start cooking** opens a full-window view with one step at a time in large
-text, the scaled ingredients to check off beside it, and the tools. **Next
-step** marks the current step done; `←` and `→` move between steps. A timer row
-offers 1, 3, 5, and 10 minutes, plus the time a step mentions (for example
-*15 minutes*); a toast says when it ends. While cook mode is open the screen
-stays on where the browser allows it. After the last step, **Log N servings**
-opens Log meal.
-
-### Log meal
-
-**Log meal** (header, steps strip, or cook mode) opens the shared Log meal
-dialog with the recipe, the servings shown, today, and the meal that fits the
-current time.
-
-### Right column
-
-- **Per serving** — calories, protein, carbs, and fat per serving. Without
-  them it shows `—` and **Add nutrition**, which opens Edit at those fields.
-  Logged meals use these values for daily totals.
-- **Your log** — the latest three meals logged from this recipe and how many
-  times it has been logged.
-- **Organize** — category chips (open the picker to add, remove, or manage
-  categories) and the linked project.
-- **Tutorial video** — up to three videos on the recipe. Each is an uploaded file or a
-  YouTube or Vimeo address, with purpose tutorial. Ready videos open in a viewer
-  dialog; playback stays on the recipe for people who can read it. The block is
-  hidden while entity videos are switched off.
-- **Details** — who can see the recipe, who created it, and when it was last
-  updated.
-
-### Edit
-
-**Edit** opens a side sheet (a full sheet on phones) with the cover (upload or
-generate with AI, and remove; these save right away), **Name**,
-**Description**, **Makes** (servings), **Prep** and **Cook** minutes,
-**Nutrition per serving**, **Assigned to**, and **Who can see it**. **Save**
-applies the fields together; closing with changes asks before discarding them.
-
-### Recipe actions
-
-The **More** menu holds:
-
-- **Duplicate** — copies the recipe with ingredients, steps, tools, times,
-  notes, and nutrition, and the *(copy)* suffix, then opens the copy. The cover
-  **is not** copied: blobs belong to the entity that uploaded them. Video
-  attachments stay on the source recipe.
-- **Print recipe** and **Copy as markdown** — export name, description, servings, ingredients, tools, and steps as stored. Ready tutorial videos are included as links: a YouTube or Vimeo address, or the recipe page for a Studio upload. Signed playback URLs and embed HTML are never exported.
-- **Delete** — moves the recipe to Recently Deleted Recipes, with Undo.
-
-For AI assistance, ask Aura beside the page. Recipe cover image generation
-remains available from Edit with prompt, preview, and confirmation.
-
-## Categories
-
-Categories (`/nutrition/categories`) is one catalog for the whole app. Each row
-shows how many recipes, meals, and groceries use the category, and each count
-opens that page filtered by it. Search matches a category's name and
-description, best matches first. Create a category here or from any category
-picker.
-
-- **Assign** — recipes in the detail's Organize section; meals in the meal panel, for logged
-  and planned entries; shopping and pantry items in their forms. A meal logged
-  from a plan, a copied plan entry, and a shopping item put away as a new pantry
-  item keep their categories.
-- **Filter** — Meals and Groceries have a **Category** filter in the filter bar;
-  Recipes keeps its category chips. Links from this page open with `?category=`.
-- **Manage** — **Manage categories** renames, deletes, restores, or permanently
-  deletes a category. Deletion hides it while retaining its assignments;
-  restoring makes them visible again, and permanent deletion removes them. Names
-  are unique among active categories. Deleted categories land in Recently
-  Deleted.
-
-Food categories are a separate fixed list that orders store mode by aisle.
-
-## Groceries: to buy and at home
-
-Groceries has two tabs above the filter bar: **To buy** (`/nutrition/groceries`) for the shopping list and **At home** (`/nutrition/groceries/pantry`) for the pantry. A shared route layout keeps those tabs in the same place on both list pages; pantry-item and store-mode pages keep their own detail controls. Switching tabs clears search and view-specific filters. Each page shows its own filters and actions. Both views read one join between list items and pantry items: by link first, then by name. That rule decides whether a pantry item is already on the list, what is running low, and where a bought item goes. The separate tabs replace the combined page's collapsible sections; purchase, pantry, and meal-log behavior stays the same.
-
-- **This run** — on To buy, the card below the filter bar opens with *This run*, the store (a button that sets or edits it), then **Items**, **Assigned**, and **In the cart** (*3 of 12*) with a bar of cart progress. Select the figures for **Run details** (the same figures and the store). When pantry items are **running low** (out of stock or under their minimum, and not on the list), a band below the line offers *Add all N to the list* (bulk create). An item with no stock counts as running low even without a minimum. The shopping list follows at full width inside the card. At home instead shows the pantry summary **All**, **Low stock**, **Expiring**, and **Expired**, its location facet, and the **Use it up first** strip.
-- **Filters** — To buy has the shopping scopes, including `Mine` and `Auto-added` (recipe + pantry); At home has the pantry scopes `Low stock`, `Expiring`, and `Expired`. Search matches list items on name, unit, food category, store, source recipe, and categories; pantry items on name, unit, location, notes, food category, and categories; archived stores on name and description. Counts in the filters stay unfiltered. At home includes the location facet. **Clear filters** resets search, filter, and location.
-- **Quick add** — one line (`2 kg rice`) adds to the active tab. On To buy, an item already pending is not duplicated, a bought one returns to the list, and a name that is in the pantry is linked to it. On At home, an item that already exists with the same unit is topped up instead of duplicated.
-- **To buy** — grouped by provenance: *Below minimum*, *From recipes*, and *Added by hand*. Each row shows its concrete origin under the name — the recipe that requested it, or the pantry `2 of 6 cup`. Search with no matches has its own empty state and a clear-search action; Mine and Auto-added distinguish an empty filtered view from a clear list.
-- **In the cart** — items ticked as bought, under a prompt with **Put away N**. **Put away** stocks them into the pantry and clears them from the list in one step: each item tops up its linked pantry item, or one with the same name and unit, or creates a pantry item. The shopping row stays recoverable in Recently Deleted. Restoring it returns that row and does not remove the pantry stock. It never counts a purchase twice and needs edit access, not delete access.
-- **Item panel** — opening a list item (`?item=<id>`) shows a compact dialog (a bottom sheet on phones) with the same layout as **Add to list**: **Name**, then chips for **Quantity** (amount and unit together), **Food category**, and **Categories** (hidden until the Studio has one), with *Why it is on the list* (links to the recipe or pantry item), when it was added and bought, *When bought* (which pantry item it tops up, or that it creates one), and **Bought · put away**. If the linked recipe was deleted, the row keeps the line with provenance *From a recipe that no longer exists*; **Keep as manual item** clears the recipe link.
-- **At home** — pantry items grouped by **location** (a storage shelf such as Fridge or Cupboard), with a count and how many need attention. Each row shows the stock bar against its minimum, the expiry pill, and the quantity stepper; **To shopping** adds the amount missing to the minimum, or the row shows *On the list* when it is already pending. **Use it up first** lists what expires in the next week and links to Meals to plan it.
-- **Store** — the store button on the *This run* line can **set a store** (name and date) on a shopping collection. Editing that store can **archive** it. Select **Archived stores** in the filter bar to show archived runs with unarchive actions on the Groceries page. The active list stays limited to stores that are not archived. **Store mode** is in the filter bar.
-- **Pantry item** (`/nutrition/groceries/pantry/[itemId]`) — status tokens (out, low, expiring, expired), stock bar with the minimum mark, linked shopping items, notes, quantity stepper, and edit in the same compact dialog as **Add pantry item** (a bottom sheet on phones): **Name**, **Quantity**, and **Unit**, then chips for **Expires**, **Minimum**, **Location**, **Food category**, **Categories** (hidden until the Studio has one), **Assigned to** (hidden when only one member can be assigned), and **Notes**. When adding, the footer has a **Create more** switch that keeps the dialog open for the next item, with the location, food category, categories, and assignees kept; it is hidden on phones. When it needs restocking, the main action adds the amount missing to the minimum to the list. When it expires within a week, a prompt offers **Plan meals**; once expired, it asks you to check it.
-- **Store mode** (`/nutrition/groceries/store`) — one scrolling column of large rows grouped by food category in aisle order (uncategorized last), with a progress bar; ticked items sink into *In the cart*. Ticking here writes the same status as the list. Each visit starts with items that are still pending; purchases from previous visits are excluded from its cart counter. Rows remain visible after being checked so they can be unchecked during the visit. Once something is in the cart, **Put away N** sits at the end of the column. A completed visit shows a completion prompt with **Put away N** and **Back to Groceries**; the header shows the store name and how many items are left. Each row stays disabled until its status write finishes.
-
-An empty tab explains what belongs there and offers its relevant first action. A filtered view with no matches offers **Clear filters**. Quick add, **Add item**, and **Browse recipes** remain available where relevant.
-
-From Today, Week, and Calendar, a planned meal opens Meals on that day's week,
-and a shopping list opens store mode.
-
-Pantry item links in Studio lists and cards open the item's [own page](/getting-started/navigation#opening-items).
-Shopping rows keep their existing item panel.
-
-Pantry create and edit panels identify invalid fields next to their controls.
-Quantity and restock actions show pending state and prevent overlapping writes.
-
-## Collaboration
-
-Team content is visible to studio members. Recipes and meal plans can also
-be **shared** with a wider audience:
-
-| Visibility | Who can see |
-| --- | --- |
-| Team only | Members with access to Nutrition |
-| Subscribers | Members and paid subscribers of the studio, optionally from a minimum tier |
-
-New items are Team only. A personal Studio, or a Studio with no active
-tier, shows no audience control. Opening a shared address still requires
-belonging to its audience.
-
-Shared URLs: `/@handle/nutrition/recipes/:recipeId`, `/@handle/nutrition/plans/:planId`, and
-`/@handle/nutrition/meals/:dateKey` (visible logs that day: title, photo, meal
-type, optional visible recipe). A subscriber's catalog lists
-recipes, meal plans, and recent meal days the viewer may see.
-Groceries (the list and the pantry) stay members-only. Subscribers do not see a
-meal's macros, notes, or people.
-
-Collaboration inside the team uses the same pattern as tasks:
-
-- **Created by** — who created the item
-- **For** — on a logged meal, the one person who ate it, or no one
-- **Assigned to** — one or more people on everything else: who a planned meal is for, who buys an item, or who a recipe or pantry item belongs to
-
-Nobody assigned means it is for everyone, and no label is shown. The member filter only appears while the Studio has more than one member. Filtering by member shows that person's logged meals and the planned items that are for them or for everyone. Meals logged for no one do not count toward anybody's intake. The filter starts on you, and Meals always shows one person's totals at a time.
-
-Today shows only your own logged meals and calories. Meal consistency, calories, and macros in insights also start on you, and you can choose another member with access to Nutrition. Recipe, pantry, shopping, and shared plan counts cover the whole Studio.
-
-Aura's nutrition summary covers how consistently you log, average macros when they are known, the mix by meal, planned meals, and **plan followed** (planned meals up to today that were logged). It also compares your days with your daily calorie and protein targets, which you can set yourself or ask Aura to set.
-
-## Main routes
-
-| Route | Use |
-| --- | --- |
-| `/nutrition` | Meals (`?view=week\|list\|month`, `?dateKey=`, `?member=`) |
-| `/nutrition/recipes` | Recipes (`?create=1` opens the create panel) |
-| `?settings=recently-deleted&list=recipes` | Recently Deleted Recipes |
-| `/nutrition/recipes/[recipeId]` | Recipe: read **and** inline edit |
-| `?settings=recently-deleted&list=meal-logs` | Recently Deleted Meals |
-| `?settings=recently-deleted&list=meal-plans` | Recently Deleted Meal Plans |
-| `?settings=recently-deleted&list=pantry` | Recently Deleted Pantry Items |
-| `?settings=recently-deleted&list=shopping` | Recently Deleted Shopping Items, including items put away |
-| `/nutrition/groceries` | Groceries: To buy (`?item=` opens a list item; **Archived stores** filter shows archived runs inline) |
-| `/nutrition/groceries/pantry` | Groceries: At home |
-| `/nutrition/groceries/pantry/[itemId]` | Pantry item |
-| `/nutrition/groceries/store` | Store mode |
-| `/nutrition/groceries/store/[collectionId]` | Store mode for one shopping list |
-| `/nutrition/meals/[dateKey]` | One day's meals: opens Meals on that day's week for members |
-| `/nutrition/plans/[planId]` | Shared meal plan: opens Meals on that plan's week for members |
-| `/nutrition/categories` | Categories: the Nutrition category catalog with recipe, meal, and grocery counts |
-
-## Tips
-
-- Planned meals in Meals **are not** the Today [Week](/workspace/today#week) plan (`/today/week`).
-- A planned meal becomes a logged meal only when it is confirmed (it copies title, recipe, servings, and notes). Confirming a meal planned for several people logs one meal for each of them; activating a plan does the same for every slot.
-- Shopping items can originate from recipes or the pantry.
-- The recipe cover is **added / replaced from detail** (manual upload or **AI generation**: prompt, preview, confirm). List cards only display it.
-- Saving a recipe cover updates the page right away.
-- The Studio owner can turn Nutrition off in Studio settings. While it is off, the app is unavailable to everyone, including its meals in Today, shared recipes and meal plans, and reminders. Data and member access are kept and return when the app is back on ([Available apps](/concepts/studios#available-apps)).
-
-## Native mobile
-
-The mobile app has Meals and plans, Recipes, Groceries and store
-mode, Pantry, Categories, and Recently Deleted. One chip row (**Meals**,
-**Recipes**, **Groceries**, **Categories**) sits under the title. Meals has
-**Week**, **List**, and **Month** views, with **Display** choosing which
-meals the week shows. Groceries has
-two segments: **To buy** (grouped as below minimum, from recipes, and added by
-hand, with **Put away** for what is in the cart) and **At home**, the pantry.
-**Recently deleted** opens from the **⋯** menu. Member access keeps recipe and
-meal audience/assignment rules. Buying an item only marks it as bought;
-**Put away** updates pantry stock separately.
-Logging a meal does not use up stock. Recipe covers, private media, and
-tutorial videos open on the web, and so do shared pages.
-
-## Auditing
-
-An external reviewer, such as an accountant or coach, can review this app as
-an expiring, read-only **Auditor** member. Owners and admins grant read access to
-this section with a required expiry date; the reviewer produces their report
-outside Agata. See [Auditors](/platform/auditors).
-
-## Undo after deleting
-
-Deleting a recipe, pantry or shopping item, meal log, meal plan, or planned slot
-offers Undo. Planned slots keep their assignees and logged-meal link while
-hidden. Restoring a shopping item does not reverse a pantry update.
-Restoring a meal plan is refused if another plan exists for that week.
+- [Today](/workspace/today): your planned meals next to the rest of your day.
+- [Goals](/apps/goals): count the meals you log with a recipe toward a goal.
+- [Undo and Recently Deleted](/platform/recently-deleted): bring back a meal, recipe, or item.

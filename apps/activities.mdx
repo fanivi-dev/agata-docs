@@ -1,640 +1,96 @@
 ---
 title: "Activities"
-description: "The day of routines, daily check-ins, trends, and training sessions."
+description: "See your day of routines, check in on how it went, and follow your training and trends."
+icon: "activity"
 ---
 
-**Activities** is the Studio area for planning and tracking what a person does across the day.
+**Activities** holds what you do and how you feel: habits, training, blocks of time, a short daily check-in, and the numbers you want to follow. Open it from **Apps** (`/@handle/activities`). It is on in every Studio, and what you can see or change depends on your access to Activities.
 
-In the native app, Activities opens from the Studio sheet when the member can read
-it (Activities is always on, so owners cannot hide it); areas without native
-screens open on the web. Native Activities covers
-the day, Routines (training, habits, and time blocks), one New routine flow,
-one routine detail, guided training, check-ins and week views, trends and value
-logging, session logging and editing, observations, categories, and recently
-deleted records.
-The subject picker includes the signed-in member and Studio members whose
-membership grants Activities access. Controls for changes follow the viewer's
-Activities permissions; author-only changes stay limited to the viewer's own
-records. A routine with uploaded files is deleted for good on the
-web.
+<Columns cols={2}>
+  <Card title="Routines" icon="repeat" href="/workspace/routines">
+    Create habits, trainings, and time blocks, and mark your days.
+  </Card>
+  <Card title="Training" icon="dumbbell" href="/apps/activities/training">
+    Plan exercises, train set by set, and review your sessions.
+  </Card>
+  <Card title="Check-ins" icon="heart-pulse" href="/apps/activities/check-ins">
+    Rate your sleep and your day, and see what goes with good ones.
+  </Card>
+  <Card title="Trends" icon="chart-line" href="/apps/activities/trends">
+    Follow weight, steps, sleep, or any number over time.
+  </Card>
+</Columns>
 
-Links to Activities pages open in the app when you belong to that Studio and can
-read them. The rest open on the web.
+## What an activity is
 
-## Native mobile
+Everything you plan in Activities is a routine of one of three kinds:
 
-**Check in** on Today opens a short sheet for the signed-in member: sleep,
-training (from logged sessions, or **Log training**), and how the day went,
-each saved as you tap, with an optional note and the check-in streak. The
-training suggestion is the same one the Activities day card shows.
-
-The Activities home (`/activities`) is the day in one column. The calendar
-button in the header opens a week strip to pick another day. The day ring
-compares the time tracked with the planned routine time and names the top
-categories; a day whose routines have no times counts routines done instead.
-The routine running now has its own card, marked in one tap. The
-**Timeline** lists the day's routines in time order and can show one kind;
-holding a routine opens its actions, and the next free time of 30 minutes or
-more follows the list. The check-in card (each answer saved as you tap), the
-week summary, and **Habits** (a week grid for each habit) close the page. A
-training's **Mark as done** logs a session from that day's steps and marks its
-routine done. **New routine** adds a routine; **⋯** holds **Recently deleted**
-and the member picker. The day shows the signed-in member's own routines; with
-another member picked, the check-in, trends, and sessions follow that member.
-**Trends** has a **Week**, **Month**, and **Year** control with the tracked time
-by category, and a trend's detail has range chips.
-
-**Routines** (`/activities/routines`) lists training, habits, and time blocks in
-one list grouped by kind, with kind scopes, a routine-category filter, and
-search. Selecting a kind's heading folds or unfolds its group. Each row shows the kind, the schedule, this week's marks, and the
-streak or last session; **Recently deleted** lists deleted routines with
-**Restore**. **New routine** (native `/activities/routines/new`, `?kind=` preselects)
-opens on Habit with a Training, Habit, and Time block control: Training authors
-the name, activity, steps, and its schedule (start, end, and days) together;
-Habit and Time block use the routine form. Every routine opens one detail
-(`/activities/routines/:activityId`). Its breadcrumb name opens a switcher of
-the active routines (archived ones stay out), grouped
-under **Training**, **Habits**, and **Time blocks** with each kind's icon. The
-detail shows the routine's name and kind, a summary (schedule, this week,
-streak, and sessions or best streak), the week's days with the day's action
-(**Start training** and **Mark as done**, **Mark done** and **Skip**, or
-**Undo**), and **Restore** for a deleted routine, then a body per kind: a training's steps by weekday, how to run it, Activities
-categories, and its sessions; a habit's history; and the schedule for every
-kind. Its **⋯** menu holds **Edit steps** (training), **Edit schedule**,
-**Archive routine** or **Unarchive routine**, **Reset history**, and
-**Delete**, each shown only with the access it needs. Every training owns its
-routine, so there is no link or unlink step. Optional routine details and advanced step settings stay behind separate
-controls until needed. Guided training stores an
-interrupted draft on the device so the person can resume or discard it;
-session writes use a stable client event ID so retrying a saved session does
-not create a duplicate.
-Each step names an exercise of its training. In **Edit steps**, a step's name
-suggests the training's exercises; a name that matches one (ignoring case and
-spacing) uses that exercise and its measure, and any other name adds a new
-exercise when saved. **Edit exercise** (native
-`/activities/routines/exercise?workoutId=&exerciseId=`) opens from a linked
-step in **Edit steps** or from a step's pencil on the training's detail; it
-changes the exercise's name, step type, measure, per side, usual dose (sets,
-amount, rest), instructions, and caution for every day that uses it, with the
-same write access as **Edit steps**. A name another exercise of the training
-has is refused, and a rename also renames the open draft's steps. Exercise
-media are display-only on the phone: the routine detail and guided training show the cover of each step's
-exercise (**+N** opens its full list), YouTube and Vimeo links open in the
-in-app browser, uploaded videos open on the web, and saving steps on the phone
-keeps them. **Last time** in guided training reads the exercise's latest
-logged sets from any day of the training.
-A training's detail pages its own sessions (10 at a time, newest first). A
-session's detail offers **Edit session**, which opens guided training on it
-pre-filled (no timers) and saves its sets, intensity, minutes, and notes; the
-date and title stay. Saved observations can be reviewed and dismissed for the signed-in
-member's own records.
-
-The native category manager lists Activities categories with their training,
-habit, time-block, and trend counts; **Categories** on the native Routines
-list opens it. A category that still classifies routines, check-ins, or
-metrics cannot be deleted; archive it instead — archived categories stay on
-their items, leave the pickers, and unarchive from the manager's Archived
-section. A training's categories are saved on its routine. Recently
-Deleted supports filtering, search, restore, and permanent deletion for Activities
-records. Permanently deleting a routine with protected attachments opens
-`?settings=recently-deleted&list=activities&kind=workouts` in the in-app browser so
-the web owner removes its files with the record. Other listed Activities screens
-are native destinations once inside the app.
-
-## The hub is the day
-
-The hub (`/activities`) is the day. Its top bar uses the same bordered date
-navigator and date format as Today, with a relative hint (**Today**,
-**Yesterday**, **3 days ago**) and **‹** **›** to step a day; selecting the
-date opens a date picker whose
-calendar marks the days with logged sessions, and a **Today** button appears
-when you are on another day. On the right is **New activity**,
-which opens the New routine dialog. The day shown lives in `?date=`; changing it is instant
-because every routine is already loaded, and opening **Activities** again from
-the tabs or sidebar returns to today. Below the title the week shows one
-card per day with a ring and done/total, and two three-bar signals for that
-day's sleep and day rating; select a day to open it. Hovering or focusing a day
-opens its card: done of total, **Habits** and **Training** each with its kind
-icon and count, then sleep and day rating. Habits and training count toward a
-day; time blocks do not. Four collections sit beside the hub as tabs:
-**Routines** (`/activities/routines`), **Trends** (`/activities/trends`), and
-**Categories** (`/activities/categories`).
-
-A routine is one of three kinds, derived from what it holds: **Training** (a
-routine with steps, scheduled by a workout), **Habit** (marked done or
-skipped), or **Time block** (holds time; nothing to mark). A workout with no
-schedule (older data) is also Training and shows on the days its steps name.
-
-| Section | Use |
-| --- | --- |
-| **Check-in** | Everything you rate about the day, as equal fields with their state beside the name: **Sleep** (poor, okay, good; **Saved** with the time once answered), **Your day** (hard, okay, good), and an optional third field picked from the sliders menu in the header (**Choose what else to track in your check-in**): a **Trend** metric (the last value and date, and on today a field to log a new one), a **Training**, or a **Habit** (**Skip** or **Done**, the same marks as the plan; picking a habit's mark again takes it back, and a logged training stays done), or **None**. A training or habit appears only on days in its schedule; on other days the card keeps its two fields. Until a field is picked it is **Weight** when the Studio has a weight metric. The choice is yours alone, saved on your account for each Studio, so it follows you to other devices; other members keep their own. Unanswered fields say **Not rated yet** (a routine says **Not marked yet**) and show their question beside the name, and the header counts how many are logged and, on desktop, names the **C** shortcut that opens a check-in from anywhere. It edits the day on screen: a past day fills in that day's check-in, and a future day is read-only. Answers save at once; if a save fails, an inline message offers **Retry** (plan limits still show their upgrade notice). Between midnight and 04:00, while the day that just ended has no day rating, the card asks which day the check-in is for. **History** opens the earlier check-ins in a dialog. Without edit access the fields are disabled and a note explains why. |
-| **Today's plan** | The day in one card. A bar, drawn on the card itself, shows the 24 hours with each routine in its color, free time between them, the past dimmed, hour marks every six hours, and a marker at the current time; a segment of 90 minutes or more (six hours on a phone) carries its routine's name, and a legend names the rest. **All**, **Training**, **Habits**, and **Time blocks** filter the list. Today the list is grouped: **Earlier** (finished routines fold into **Earlier today**; the heading counts the routines still **not marked** and reminds you that skipping keeps the streak), **Now**, and **Later today**. **Now** shows the routine running now with its photo or tile, kind icon, and length (training: **Mark as done**, **Start training**, the first steps and how many remain; a habit: **Mark done**, then **Undo**; both have the **⋯** menu below; a time block says it holds the time) with a track for the time elapsed; once that routine is done or skipped the block turns neutral, shrinks to one line, and adds **Up next** with the following routine and how soon it starts; or **free until …** with what is up next and **Add here**, or **Nothing else today**. Rows show their start and end time, the routine's photo or tile (a time block without a photo shows a colored square), the name with its kind as an icon whose name shows on hover, the length (**1 h**, **25 min**), steps or streak, and state (**Done**, **in 1 h 20 min**, **Skipped**, **Not marked** in the warning color); the next time block coming up says it holds the time. At the end of each habit and training row a ring fills as the routine's time passes: full with a tick once done, empty with a stop sign when skipped, and in the warning color when it ended unmarked. A time block has no ring. Selecting the ring of a habit or training marks it done, and again takes a habit's mark back or restores a skipped day. The **⋯** menu beside it offers **Cancel for today** and **Add a reason…**, which asks for the reason the routine's history keeps, or **Restore** on a skipped day. **Free time** (off until you turn it on; the choice stays in this browser, and it applies to **All**) lists open gaps of 30 minutes or more as **Free · duration** with **Add here**, and **Later today** then counts them. Another day is one list titled with its date; future days cannot be marked. With nothing scheduled the card says so and offers **Add a routine**. |
-| **This week** | The week of the day on screen in four rows, each with its number and one bar per day, on the same day columns as **Activities**: **Sleep** (nights slept well), **Day** (good days of those rated), **Training** (time, against the previous week), and **Habits** (share done, counting habits due that day by the same rule as Routine and Today: not archived, not a time block, and scheduled to occur, with done meaning that day's log is completed and not canceled). **Trends** opens the Trends tab, which holds custom metrics and the 7d–180d ranges. |
-| **Activities** | One row per habit and training scheduled this week: done (solid), missed (dim, a scheduled day before today with no mark), today (ring), to do (grey), skipped (dashed), or a small dot when not scheduled, with done out of scheduled and a key that draws each state. |
-| **How you feel** | Its own card under Activities. The outcome (**Your day** or **Following night**) heads the strongest pattern: a headline such as **More good days with Weekly review**, one dot per rated day with the activity and without it (filled when rated 3 of 3), the gap in points, an evidence chip (**Clear**, **Emerging**, **Too early**), and, while the evidence is not clear, roughly how many more weeks of check-ins could make it clear. Arrows page through every pattern; **See all patterns** opens the explorer with gains and losses grouped, each pattern's likely range, the weekday check, the rating mix, and activities often logged together. Before any pattern qualifies it shows the two activities closest to one, with **Rate today**. See [Activities and how you feel](/workspace/routines#activities-and-how-you-feel) for the calculation and its limits. |
-| **Setup suggestion** | While a layer is missing, one suggestion takes the side column's place: training first (create a workout, prefilled and linked from a training activity when there is one), then **Measurements** (new metric). **Not now** hides it on this device. |
-| **What shows up next** | First days only, in the side column: what weekly progress, training, and patterns need before they appear. |
-
-On a phone the page is one column: the bar places the date and summary above a
-row with the day arrows and **New activity**, then the seven day
-cards, the check-in (unanswered fields first), the plan (its filter on its own
-row), **This week**, **Activities**, and **How you feel**. Touch targets are 44px.
-
-Ask Aura, beside the page, for AI planning.
-
-## Routes
-
-| Route | Use |
-| --- | --- |
-| `/activities` | The Activities hub: the day. `?date=YYYY-MM-DD` opens another day; `#history` opens the earlier check-ins dialog. |
-| `/activities/routines` | Every routine in one list. `?kind=training\|habits\|blocks` picks a scope, `?category=` filters by Activities category, `?searchTerm=` searches (see [Search](#search)), `?view=cards` shows cards, and `?status=archived` lists archived routines and training. |
-| `/activities/trends` | Trends collection: `?search=` and range, create/log/edit metrics, archived metrics folded below. Archiving is a metric's end state: it keeps the history and **Restore** brings it back; there is no metric delete, and single points go to Recently Deleted. |
-| `?settings=recently-deleted&list=activities` | Recently Deleted Records (`?kind=`): deleted workouts, sessions, check-ins, and metric points. Rows show when each record was deleted and when it will be permanently deleted — records are purged automatically 30 days after deletion, or sooner via permanent delete after confirmation. Restoring a check-in fails when that day already has one. Deleting a training's workout also deletes its routine, and restoring either restores both |
-| `/activities/metrics/:metricId` | Trend detail. `checkin-sleep`, `checkin-day-rating`, and `training-minutes` are the derived series. |
-| `/activities/routines/:activityId` | Routine detail for every kind (training, habit, time block) |
-| `/activities/routines/train/:workoutId` | Full-screen training; `?day=` picks the weekday, `?session=` edits that logged session (native too) |
-| `/activities/routines/new` (native) | New routine with a Training, Habit, and Time block control; `?kind=` preselects one |
-| `/activities/routines/:activityId/edit` (native) | Edit a routine's schedule and details |
-| `/activities/routines/:activityId/steps` (native) | Edit a training's details and ordered steps |
-| `/activities/routines/exercise` (native) | Edit exercise: photos and videos open the routine on the web |
-| `/activities/sessions/:sessionId` (native) | A logged session and its exercise metrics; **Edit session** opens the training on it |
-| `/activities/trends/:metricId/observations` (native) | Review and dismiss saved observations |
-| `/activities/categories` | Activities category catalog with Training, Habits, Time blocks, and Trends counts; `?search=` matches name and description; a row opens Routines or Trends filtered to that category. Native category assignment is also available on routine detail |
-| `/activities/trash` (native) | Recently Deleted Activities records; routines with uploaded files are deleted for good on the web |
-
-## Search
-
-Every search bar in Activities on the web finds a record by any
-word you remember about it, not only its name. Each word you type must start
-a word of the record (`push day` finds "Pushups, day A"); case and accents do
-not matter, and partial words in the middle (`ush`) do not match.
-
-- **Routines** match the routine's name and description, its training's name,
-  sport, summary, instructions, schedule hint and step text (section, title,
-  alternative, caution, notes), and its categories. Best matches come first
-  within each kind; archived trainings match their own text and categories.
-- **History** sessions match title, sport, workout name, notes, intensity and
-  step titles and notes; trainings match as above.
-- **Trends** match a metric's name, key, unit and categories, best first.
-  Sleep quality, day rating and training minutes are computed, not stored, so
-  they follow the same word-prefix rule on their name and unit.
-- **Categories** match name and description, best first.
-- **Check-ins** in the hub's **History** dialog match the date (`2026`,
-  `11`), notes and categories, and show the first 50 matching days.
-- **Recently deleted** Activities records match the same text as their live list;
-  metric points match their note, date and metric name.
-
-## When a source cannot be read
-
-Derived series come from check-ins and sessions. If one source cannot be read,
-Trends shows the series that did load and omits the failed ones; it never
-presents a failed read as an empty series. Opening a derived trend whose source
-failed shows the error screen with retry instead of "metric not found".
-
-## Trend rows
-
-Each row in **Trends** shows the latest value, its change, and a sparkline in
-aligned columns. Sleep quality and day rating name the step, for example
-"Good 3 of 3". A series with one point shows a single dot; a series with none
-shows a flat line.
-
-## Trend detail
-
-Trend links in Studio lists and cards open the trend's
-[own page](/getting-started/navigation#opening-items).
-
-A trend detail shows where the series comes from under its title, and the date
-span with the range (7d, 21d, 90d, 180d) beside it. A summary card holds the
-latest value with its change from the point before, the range at a glance, and a
-**Read** column with how the latest point compares to the range average; custom
-metrics also list their saved observations there, each with **Dismiss**. Below
-come the chart (value and date axes and a dashed range average), the points
-newest first, and **Other trends** as cards (a list on phones).
-
-Sleep quality and day rating are check-in answers on a three-step scale (sleep:
-Poor, Okay, Good; day: Hard, Okay, Good), so their detail names the step instead
-of a number: the latest answer ("Last night" for sleep) and its change from the
-one before, how many check-ins in the range fell on each step, "Average 2.1 of
-3" with the lowest answer, and one bar per check-in on a Poor–Good axis with the
-latest outlined. These series have no line/bar switch. **Open today’s
-check-in** opens the check-in panel, and selecting a row under **Check-ins**
-opens that day's check-in to change its answer. **Training per week** links to
-**Open workouts**. A custom metric with no points shows **Log first value**
-instead of the chart and lists.
-
-## Trend points
-
-Use the **+** button on a metric row to log a value without opening the trend.
-**Log point** asks for the value; the date (today by default), **Record for**, and
-**Note** are chips below it. Its footer has a **Create more** switch that keeps
-the form open for the next value with the same metric, **Record for**, and date
-(hidden on phones).
-Open a custom trend and select a row under **Points** to edit its date, value,
-or note, or to **Delete** the point. Points can't be dated in the future; a
-point for today is stamped at the time you log it (an earlier day uses its
-local noon), so it shows in the active range right away. Saving updates the existing point and refreshes the chart
-and keeps its original time when the day is unchanged. Clear the note field to
-remove its text.
-
-Trends show points from the last 180 days, up to the 180 most recent for each
-metric. Older entries are kept but not charted. The selected range is kept in
-the page address; without one, Agata picks the shortest range with enough
-points. Changing it updates the counts and charts right away. Metric cards and
-breadcrumb choices open the other metric's page.
-
-Archived custom metrics appear under **Archived metrics** on the list, where **Restore** returns
-them to the active list with their existing entries. Metrics can be archived but
-not deleted. Delete individual points instead; they go to Recently Deleted. **New trend** asks for a
-name; **Unit**, the number type, **Color**, and **Presets** are chips below it. A
-metric's number type is set when you create it; editing changes its name, unit, and color.
-
-Check-in fields stay locked while a save is pending, so edits made during the
-request cannot be mistaken for saved values.
-
-## Saved observations (trend detail)
-
-Metric trend detail keeps measured charts and manual entry editing. Previously
-saved observations remain visible for their selected range (7d, 21d, or 90d;
-the 180d range has none) and can be dismissed by users with Activities write access. Dismissal persists
-across refresh; it does not modify check-ins or metric values. Failed observation
-reads show an error instead of an empty result. Ask Aura, beside the page, for
-AI interaction; trend detail has no AI execution control.
-
-## Routines
-
-**Routines** (`/activities/routines`) lists every routine in one list, grouped by
-kind with a one-line note: Training (has steps, opens **Start training**),
-Habits (mark done or skip), and Time blocks (hold the time, no marking). The
-bar holds the title, the scopes **All**, **Training**, **Habits**, and **Time
-blocks** with counts, search, a **Status** filter (**Archived**,
-with a count; active routines without it), a **Category** filter (Activities
-categories), **Display** for **List** or **Cards**, and **⋯** with **Recently
-deleted**; **New routine** opens the create flow. Each row shows the routine's
-tile (its photo when it has one, for every kind) and name (training adds its
-step count and about how long a day takes; Nutrition meal blocks say they are
-managed in Nutrition), its kind as an icon whose name shows on hover, its schedule (days and time; time blocks show their range), this week's
-marks (done, skipped, missed, today, to do, not scheduled; time blocks are shown in the day
-only), and its current streak or when it was last done. A row opens the routine.
-
-A training's sessions live in the training: its **History** card shows the
-recent ones and **Show all** opens every one, newest first. Opening a session
-shows each set and its notes; **Delete** offers **Undo**, and **Edit** reopens
-the full-screen training on that session to correct it (see
-[Routines](/workspace/routines#training)).
-
-**Mark as done** logs the session from the plan and offers **Open training**
-and **Undo**. A training and its routine are one record, so logging the session
-marks the routine done for that day. **Undo** removes the session and clears
-the routine's completion.
-
-## Steps for any activity
-
-A routine works for any activity because each step says how it is measured, not
-which sport it belongs to:
-
-| Step | Example | While training |
+| Kind | What it is for | How you complete it |
 | --- | --- | --- |
-| Repetitions | Squat 4 × 8-10, Rotations 10-12 per side | Count and, for strength, weight |
-| Time | Pigeon 1 min per side, Bag 6 × 3 min | Timer, with a side change when needed |
-| Distance | Intervals 6 × 400 m, Easy run 5 km | Logged distance |
-| No target | Sun Salutation | Mark it when you finish |
+| **Training** | A workout or practice with steps | Train it, or mark it as done |
+| **Habit** | Something you want to keep doing | Mark it done, or skip the day |
+| **Time block** | Time you want to hold, such as sleep or work | Nothing to mark |
 
-A step can add sets or rounds, a range, per side, and its own rest. The sport
-sets the icon, whether a step is called an exercise, pose, or step, and whether
-weight is tracked. A sport with no steps, such as tennis, stays a one-tap session.
-Live GPS and heart rate are not tracked, and a circuit that repeats a group of
-different steps is written as separate steps.
+Select **New activity** to add one. [Routines](/workspace/routines) explains each choice.
 
-## Create a routine
+## Follow your day
 
-**New routine** is one dialog for every kind (see
-[Routines](/workspace/routines)): **Name**, a kind control (**Training** ·
-**Habit** · **Time block**), and the schedule chips (**Repeats**, **Start
-time**, **End time**, **Email reminder**, **Details**). **Training** adds **Paste
-your plan**: paste a routine as you wrote it and choose **Read routine** or
-**Continue to review**. Lines such as `Press de banca 3 × 8-10`, `Figura 4 — 1 min
-por lado`, `Series 6 x 400 m, descanso 90 s`, or `Saco 6 x 3 min` become steps under
-the weekday heading above them, and a line with no target becomes a step you just
-mark. `X o Y` becomes a step with an alternative. A list with no weekdays becomes
-one session for any day. Bulleted rules become **How to run it**, a day's focus goes
-to **Notes**, its duration line is skipped, and other prose is dropped. Lines it
-cannot place wait in a check step, where you fix them, leave them out, or ask Aura.
-Review detects the sport from the text, lets you change it, and shows the days and
-steps with an estimated time before anything is saved. **Create routine** saves
-the schedule and the steps as one record: until **Repeats** is picked the plan's
-days make a weekly schedule (every day when it names none), and until a time is
-picked it runs 09:00–10:00.
+Activities opens on today. Use **‹** and **›** to move a day at a time, select the date to pick another one, or select a day in the week strip. The strip shows how many habits and trainings you completed each day, with that day's sleep and day rating.
 
-**or Build it by hand** offers **Just track a sport** (name and sport, with no
-exercises) or **Plan exercises**, which opens the new routine with one empty
-column per scheduled day.
+**Today's plan** lists the day's routines in order:
 
-## Routine detail
+- **Earlier** holds what has passed and counts what is still not marked.
+- **Now** shows the routine in progress, with its main action.
+- **Later today** shows what is next. Turn on **Free time** to see open gaps of 30 minutes or more, each with **Add here**.
 
-Every routine opens at `/activities/routines/:activityId` with the same
-anatomy (since 2026-11-16): the **hero** beside the **Now** card, the **Pulse**
-card across the page, then the kind's own part beside a rail.
+Select the ring at the end of a habit or training to mark it done. Its **⋯** menu has **Cancel for today** and **Add a reason…**. You can mark past days, but not future ones.
 
-- The **hero** is the routine's cover photo as a band, with **Change cover**
-  (or **Add cover**). Over its foot sit the kind (**Training · Gym**,
-  **Habit**, or **Time block**), the name (edited in place), a line that says
-  what the routine is, **Active**, the ⋯ menu (**Cancel day**, **Routine
-  settings**, **Remove cover**, **Reset history**, **Delete**), and the
-  property chips (**Repeats**, the time, **For** where the Studio has several
-  members, **Categories**, **Share** on habits and trainings, and
-  **Reminders**). Each chip opens the editor it names. A training's count of
-  exercises is the number of distinct exercises, the same as its library.
-- **Now** holds the kind's one primary action, always in the same place.
-- **Pulse** shows this week as a chain of days with the kind's numbers and
-  its next milestone.
+## Read your week
 
-Each kind then fills those regions (see [Routines](/workspace/routines)):
+Three cards sit beside the plan:
 
-- A **training**'s Now card shows today's session (its main exercises and
-  doses) with **Start training** and **Mark as done without logging**; after
-  the window has passed it notes that starting late still counts for today.
-  On a logged day it shows **Done** with the minutes; on a rest day, the next
-  session. Its Pulse chain is also the day picker: one node per day (done,
-  today, scheduled, rest), with sessions this week against the plan, the
-  streak against the best one, and time trained over the last eight weeks.
-  Below sit three tabs: **Day** (the picked day's session; picking a day in
-  the chain opens it), **Calendar** (the habit's **The road ahead**, Month and
-  Year, over the routine's day logs, where a past day can be marked done,
-  missed, or canceled) and the **Exercise library** (named for the sport:
-  **Step library**, **Pose library**); the rail holds **History**, **How to
-  run it**, and **Files and videos**.
-- A **habit**'s Now card is a round **Mark done** button with the day's time,
-  **Not today** (cancels the day), and **Undo** once done. Below it the
-  Activities fire mark shows the streak against the best one; it lights up
-  once today counts and says when today set a new best. Once done, the card
-  names the next stop: the next milestone, or one step past your best run
-  once every milestone is reached. Its Pulse chain marks the week's days,
-  beside the next milestone: 3, 7, 21, and 30 days in a row, with the date a
-  run would reach it. **The road ahead** has **Month** and **Year**. **Month**
-  is the month's calendar: done days of the current run in the accent and
-  earlier runs muted, each run day labeled with its step (**Day 9**, or
-  **Week 3** and **Month 2** for weekly and monthly habits), and milestones
-  pinned on the day the run reached them or would reach them (**21 days**;
-  after the last one, **61 days · new best**). Selecting a past day shows it
-  in **Selected day** beside the calendar, with its step in the run, its
-  time, and **Mark done**, **Mark missed**, canceled, or **Restore**.
-  Reaching a milestone on the page shows a short note on its day. **Year**
-  opens with the year's days done, the share of scheduled days, the current
-  run, and the milestones reached, then a tile per month with its count, a
-  mini calendar, and a meter; a tile opens that month.
-  The rail holds **Patterns** (days done, and the best weekday after two full
-  weeks), **Longest runs**, and **Why this habit**, the routine's description.
-- A **time block**'s Now card counts down to the next block and offers
-  **Remind me to wind down** 30 minutes before it, through the routine's
-  reminder. Its Pulse shows the hours it holds per week, one bar per day, and
-  **How it fits** with the Studio's other routines that have a time that day
-  (the gap after it, or any overlap). **Hours** is a 24-hour dial: drag the
-  moon or the sun, in 15-minute steps (also with the arrow keys), or type the
-  times. **Your day** places the block beside those other routines on one
-  24-hour track with a **Now** marker, and **Schedule** has one row per group
-  of days that share hours; **Different hours on some days** splits days off
-  into their own row. There is nothing to mark.
+- **This week** compares your good nights, good days, training time, and habits done. **Trends** opens the longer view.
+- **Activities** has a row for each habit and training scheduled this week, with every day done, missed, skipped, or still to do.
+- **How you feel** shows which activities go with your better days. See [Activities and how you feel](/apps/activities/check-ins#activities-and-how-you-feel).
 
-Marking done, reaching a milestone and finishing a session answer in place
-within 320 ms: rings fill, numbers roll, and the chain closes; checking in a
-habit then lights its fire mark. Reduced motion
-shows the final state at once.
-
-A training's session card names the day (**Thursday · Today**) and its
-exercise and set counts. When the day has at least three steps and starts and
-ends with a step that has only a duration (no reps), those steps are grouped
-as **Warm-up** and **Cool-down** around **Main**; otherwise the steps show
-without groups. Each step shows its exercise's reference picture, its name,
-its dose and what was done last time, and one chip per set with its reps (a
-timed or distance target is one chip). Click a chip to change that day's sets
-and reps in place, or the name for the day's full editor with targets, rest,
-and alternative. Each row's menu offers **Edit**, **Edit exercise** (changes
-every day that uses it), **Duplicate**, **Move to** another day, and
-**Delete**. A training whose steps have no weekday runs as one session on
-each scheduled day: every group shows as a named section you reorder within
-itself, the session takes the routine's name, and the Now card and Pulse count
-every step. The day menu holds **Rename** and **Move day** to an unused
-weekday (only for a day with one group), **Clear day** (the whole session,
-with **Undo**), and **Select exercises**, which turns the handles into
-checkboxes and opens a floating bar that moves, duplicates, or deletes the
-chosen steps together. Drag a step by its handle to reorder it; on a phone,
-long-press the row. A rest day says so and offers **Add a session**.
-
-Every change shows at once and saves the routine's steps in the background,
-one save at a time; a failed save restores the saved steps. Deletes, moves,
-and **Clear day** offer **Undo** in a toast. A delete waits until that toast
-closes before saving, so undoing keeps the step's links to past sessions.
-A blank target range, unit, side, or weekday stays unset.
-
-**How to run it** shows the instructions' `Label: text` rules, with **Add
-rules** or **Edit rules**, which open Routine settings; **Files and videos**
-lists attachments, which open in place. A file is a JPEG, PNG, WebP, or GIF
-image or a PDF of up to 25 MB and keeps the name it was uploaded with; HEIC
-photos are refused with a note to save them as JPEG or PNG first.
-
-A training with no exercises opens its days empty and points to the
-**Exercise library** tab to add them.
-
-**Routine settings** edits the name, sport, target duration, usual intensity,
-summary, and instructions; categories are in the header chips. History and Files and videos sit beside
-the session. A routine can hold up to ten demonstration videos: an uploaded
-file, or a YouTube or Vimeo address. Readers with access open a ready
-video in a viewer that steps through the routine's other ready videos.
-
-Routine links in Studio lists and cards open the routine's
-[own page](/getting-started/navigation#opening-items).
-
-Share a routine with **Team only** or **Subscribers**
-from the **Share** chip in the hero; a training shares its steps with the same
-audience. `/@handle/activities/routines/:id` shows a shared training's read-only
-Week view and how-to rules (a shared habit shows its schedule). Caution notes
-and sessions stay members-only.
-
-## Exercise list
-
-A training keeps one list of its exercises, and its days place them. An
-exercise is written once: its name, how it is measured, its usual dose, **How to
-do it**, a caution, and its pictures and videos. Changing any of these reaches
-every day that uses it; each day keeps its own dose. Names match ignoring case
-and spacing, so `Cat-Cow` on five days is one exercise in five places.
-
-- **Exercise library** (the third tab) lists each exercise with its
-  reference picture, usual dose, the days it is on (the picked day stands
-  out), and when you last did it. Search filters it, **New exercise** adds one, and the footer counts
-  the exercises and how many are on no day. When two names differ only by a
-  dose written after them (`Low Lunge` and `Low Lunge — 40 seg por lado`), a
-  banner offers **Merge…**. A row's menu holds **Edit exercise**, **Add to
-  days…**, **Merge duplicates into this exercise…**, **View history**, and
-  **Delete exercise**, which is disabled with the days that use it until it is
-  on none.
-- **Edit exercise** sets the name, **Measured in** (Reps, Time in seconds or
-  minutes, Distance, or Just mark), the usual dose and **Per side**, the
-  **Days** it is on (turning a day on adds it at the end of that day; turning
-  it off removes it, with **Undo**), **How to do it**, the caution, and the
-  references. Days that a step with no weekday covers stay on and disabled, with
-  a note. A name another exercise of the training has is refused; merge them
-  instead.
-- **References** belong to the exercise: up to 6 images (JPEG, PNG, WebP, or
-  GIF, up to 10 MB each) and 3 videos (a file of up to 10 minutes or
-  a YouTube or Vimeo link, optionally from a start time). **Add
-  reference** takes a dropped or picked photo or video, or a pasted link,
-  with no type to choose first; **Generate image with AI** previews an image
-  seeded with the exercise's name and uses two AI credits. Images come first, then
-  videos. Owners reorder them and set alt text, and removing one offers
-  **Undo** for 10 seconds. Every day that uses the exercise shows the same
-  references; a file is deleted only when nothing names it anymore.
-- **Merge** folds the exercises you pick into one: their days, logged sessions
-  and sets, and references move to it, a reference both have is kept once,
-  and the merged ones are deleted. It cannot be undone, so the dialog says what
-  moves first.
-- **History** shows your logged sets of the exercise from any day of the
-  training, newest first, with your session count, best set, and last time.
-- **In the training**, the current step shows its exercise's first reference
-  large (a picture at once, a video as a poster that plays on tap), its **How
-  to do it**, its caution, and **Last time** from any day of the training.
-- Pasting a plan makes one exercise per distinct name, and the review lists
-  each exercise once with its days.
-- Public routine pages do not show references.
-
-## Training
-
-**Start training** (`/activities/routines/train/:workoutId`, `?day=` for another weekday)
-leaves the Studio navigation and shows one exercise at a time, filled in from
-the last session. **Done set** logs the set and starts a 90-second rest with
-**+15 s** and **Skip**; after the last set it moves to the next open exercise.
-An exercise with an alternative offers **Switch to**, and a caution note appears
-above the sets. When every set of the last session reached the top of the range
-at one weight, it suggests 2 kg more with **Use N kg**. Weights are in kilograms.
-
-Progress stays on this device until you save, so closing the page and returning
-the same day resumes it. **Finish** shows the day done
-with its minutes, the sets logged of those planned, the streak (**new best**
-only when it beats the best one), this week's sessions, the exercise with the
-biggest weight gain over its last time when one went up, and **How did it
-feel?**. **Save session** logs each set and marks the routine done as **Mark
-as done** does, then returns to the routine; if
-saving fails the session stays on the device with **Try again**. **Discard
-session** asks first.
-
-## One record
-
-A training is a routine with steps: there is nothing to link or unlink.
-Renaming, archiving, deleting, or restoring it applies to the routine and its
-steps together; deleted trainings wait in Recently Deleted.
-Logging a session marks the routine done for the session's day, and
-marking the routine done logs a session for that day with the steps planned
-for it. Time blocks have no steps and are never marked.
-
-## Sessions
-
-A session is always a planned training done: **Start training** saves one,
-and **Mark as done** (in the training, the Activities day, or Today) logs one
-from that day's plan. Every session belongs to a training. Record what you
-actually did (minutes, sets, reps, distance) per step.
-To correct a session, **Edit** in its detail reopens the training on it;
-saving updates its sets, intensity, minutes, and notes. A training's detail
-lists its full session history.
-
-## Aura
-
-Aura can create a training with its planned steps, read a metric's history, and
-summarize a period for one person at a time. It can dismiss saved observations
-when asked, and attach YouTube or Vimeo links to a training or to its
-exercises. It lists, creates, edits, places, and merges a training's exercises;
-a merge always asks for approval and says it cannot be undone. It can see a
-training's files but cannot upload, remove, or reorder them. Its summaries are
-records of tracked values, not medical advice.
-
-## Activities and check-ins
-
-The check-in sheet shows **What you did**: the habits completed and sessions
-logged on that day. Without any, the section is hidden. If either source
-can't be read, the section still opens and says part of the day's context
-couldn't be loaded instead of showing nothing. On the hub, **Activities
-and how you feel** lets you explore activity and check-in patterns, including
-the observations behind each comparison. The [method and limits](/workspace/routines#activities-and-how-you-feel)
-explain what these patterns can support.
-
-## Check-in history
-
-The week cards show each day's sleep and day rating; select a past day and
-**Check-in** fills in that day. **History** in the check-in card opens a dialog
-listing the days before the week on screen, newest first, and **Load more**
-loads older days in place; if it fails, **Load more** tries again. The hub's
-summary line shows your streak. The streak counts consecutive logged days;
-today stays open until it ends, so a streak through yesterday still counts
-before you log today. Search matches a day's date, notes,
-or categories ([Search](#search)). Open a day
-to edit it; **Delete day** removes that check-in at once and offers Undo. Clearing
-the notes and saving removes them. After a change, the history starts again from
-the newest days; use **Load more** to see older ones.
+In your first days, **What shows up next** tells you what each card needs before it appears.
 
 ## Categories
 
-Activities owns one category catalog, shared by routines (training, habits, and
-time blocks), custom metrics, and check-ins; tags classify tasks only.
-**Categories** (`/activities/categories`) lists every category with a count per
-kind: **Training**, **Habits**, **Time blocks**, and **Trends** (— when
-none). Each count covers active records you can see. A row opens **Routines**
-filtered to that category (`/activities/routines?category=<id>`) when it groups a
-routine or nothing yet, and **Trends** filtered to it otherwise. On a phone
-the list shows names only. **New category** creates one, and
-**Manage categories** renames, deletes, and restores.
+Categories group routines, trends, and check-ins across Activities, for example "Strength" or "Recovery". They are separate from [tags](/workspace/tags), which are for tasks.
 
-Assign categories from a routine's detail (**Categories** in the band) or a
-custom metric's detail page, up to five each; the picker can also create a category. A training's
-categories belong to its routine, so its workout shows the same set. Built-in
-series (sleep quality, day rating, training per week) cannot have categories,
-so a category filter on **Trends** hides them. **Routines**, **History**, and
-**Trends** filter with **Category**, kept in the page URL as `?category=`. The
-History filter applies to trainings, not logged sessions.
+Open the **Categories** tab to see how many trainings, habits, time blocks, and trends each one holds. Select a category to open its routines, or its trends when it has no routines. **New category** adds one, and **Manage categories** renames, archives, deletes, and restores them.
 
-Aura can create and edit categories and assign them to check-ins, routines, and
-custom metrics.
+Add categories from a routine or from a custom trend, up to five on each. Sleep quality, day rating, and training per week cannot have categories.
 
-Check-ins keep the categories they already had, up to five, but the
-check-in sheet and history have no category control yet; ask Aura to change
-them.
+<AccordionGroup>
+  <Accordion title="Why can't I delete a category?">
+    A category that is still in use cannot be deleted. Archive it instead: it stays on the items that have it, and it no longer appears when you pick categories. You can unarchive it from **Manage categories**.
+  </Accordion>
+  <Accordion title="Can two categories have the same name?">
+    No. Active names are unique in the Studio, ignoring capital letters. Restoring or unarchiving a category fails while an active one has its name.
+  </Accordion>
+  <Accordion title="Can I add categories to a check-in?">
+    Not from the check-in form. Ask Aura to change a check-in's categories.
+  </Accordion>
+</AccordionGroup>
 
-Names are unique in the Studio, ignoring case. Only active categories from the
-same Studio can be assigned. Deleting a category hides it from every record and
-keeps its assignments; restoring it brings them back, and restoring fails while
-an active category has the same name. Deleted categories are listed in
-`?settings=recently-deleted&list=activities-categories` and follow Activities's deletion
-retention. Permanently deleting a category removes its assignments, and
-permanently deleting a record removes that record's. Each action uses your
-Activities permission.
+## Find something
 
-## Tips
+**Routines**, **Trends**, **Categories**, and the check-in history each have a search. Type the start of any word you remember: `push day` finds "Pushups, day A", while `ush` finds nothing. Capital letters and accents do not matter. The routine search also reads descriptions, training steps, and category names.
 
-- Check-ins are tied to a **local day**. The sheet has a **Day** field so you can log a missed past day (today or earlier) without leaving the form.
-- Data is **shared in the studio** (each member can have their own check-in for the day).
-- Activities is always on for every Studio and has no Available apps switch. Access to its records still follows the member's Activities section permission.
-- Quick capture of a check-in when you want to log without navigating.
+## Ask Aura
 
-## Auditing
+Aura can create a training from your plan, record check-ins, sessions, and trend values, and summarize a period for one person at a time. She can also create categories and assign them. Her summaries describe what you tracked and are not medical advice.
 
-An external reviewer, such as an accountant or coach, can review this app as
-an expiring, read-only **Auditor** member. Owners and admins grant read access to
-this section with a required expiry date; the reviewer produces their report
-outside Agata. See [Auditors](/platform/auditors).
+## On your phone
 
-## Undo after deleting
+The phone app shows your day as a **Timeline** with a ring that compares the time you tracked with the time you planned. The check-in, your week, and your habits follow. It has the same routines, training, check-ins, and trends.
 
-Deleting a check-in, session, or metric point offers Undo. A check-in can be
-restored only if that day has no other check-in.
+Use the web to permanently delete a routine that has uploaded files.
 
-## Recording for someone else
+## Related
 
-Check-ins, training sessions, and metric entries keep both the person they are
-about and the person who recorded them. The forms offer **Record for**, which
-starts on **Myself** and lists the Studio members with access to Activities; you
-need permission to write in Activities.
-
-Changing the person on a check-in clears the values you entered. The person
-cannot change on a session or metric entry that already exists. Logging a
-session for another member does not complete your own routine. History,
-summaries, and trends follow the person recorded. Aura can record for another
-member with the same permissions.
-
-Trends show one person at a time and default to the viewer. The member chip selects another eligible member; metric points and derived check-in and training trends all use that same person.
+- [Today](/workspace/today): your routines beside your tasks and events
+- [Recently Deleted](/platform/recently-deleted): restore a routine, session, check-in, or trend point
+- [Share with subscribers](/platform/sharing): publish a habit or a training

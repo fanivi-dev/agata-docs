@@ -1,75 +1,64 @@
 ---
-title: "Command palette"
-description: "⌘K: create anything, find tasks, projects, and notes, jump between apps, pages, threads, and studios, or ask Aura."
+title: "Search and commands"
+description: "Find a record, open any page, create something, or ask Aura from one search box."
+icon: "search"
 ---
 
-The command palette is the shared entry point to **create, find, and ask**.
-Open it with **⌘K** / **Ctrl+K** or **Search**, beside the Studio's name.
-**C** and **⌘⌥K** / **Ctrl+Alt+K** open the same palette with the current
-app's creation type selected. Each app also keeps its own create button.
-See [Keyboard shortcuts](/workspace/keyboard-shortcuts) for area presets.
+One box finds, opens, and creates almost anything in your Studio. Press <kbd>⌘</kbd> <kbd>K</kbd> on a Mac or <kbd>Ctrl</kbd> <kbd>K</kbd> on Windows and Linux, or select **Search** beside the Studio's name.
 
-## Create, jump, or ask
+## Find something
 
-The **Create** group starts with the three most likely creation types and a
-**More to create** row that counts how many more types are available in the
-picker. Every type you may use is one **Tab** away: tasks, notes, reminders,
-habits or time blocks, projects, tags, transactions, goals, Library items,
-meals, focus timers, and check-ins. A type
-appears only when its app is on in the Studio and your section access permits
-writing. An app the owner turned off in Studio settings has no creation types,
-destinations, or pages in the palette
-([Available apps](/concepts/studios#available-apps)).
+Type at least two characters. You see up to five active tasks, five projects, and five notes that match. Select one to open it.
 
-Ranking is deterministic. An amount with a currency or words such as *pay*
-rank a transaction first, a link ranks **Save to Library**, a time or *tomorrow*
-ranks a reminder, *every day* ranks a routine, and a type name such as *goal*
-ranks that type. When your text matches one of these signals, the first row
-is marked **Suggested**. Ranking suggests a form; it does not parse amounts or
-dates into fields.
+<kbd>Enter</kbd> runs the highlighted row, so check it first. You never see records from an app your role cannot read.
 
-### Choose a type
+## Go to a page
 
-Press **Tab**, select **More to create**, or click the type token to open the
-type picker. It lists the types that match your text under **Suggested for
-your text**, then **All types**; type to filter them. Your text is kept:
+Type the name of an app, a page, a Studio, or a setting, such as "Goals", and choose it under **Jump to**.
 
-- With text, choosing a type opens that type's form right away.
-- Without text, the type becomes the palette's type. It shows as a token in
-  the search field, and the Create group then offers only that type plus
-  **Create as another type**.
+Before you type, the box lists:
 
-**Automatic** in the picker, the token's remove button, or **Backspace** in
-an empty field clears the type. In the picker, **Backspace** in an empty
-field or the back button returns to the results with your text.
+- recent chats with Aura
+- your apps and their pages
+- your Studios and subscriptions
+- Studio settings and your preferences
 
-Selecting a creation row closes the palette and opens that domain's existing
-form. Task creation starts with your text as the task name. Other forms use
-their own defaults instead of your text. Review the form and save it to create the record.
+## Create something
 
-From two characters, the palette also searches the Studio's records: active
-**Tasks** and **Projects**, and root **Notes**, up to five of each. Selecting a
-row opens that record. Records from a section you
-cannot read never appear. With a creation type selected, the palette skips
-record search because your text is the new record's name.
+Type what you want to add, then choose a row under **Create**. The form opens for you to review and save. For a new task, your text becomes its name; other forms start empty.
 
-While you type, a row stays highlighted and **Enter** runs it: a destination
-named exactly like your text (such as *Goals*), otherwise the first row. While
-records are still loading, the highlight and **Enter** use the matching
-destinations, pages, studios, and settings right away; if nothing matches yet,
-**Enter** runs the best row as soon as the results arrive.
+Agata puts the most likely type first and marks it **Suggested**:
 
-Matching destinations appear under **Jump to** while you type. When your
-Studio access allows Aura, **Ask Aura** is the last row; **⌘↵** / **Ctrl+↵**
-runs it from anywhere in the list. It opens a new conversation with your text
-in Aura's field, beside the open page.
+| If you type | It suggests |
+| --- | --- |
+| An amount with a currency, or "pay" | A transaction |
+| A link | **Save to Library** |
+| A time, or "tomorrow" | A reminder |
+| "Every day" | A routine |
+| The name of a type, such as "goal" | That type |
 
-## Navigation
+It suggests the form only. It does not fill in the amount or the date.
 
-Without a search, navigation keeps its catalog groups:
+## Choose another type
 
-- **Recent threads**: recent Aura chats with author and relative time. Selecting one opens it beside the view it had. The group hides while loading or empty.
-- **Workspace / Apps**: the Studio's allowed app destinations for apps that are on.
-- **Pages**: allowed app pages grouped under their app. The current area's group leads the list.
-- **Studios**: the viewer's Studios, then **All studios** and **Subscriptions**, which open the large Studios dialog on its **Your studios** or **Subscriptions** section.
-- **Settings**: the Studio settings sections **General**, **People**, **Plan & usage**, **Activity log**, and **Recently deleted**, plus **User preferences**, which opens the Account dialog on Preferences without leaving the current Studio page. Activity log follows the viewer's role.
+Press <kbd>Tab</kbd>, or select **More to create**, to see every type: tasks, notes, reminders, routines, projects, tags, transactions, goals, Library items, meals, focus timers, and check-ins.
+
+If you had already typed something, choosing a type opens its form. If not, the box stays set to that type, and it stops searching records. To clear it, press <kbd>Backspace</kbd> in the empty box or choose **Automatic**.
+
+<Tip>
+  Press <kbd>C</kbd> to open the box already set to the type that fits the app you are in. See [Keyboard shortcuts](/workspace/keyboard-shortcuts#create-with-c).
+</Tip>
+
+## Ask Aura
+
+**Ask Aura** is the last row. Select it, or press <kbd>⌘</kbd> <kbd>Enter</kbd> (<kbd>Ctrl</kbd> <kbd>Enter</kbd>), to start a new conversation with your text beside the page you have open.
+
+## Why something is missing
+
+You only see what you can use. A type needs write access to its app, **Ask Aura** needs access to Aura, and an app the Studio owner turned off does not appear at all. See [Available apps](/concepts/studios#available-apps).
+
+## Related
+
+- [Keyboard shortcuts](/workspace/keyboard-shortcuts): every key in one place
+- [Find your way around](/getting-started/navigation): the side navigation and tabs
+- [Chat with Aura](/apps/agent): what to ask her

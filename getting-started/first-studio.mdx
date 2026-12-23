@@ -1,100 +1,84 @@
 ---
-title: "First Studio"
-description: "Create or open a Studio and navigate its apps."
+title: "Set up your Studio"
+description: "Your first day in Agata: sign up, add a task, talk to Aura, open an app, and invite someone."
+icon: "rocket"
 ---
 
-Every Studio and its apps use:
+Your Studio is the space where everything you add to Agata lives. The first one,
+your **personal Studio**, is created with your account. This page takes you from
+signing up to having a day that works.
 
-```txt
-/@handle/...
-```
-
-The Studio handle is unique across Studio handles and usernames. The Studio's
-public page is `/@handle`; members open Now at `/@handle/now`, and apps use `/@handle/<app>`, such as `/@handle/today`. Every
-Studio page requires sign-in, except a created Studio's storefront at
-`/@handle`. The interface language (English or Spanish) is a
-preference, not part of the URL.
-
-A Studio without a handle uses `/@<id>/...` for its pages.
-
-## Model in 30 seconds
-
-```txt
-You
- └── Studios (one personal Studio + created Pro Studios)
-       ├── Members and invitations
-       └── Tasks, notes, finance…
-```
-
-- **Personal Studio:** created automatically at sign-up, using your display name and a handle made from your username plus four digits, such as `@alex2346`. It is on Free (three people including you) or Pro (four), members only, and non-members get 404. It cannot sell, be deleted, or be transferred; it goes with your account.
-- **Created Studios:** every Studio you create is Pro. It stays pending until its first confirmed payment and pauses when Pro ends. It has members and can sell tiers to subscribers.
-- **Members:** roles and invitations; data stays scoped to the studio.
-- **Storefront:** a created Studio that sells (payouts ready and at least one active tier) shows its storefront at `/@handle` to non-members, including signed-out visitors. Otherwise non-members get 404. See [Storefront](/concepts/studios#storefront).
-- **Name and handle:** names may repeat. Created Studios use their name's available slug, or add four digits when taken or reserved. Renaming preserves the handle.
-
-## First access
+## Your first day
 
 <Steps>
-  <Step title="Sign in">
-    Typical routes: `/sign-in`, `/sign-up`.
-  </Step>
-  <Step title="Resolve the studio">
-    `/` opens Now in your personal Studio, at `/@handle/now`. It is already provisioned; you do not need to create it manually. Other Studios open from the Studio switcher.
-  </Step>
-  <Step title="Open the Studio">
-    ```txt
-    /@handle/now
-    ```
-    **Now** shows what to do next, with Aura's field below it. Apps open on the
-    right, beside Aura: **Today** is at `/@handle/today`. Work starts in **Projects** (`/@handle/projects`); the
-    **Tasks** tab (My tasks) is at `/@handle/tasks`. **Inbox** is
-    `/@handle/inbox`.
-  </Step>
-  <Step title="Choose your apps">
-    Every app starts on. As the Studio owner, you can turn Finance, Nutrition, Library, Goals, Classes, and Focus off for everyone in **Studio settings** > **General** > **Available apps**. Now, Today, Activities with Routines, Work, Notes, Aura, Inbox, and Studio settings are always on. See [Available apps](/concepts/studios#available-apps).
-  </Step>
+<Step title="Sign up">
+Go to `agata.in` and create an account with Google or with your email and a
+password. With an email, open the link Agata sends you before you sign in.
+</Step>
+<Step title="Land on Now">
+[Now](/workspace/now) is where Agata opens. On your first visit it asks what is
+on your mind. Later it shows the next thing to do.
+</Step>
+<Step title="Add your first task">
+Press **⌘K** / **Ctrl+K**, type what you have to do, and choose to create a task.
+Give it today's date and it appears in [Today](/workspace/today).
+</Step>
+<Step title="Talk to Aura">
+Select **Talk** or **Type it** on Now and say several things at once: "Dentist on
+Friday, I spent 20 on lunch, and I want to run twice a week". She lists what she
+added, with **Undo**.
+</Step>
+<Step title="Open one app">
+Select **Apps** and pick what you need this week:
+[Finance](/apps/finance) for your money, [Activities](/apps/activities) for
+habits, or [Nutrition](/apps/nutrition) for meals. It opens beside Aura.
+</Step>
+<Step title="Invite someone, if you share it">
+Open the Studio menu, then **Studio settings** > **People**. Type their email,
+choose a role, and select **Send invite**.
+</Step>
 </Steps>
 
-## Useful routes
+## Make it yours
 
-| Route | Use |
-| --- | --- |
-| `/` | Open Now in your personal Studio (signed out: `/home`) |
-| `/@handle/now` | Now: the next action |
-| `/@handle/inbox` | Studio Inbox: Notifications |
-| `/@handle/inbox/messages` | Messages: current Studio plus personal subscriber conversations |
-| `/@handle/inbox/requests` | Personal connection requests and Studio invitations |
-| `/@handle/today` | Today in that Studio |
-| `/@handle/now?settings=general` | Studio settings: General |
-| `/@handle/now?settings=people` | Studio members and invitations |
-| `/@handle/now?settings=memberships` | Paid memberships for the Studio audience |
-| `/@handle/now?settings=plan` | Studio plan, usage, add-ons, and invoices |
-| `/@handle/now?settings=activity` | Studio activity log |
-| `/@handle/now?settings=recently-deleted` | Everything deleted in the Studio, restorable for 30 days, grouped by deletion day. Module chips with counts filter it (`&module=<module>`); View list opens a module's own list to search, restore, or delete permanently |
+All of this is optional, and you can change it at any time.
 
-The `?settings=<section>` param opens the **Studio settings** dialog at each
-section over the current page — there is no `/@handle/settings` route.
-**Connections** opens inside the **Account** dialog from the user menu.
-Neither dialog has separate routes; sections live in `?settings=` and
-`?account=` params on the current page, which keeps deep links, history, and
-new tabs working.
+- Turn off the apps you do not use in **Studio settings** > **General** >
+  [Available apps](/concepts/studios#available-apps). Nothing in them is deleted.
+- Decide how much Aura does alone. For each app, choose **Does it**, **Asks
+  first**, or **Never**. See
+  [What Aura may do](/workspace/now#what-aura-may-do).
+- Check your language and time zone in **Account** > **Preferences**. See
+  [Language and time zone](/concepts/locale-and-i18n).
 
-## Plans and limits
+## What the free plan includes
 
-Free covers only your personal Studio. Each Studio you create requires its own Pro subscription: it starts pending, activates after confirmed checkout, and pauses if coverage ends. A paused Studio stays readable, with export and recovery, but cannot be edited. When Pro ends on your personal Studio, it returns to Free.
+Your personal Studio is free with up to 3 people, you included, and 20 AI credits
+a month. Tasks, notes, and the rest of your content are unlimited in normal use.
+Pro adds one more person and more credits. See
+[Plans and billing](/platform/billing-plans).
 
-When you use all member capacity or AI credits, Billing shows the available upgrade or add-on. Studio content is unlimited, within abuse safeguards. Summary: [Billing and plans](/platform/billing-plans).
+## When to create another Studio
 
-## Switching studios
+Your personal Studio is enough for your own life and for sharing it with a couple
+of people. Create another one to keep a team or a business apart, or to sell
+memberships. Every Studio you create needs Pro and starts working when its first
+payment is confirmed. See [Studios](/concepts/studios).
 
-Pick a Studio from the Studio switcher at the top of the side navigation,
-which lists up to three of your Studios and three you subscribe to
-(favorites first), or use ⌘K.
-**All studios** opens the Studios dialog with **Your studios** and
-**Subscriptions** sections. Your studios also holds invitations; Recently deleted
-appears in its sidebar when you have deleted Studios.
+<Note>
+Your personal Studio cannot be deleted, given to someone else, or used to sell.
+It stays with your account.
+</Note>
 
-## Next
+## Your Studio's address
 
-- [Navigation](/getting-started/navigation)
-- [Studios, members, and subscribers](/concepts/studios)
+Your Studio has an address such as `/@alex2346`, made from your username and four
+digits. Changing the Studio's name does not change its address, so links keep
+working.
+
+## Related
+
+- [Find your way around](/getting-started/navigation): the side navigation, views, and tabs
+- [Members and roles](/platform/members): what each person can do
+- [Meet Aura](/aura): what she can do for you
+- [Common questions](/getting-started/faq): short answers

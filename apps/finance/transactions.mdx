@@ -1,0 +1,91 @@
+---
+title: "Transactions"
+description: "Record expenses, income, and transfers, mark them paid, attach receipts, and find or correct them later."
+icon: "arrow-left-right"
+---
+
+**Transactions** is where you record every expense, income, and transfer. It is the first section of [Finance](/apps/finance), and its **Ledger** tab lists one month at a time, day by day.
+
+## Add a transaction
+
+<Steps>
+  <Step title="Open the form">
+    Select **New transaction**, or press **C** anywhere in Finance and choose the movement.
+  </Step>
+  <Step title="Choose the type">
+    Pick expense, income, or transfer, then enter **Amount** and **Name**. Both are required.
+  </Step>
+  <Step title="Choose the account">
+    An expense leaves an account and income arrives in one. A transfer needs two different accounts in the same currency.
+  </Step>
+  <Step title="Add the details you need">
+    Set a category, the date, a note, or an image. Transfers have no category.
+  </Step>
+</Steps>
+
+Expenses and income start on your primary account. If you are viewing another month, the date starts on the 1st of that month. Turn on **Create more** to keep the form open: it remembers the type, accounts, category, date, and links, and clears the amount, name, and note. Most other Finance forms have this switch too.
+
+## Mark it paid or pending
+
+Only paid transactions change your account balances. A new transaction is paid unless you set an expense to **Not paid yet**. Use the check at the start of a row to switch it later.
+
+The month summary uses both states:
+
+- **Income** and **Expenses** include paid and pending.
+- **Left to pay** adds up your pending expenses.
+- **Current net** is income minus the expenses you already paid.
+
+## Link a debt or savings goal
+
+An expense can pay a debt, and income can fund a savings goal. Choose **Linked debt** or **Savings goal** in the form; its currency must match the account's.
+
+The debt goes down, or the goal goes up, once the transaction is paid. Marking it pending or deleting it takes that back, and choosing another debt or goal moves it. You can do the same from [Savings and debts](/apps/finance/savings-and-debts).
+
+## Find transactions
+
+Search looks at names, notes, categories, accounts, debts, goals, and rules, and matches the start of each word. You can also filter by type, status, account, category, week, and origin (**Recurring** or **One-off**), and sort by date, amount, or title.
+
+To see where the month went, open **Where it goes** in the summary and select a category. Select a month in the expense trend to open it. Months run from January 2000 to December 2100.
+
+## Change or delete transactions
+
+Open a row to edit it, or use its menu for **Edit**, **Mark as paid**, and **Move to trash**. While editing you can also link it to a project, or turn on **Monthly recurring** to replace it with a [recurring rule](/apps/finance/recurring).
+
+To change several at once, choose **Select transactions** in the overflow menu, pick up to 50, and use **Set category** or **Mark paid**. Transfers are left as they are. If any selected row changed since the list loaded, nothing is saved.
+
+Deleting a transaction reverses its effect on the account, debt, or goal. [Restoring it](/platform/recently-deleted) applies the effect again, once.
+
+## Attach receipts and images
+
+A transaction or a recurring rule can hold up to 6 images: JPEG, PNG, WebP, or GIF, up to 10 MB each. Drop, paste, or browse for them in the form. The first is the cover shown in lists, and **Set as cover** changes it.
+
+When you edit a transaction, images save as soon as they upload, without **Save changes**. Permanently deleting the transaction or rule deletes its images too.
+
+A transaction without images shows the images of its rule. Adding one to the transaction replaces them there. Changing the rule's cover changes it on all those transactions, past ones included.
+
+## Fine print
+
+<AccordionGroup>
+  <Accordion title="How can I type amounts?">
+    Commas and points both work: `1.234,56`, `1,234.56`, `12,5`, and `12.50`. One separator followed by exactly three digits means thousands, so `1.500` is 1500.
+  </Accordion>
+  <Accordion title="What if I don't know the day?">
+    Choose **No day** in the date menu. The transaction counts in its month and, if paid, in the balance, but week filters leave it out. Transactions from a rule always keep their day, and a transaction needs a day before it can become recurring.
+  </Accordion>
+  <Accordion title="What if the linked debt or goal was deleted?">
+    The link is kept. A payment or contribution cannot be edited, marked paid, or restored until you restore the debt or goal, or remove the link.
+  </Accordion>
+  <Accordion title="Can I change the type of a recurring transaction?">
+    Only on its rule. The type is locked on the transactions a rule creates.
+  </Accordion>
+</AccordionGroup>
+
+## On your phone
+
+The ledger opens with the month summary, then the recurring payments waiting for you, each with **Mark paid**. The phone app has no images and no way to change several rows at once.
+
+## Related
+
+- [Recurring rules](/apps/finance/recurring): stop typing what repeats every month
+- [Budgets](/apps/finance/budgets): see how these expenses use your limits
+- [Projects](/workspace/projects): follow what a project costs
