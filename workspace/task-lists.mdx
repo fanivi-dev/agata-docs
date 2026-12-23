@@ -22,7 +22,8 @@ Start with one of the five tabs:
 | **Favorites** | Tasks you marked with a star |
 
 Then add filters: status, priority, assignees, deadline, project, and tags. When
-you pick several people or several tags, a task matches if it has any of them.
+you pick several people, a task matches if it is assigned to any of them. You can
+filter by one tag at a time.
 **Deadline** has **Today**, **This week**, **Next 7 days**, **This month**, or
 your own range.
 
@@ -32,10 +33,11 @@ Archived tasks and templates are hidden. Show them with the **Archived** and
 ## Search the list
 
 Search looks in names, descriptions, comments, tags, projects, epics, and
-subtasks. It matches the start of words, ignores accents and capital letters,
+subtasks. It matches the start of words, ignores capital letters but not accents,
 and needs every word you type to match. It respects the filters you have on.
 
-To search everything, archived tasks included, press **⌘K** / **Ctrl+K**.
+To search active tasks from anywhere, press **⌘K** / **Ctrl+K**. To find an
+archived task, use the **Archived** filter.
 
 ## Grid, List, or Kanban
 
@@ -90,17 +92,15 @@ Use a template for work with the same steps every time, such as onboarding a
 client. Open a task's **⋯** menu and choose **Turn into template**. The task leaves
 your lists and becomes the template. Subtasks cannot be templates.
 
-To create a task from it, open **New task** and choose **Use a template**, or
-choose **Create task from template** in the template's own menu.
+To create a task from it, ask [Aura](/apps/agent). Creating one yourself from the
+web does not work yet.
 
 | Copied to the new task | Not copied |
 | --- | --- |
-| Title, description, and priority | Images in the description, and videos |
-| Project, tags, and assignees | Due date and reminder |
-| Subtasks | Status: it starts as to do |
-| Comments, as new ones by you | Favorite and **Keep visible** |
-
-You can change any of it before you create the task.
+| Title, description with its images, and priority | Videos and comments |
+| Project and assignees | Tags and reminder |
+| Due date, unless you give another | Status: it starts as to do |
+| Subtasks | Favorite and **Keep visible** |
 
 <AccordionGroup>
 <Accordion title="How do I edit a template?">
@@ -112,15 +112,15 @@ already created from it do not change.
 reminder, and **Keep visible** were cleared when it became a template.
 </Accordion>
 <Accordion title="Who can use templates?">
-Anyone who can edit Work. People who left the Studio and deleted tags are
-skipped when a template is used.
+Anyone who can edit Work. People who left the Studio are skipped when a
+template is used.
 </Accordion>
 </AccordionGroup>
 
 ## On your phone
 
-The **Work** tab has the same tabs, search, and filters, and **Display** groups
-tasks by due date, status, or project. Templates and bulk changes open on the web.
+The **Work** tab has the same tabs and search, and filters by status, priority,
+project, and tag. **Display** groups tasks by due date, status, or project. Templates and bulk changes open on the web.
 
 ## Related
 
