@@ -1,0 +1,74 @@
+---
+title: "Now"
+description: "Where Agata opens: the next action, the decisions that wait for you, doing one thing at a time, and what Aura may do alone."
+---
+
+**Now** (`/now`) is where Agata opens. Aura and Agata keep track of what is
+next; you do one thing at a time. It reads and writes the same records as the
+apps: a task completed in Now is completed in Work and Today.
+
+Now takes Aura's place in the center of the shell and keeps her field at the
+bottom. Say or type anything: a question about a decision is answered in
+place, and everything else starts a conversation. When Aura saves records she
+lists them as understood, each with **Undo**.
+
+A role that cannot open Now starts on the first app it can open.
+
+## Views
+
+| View | Route | What it shows |
+| --- | --- | --- |
+| Now | `/now` | One action, why it is the one, and what comes after it. Also what Aura changed today, with Undo |
+| Needs your OK | `/now/ok` | Decisions one at a time: money to set aside, expenses to sort, tasks without a day, and invitations. The side navigation lists them; `?decision=` says which one is open |
+| Doing | `/now/doing` (`?item=`) | One action while it happens: its steps, a note, a clock, Pause and Done |
+| How Aura works | `/now/aura` | What Aura does alone, what it asks first, what it never does, and your own rules |
+
+The week and each area of your life open as views beside Aura:
+[Week and Calendar](/workspace/today) and the apps.
+
+## How the next action is chosen
+
+The order is fixed and does not use AI:
+
+1. What you are already doing.
+2. A closed day, or a first visit with nothing recorded.
+3. Something on the clock now, or starting within 15 minutes.
+4. After a poor night, an offer to skip today's training.
+5. Something with a time that has passed.
+6. The best item without a time: overdue, then due today, then by priority.
+7. In the evening, closing the day; before that, free time.
+
+**Not now** brings an item back in an hour. On an event the choice is
+**Skip it**, for the whole day. Closing the day moves its open tasks to
+tomorrow.
+
+## What Aura may do
+
+Each person sets one permission per app and Studio, plus one for writing to
+other people: **Does it**, **Asks first**, or **Never**.
+
+| Level | What happens |
+| --- | --- |
+| Does it | Aura makes changes you can take back, such as new records, edits, a reminder done, or an expense, and shows Undo |
+| Asks first | Every change in that app waits for your OK |
+| Never | Aura refuses and says so |
+
+Every app starts at **Does it** and writing to people at **Asks first**.
+Whatever the level, Aura asks before she changes more than 10 records at once,
+opens something to subscribers, deletes, or moves money through transfers or
+savings, and for changes with no way back, such as editing the text of a note.
+Your role in the Studio still applies. When a request needs
+several OKs, **Approve all** answers them together; a delete keeps its own
+button. Settings saved before there was one per app carry over, never looser
+than they were. Aura never answers
+invitations. Rules are up to 20 sentences that Aura reads in every
+conversation; a rule never lifts an approval. You can ask Aura to add or change
+one: she shows you its text and waits for your OK.
+
+## Limits
+
+- Nothing reaches you outside the app from Now: it has no push notifications.
+- Undo puts back the fields Aura changed. A record edited since stays as it is.
+  Some changes have no Undo, such as a habit's day, the text of a note or a
+  transfer; see [Undo](/aura#undo).
+- Sleep is the quality you log in a check-in (poor, fair, good), not hours.

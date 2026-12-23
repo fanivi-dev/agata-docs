@@ -1,0 +1,75 @@
+---
+title: "Command palette"
+description: "⌘K: create anything, find tasks, projects, and notes, jump between apps, pages, threads, and studios, or ask Aura."
+---
+
+The command palette is the shared entry point to **create, find, and ask**.
+Open it with **⌘K** / **Ctrl+K** or **Search**, beside the Studio's name.
+**C** and **⌘⌥K** / **Ctrl+Alt+K** open the same palette with the current
+app's creation type selected. Each app also keeps its own create button.
+See [Keyboard shortcuts](/workspace/keyboard-shortcuts) for area presets.
+
+## Create, jump, or ask
+
+The **Create** group starts with the three most likely creation types and a
+**More to create** row that counts how many more types are available in the
+picker. Every type you may use is one **Tab** away: tasks, notes, reminders,
+habits or time blocks, projects, tags, transactions, goals, Library items,
+meals, focus timers, and check-ins. A type
+appears only when its app is on in the Studio and your section access permits
+writing. An app the owner turned off in Studio settings has no creation types,
+destinations, or pages in the palette
+([Available apps](/concepts/studios#available-apps)).
+
+Ranking is deterministic. An amount with a currency or words such as *pay*
+rank a transaction first, a link ranks **Save to Library**, a time or *tomorrow*
+ranks a reminder, *every day* ranks a routine, and a type name such as *goal*
+ranks that type. When your text matches one of these signals, the first row
+is marked **Suggested**. Ranking suggests a form; it does not parse amounts or
+dates into fields.
+
+### Choose a type
+
+Press **Tab**, select **More to create**, or click the type token to open the
+type picker. It lists the types that match your text under **Suggested for
+your text**, then **All types**; type to filter them. Your text is kept:
+
+- With text, choosing a type opens that type's form right away.
+- Without text, the type becomes the palette's type. It shows as a token in
+  the search field, and the Create group then offers only that type plus
+  **Create as another type**.
+
+**Automatic** in the picker, the token's remove button, or **Backspace** in
+an empty field clears the type. In the picker, **Backspace** in an empty
+field or the back button returns to the results with your text.
+
+Selecting a creation row closes the palette and opens that domain's existing
+form. Task creation starts with your text as the task name. Other forms use
+their own defaults instead of your text. Review the form and save it to create the record.
+
+From two characters, the palette also searches the Studio's records: active
+**Tasks** and **Projects**, and root **Notes**, up to five of each. Selecting a
+row opens that record. Records from a section you
+cannot read never appear. With a creation type selected, the palette skips
+record search because your text is the new record's name.
+
+While you type, a row stays highlighted and **Enter** runs it: a destination
+named exactly like your text (such as *Goals*), otherwise the first row. While
+records are still loading, the highlight and **Enter** use the matching
+destinations, pages, studios, and settings right away; if nothing matches yet,
+**Enter** runs the best row as soon as the results arrive.
+
+Matching destinations appear under **Jump to** while you type. When your
+Studio access allows Aura, **Ask Aura** is the last row; **⌘↵** / **Ctrl+↵**
+runs it from anywhere in the list. It opens a new conversation with your text
+in Aura's field, beside the open page.
+
+## Navigation
+
+Without a search, navigation keeps its catalog groups:
+
+- **Recent threads**: recent Aura chats with author and relative time. Selecting one opens it beside the view it had. The group hides while loading or empty.
+- **Workspace / Apps**: the Studio's allowed app destinations for apps that are on.
+- **Pages**: allowed app pages grouped under their app. The current area's group leads the list.
+- **Studios**: the viewer's Studios, then **All studios** and **Subscriptions**, which open the large Studios dialog on its **Your studios** or **Subscriptions** section.
+- **Settings**: the Studio settings sections **General**, **People**, **Plan & usage**, **Activity log**, and **Recently deleted**, plus **User preferences**, which opens the Account dialog on Preferences without leaving the current Studio page. Activity log follows the viewer's role.

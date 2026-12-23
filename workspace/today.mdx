@@ -1,0 +1,186 @@
+---
+title: "Today"
+description: "Day view: what to do now, adding items, and the day in a single view."
+---
+
+**Today** (`/today`) is the daily app in the side navigation. Its tabs are **Today** (this page, the day view), **Week** (`/today/week`, see [Week](#week)), and **Calendar** (`/today/calendar`, see [Calendar](/workspace/calendar)). Habits and time blocks live in [Routines](/workspace/routines), a tab of Activities (`/activities/routines`). The Studio page is `/@handle`; [Aura chat](/aura) lives at `/@handle/chat`. Today summarizes the civil day you are viewing — agenda, plan, and activities — so you can see what to do at a glance.
+
+The native mobile app provides Day, Week, and Calendar navigation, an agenda
+filtered to the apps you can read, task scheduling, and weekly
+goals. You can create and edit one-day or date-range reminders, set a time or
+all-day mode, repeat weekly or yearly, add notes, configure email notices and
+assignees, complete an occurrence, restore deleted reminders, and permanently
+delete them when your Studio role allows it. The native Emails screen shows
+upcoming and sent reminder email. Routine agenda links open the native routine
+detail on the same date, and a due task opens its native detail. Today is the
+app's home tab. Under the date and title, chips switch **Today**, **Week**, and
+**Calendar**, above a strip of the week's days with a bar that fills as items
+are done. The ring card shows what is done, what comes next, and how many
+earlier items are not marked; **Mark all** marks those at once, and the ring
+opens **Progress**. **Your day** lists every item, filtered by app chips:
+**Anytime**, **Earlier** (with how many are not marked), and **Later**, each
+row with its time, length, streak, and checkbox. Habits and trainings appear
+on the days they fall on and tasks on their due day; time blocks do not
+appear, because nobody marks them done. **Plan this time** opens a reminder in
+the free time ahead. **Track** has a row for each app the Studio can read:
+Loose ends (**Review** opens the overdue and due-today tasks), Check-in, Meals,
+Money (**Mark paid**), Focus (**Start timer**), and Goals. **Week** opens with
+**This week's focus** (the weekly goal), then one card for each day with its
+items, with today open. **Calendar** has **Agenda**, **3 days**, and **Month**;
+an item in **3 days** opens but is marked from the other layouts. **Sources**
+filters what Calendar shows. **⋯** opens Recently deleted; Week also offers
+**Hide done**, and Calendar offers **Emails**. **Add** opens quick capture for
+the focused day.
+
+Completing things answers with progress you can trust. A checked routine adds
+its streak to the row, and passing its record marks a **New best**. Finishing
+the last item closes the ring and says which full day of the week it is. A
+milestone (7, 30, or 100 days) or a new best shows one reward notice, never
+again on reload. A completed day keeps its controls, Loose ends, and apps, and
+adds what is next. Due tasks complete from their row like routines and reminders, and stay on
+the day marked done. Offline, Today keeps the last
+loaded day and says when it was updated. Week shows per-day tracking for
+available sources, with links to their app views. Cross-app item links use
+native destinations where implemented and otherwise open the owning web route.
+The web still provides its full interactive timeline. Source choices last for
+the current app session.
+
+Each row on the day line keeps the color of the app it comes from.
+
+## Shared toolbar
+
+Today, [Week](#week), and [Calendar](/workspace/calendar) share a filter bar with the same controls in the same places:
+
+- **Left:** the date navigator: **‹**, the period with a relative hint, and **›**. It shows the tab's period: the day in Today (for example "Thu, Oct 29 · Today"), the week range in Week ("Oct 26 – Nov 1 · Last week"), and the month in Calendar ("October 2026 · This month"). Day and week labels use short month names in your locale and add the year only outside the current year. The control keeps the same width, so the arrows never move. When you are away from the current period, a **Today** button (**This week** in Week, **This month** in Calendar) appears beside it. Selecting the period opens a picker with a field to type a date ("fri", "dec 3", "-2w", "w48"), quick picks, and a calendar with ISO week numbers (a whole week in Week, a month grid in Calendar). While the navigator has focus, ← and → step and T returns; on phones it fills the row and the picker opens as a sheet.
+- **Right:** **Apps**, **More actions** (**⋯**), and the primary **Add** button.
+
+On phones the date controls sit above the actions; **Add** appears as an icon.
+
+| Tab | **More actions** | **Add** starts on |
+| --- | --- | --- |
+| Today | Recently deleted (reminders) | The viewed day |
+| Week | **Hide done**, Recently deleted (reminders) | The focused day |
+| Calendar | **Emails**, Recently deleted (reminders) | The selected day |
+
+**Apps** has one set of domain filters for the three tabs: Tasks, Finance, Nutrition, Activities, Calendar, Projects, Goals, and Library. The selection is shared by Today, Week, and Calendar for the current Studio. Each domain is a checkbox in the **Apps** menu; the toolbar shows no chips for the selection. Counts describe the displayed period, and there are no secondary event-type filters. Every domain uses its app icon and color in Apps and agenda rows across the three tabs. Training, habits, and time blocks share one **Activities** domain, shown with the flame icon throughout these views. Records of an app the Studio owner turned off (Finance, Nutrition, Goals, and Library) never appear in Today, Week, or Calendar, whatever the selection; they return when the app is turned back on ([Available apps](/concepts/studios#available-apps)).
+
+## Add
+
+Every **Add** button in Today, Week, and Calendar opens the same **New reminder** dialog, which creates a [reminder](/workspace/reminders). The tab only chooses the starting date (see the table above); the Calendar day panel's **Add reminder on {date}**, the **N** shortcut on all three tabs ([Keyboard shortcuts](/workspace/keyboard-shortcuts#this-page)), and the **Calendar** entry of quick capture (**C**, ⌘K) open the same dialog.
+
+The dialog has **Title** and a row of chips, each opening its options: the date (**Today** or the chosen date; one day or a range, with duration presets), **Time** (**Set a time**), **Repeat** (one day only: **No**, **Every week** with Mon–Sun chips, or **Every year**), **Email reminders** (plus **Email each day** for a range), and **Assigned to**. The **Notes** chip opens a notes field in place. Submit with **Add reminder**.
+
+- **Set a time** is off by default. Off, the item shows in Calendar without a time; on, a time field appears below it in the **Time** chip.
+- **Assigned to** appears only when the Studio has more than one assignable member ([single-member rule](/concepts/studios#assignment-in-a-single-member-studio)).
+- **Email reminders** reveals when to notify and the send time; see [Reminders](/workspace/reminders#assignment-and-email).
+
+Editing an existing reminder opens its own edit dialog, which uses the same fields.
+
+## What you see
+
+Today is the Studio's daily hub: it brings what matters from every app onto one page, and each action happens in place.
+
+1. **Day strip and Week** — Mon–Sun, always seven days, with the **Week** card beside it (below it on narrow screens). Each day shows its weekday and date, its done/total count of the marks you can check off that day, and a meter with one segment per item (a continuous bar above eight items). Today's date sits in an accent pill; the selected day has a quiet wash of the accent-muted fill and a soft accent outline. The meter fills in the Today accent on today and the selected day and in grey elsewhere, and a day where everything is done turns green with a check. Days with nothing show an em dash. Hovering or focusing a day opens its day card: the date, the day's status and meter, each source with something to check off that day and its done/total (Tasks, Activities, Nutrition, and the rest), and **Open {weekday}** (**Open today**). Arrow keys move between days. On phones a day shows its weekday, a ring with the date inside (filled green when the day is done), and the count. Clicking a day shows that day (`?date=YYYY-MM-DD`; none means the user's today). The **Week** card shows the ISO week, how many of the week's checkable items are done (matching the sum of the day strip, for example "1 of 7 items done") with a segment per item, and the weekly goal. When you can edit the week plan, an empty goal shows **+ Set a weekly goal**; click the goal, or focus it and press Enter or Space, to edit it. In read-only access, the add prompt is hidden and a saved goal renders as plain text.
+2. **Now** — one card with a ring for how many of the day's markable items are done (for example 1/6, or a check when all are done) and one sentence about this moment that always agrees with the schedule below:
+   - **Something in progress** — its title, time range, time left, and the next item (for example "Next: Stretch at 09:30"), with **Mark done** when it can be completed there.
+   - **Earlier items not marked** — how many (for example "5 earlier items aren't marked"), the next item or "Nothing else is scheduled today", and **Mark all done**, which completes the ones you can mark at once.
+   - **Everything done** — "You're all caught up", the count, your free time, and **Plan this time**.
+   - **Otherwise** — "Nothing in progress" (or "Nothing planned today"), the next item and your free time, and **Plan this time**.
+
+   On another day the card starts with **Yesterday**, **Tomorrow**, **That day**, or **Upcoming**: a past day says how many items stayed open, with **Mark all done**; a future day says how many items are planned and the planned time.
+3. **Your day** — the schedule, with how many items it has and the planned time on the clock (overlapping items count once, and an item that runs past midnight counts until midnight). When the schedule mixes sources, a filter (**All**, then one per source, named as in **Apps**, each with that source's icon and its item count) narrows it to one source; choosing **All** shows everything again.
+   - **Anytime** — the day's items that have no time: all-day reminders and events, tasks due that day, and pantry items expiring that day.
+   - **Earlier** — on the current day, the timed items before now. While any of them is not marked, the group stays open and says how many (for example "5 not marked"). Once all are done it shows **All done** and folds behind **Show done**.
+   - **Now** — the current time on an accent line, how long you are free until the next item (or until midnight), and **Plan this time**, which opens **Add** at the next quarter hour.
+   - **Later** — the timed items after now, or "Nothing else today". On another day the timed items are listed under **Scheduled**.
+   - **Rows** — each row shows its start–end time range when an end time is available, or just its start time (**All day** for all-day reminders and events), a check, an icon in its app's color, the title, and right after it its length or note and their streak when available (for example "1h 30m · 2d streak"). All activity rows use the Activities flame icon. Items with the same start and end times share the clock, items whose times overlap are marked **Overlaps**, and a routine skipped for the day shows a dash in place of the check and **Skipped today**. Habits, reminders, and tasks have a square check that marks them done or not done; the check fills with the Today accent. Clicking the row opens the item's [own page](/getting-started/navigation#opening-items), or the edit panel for a reminder. Rows open by click or by focusing them and pressing Enter or Space. Hovering a row shows **More** when there is something to do: **Postpone** for a task, **Start activity** and **Cancel**/**Restore activity** for an activity. On touch screens these actions stay visible.
+4. **Track** — one card with a row per app. Each row shows the app, a one-line summary, and its status, and opens to show the details. Rows that need you start open (loose ends, an unfinished check-in, a planned meal that is not logged, a payment due that day); the others start closed. A row is left out when its app has nothing to show, is hidden by the Studio owner, is not permitted, or is turned off in **Apps**:
+   - **Loose ends** gathers your attention tasks that are due or overdue, exceeded budgets, at-risk goals, and pantry items expiring that day, one line each with the reason on the right (for example "€161.00 over budget").
+   - **Activities** uses the flame icon and shows how many activities are done, counting a training and its linked routine once. Open, it lists the activities by name with their status and a link to their detail. **Sleep** and **Your day** show their ratings in the same disclosure; each row links to the Activities page to record or edit a check-in.
+   - **Meals** shows how many planned meals are logged and the calories logged. Open, it lists Breakfast, Lunch, and Dinner with any other planned meal; **Log** records a planned meal and **Add** opens that day's meals. Meal types turned off in Nutrition do not appear, here, in the day schedule, or in the day and week counts.
+   - **Money** shows what is due that day, or else the budget closest to its limit with its percentage, or else what is due this week. Open, it lists payments due that day and later this week, and the budget with what is left. **Mark paid** confirms a recurring payment.
+   - **Focus** shows that day's focus time and the Studio's week total. With a [focus target](/apps/pomodoro#focus-target), the row shows its percentage, and open, a progress bar for the day's (daily target) or the week's (weekly target) focus against it. Each day uses the target that was in force on it, so a past day keeps its own target after you change it. Open, it also shows the sessions and **Start timer**, which opens your timer in Focus.
+   - **Goals** shows how many goals are active and the first unfinished milestone. Open, it lists up to three active goals with their progress.
+   - **Keep going** shows Library items in progress and the class you can resume.
+
+Time blocks are completed automatically when their end time passes; this is a clock-derived display state and does not create an activity log or streak. Blocks crossing midnight remain on the next day's schedule until their end. Routine and reminder data only enrich Calendar rows with completion, streak, and actions; they never add a second independent row.
+
+The Now card, the schedule, and Track honor the selected **Apps**, which also include Activities, Focus, and Classes. Meal-plan slots use the same times as Calendar. Loading uses the same layout; partial failures keep the available sections visible and name the failed ones above the page. Light and dark appearances use the existing Astryx theme tokens.
+
+Choosing a date with the date navigator (its arrows, picker, or **Today**) or the day strip updates the selected day immediately. Navigation stays available while the page shows loading placeholders for that date. The previous day's items and actions are hidden until the selected day's data arrives.
+
+## How the Now card reads the day
+
+The **Now** card follows the clock of the day you are viewing, not the first incomplete block:
+
+- **In progress** — a timed item wins if `start ≤ now < end` (a block that started yesterday or at 00:00 is still now until it ends). With no end time, only a short window around the start counts. The schedule's **Now** line stays immediately above that item for the whole interval.
+- **Next** — the next open item after now, with its start time. Durations of at least one hour use hours plus any remaining minutes.
+- **Already ended** — `end ≤ now` (or, with no end, a start already far from that window) is earlier. An ended item that is not marked is counted in "N earlier items aren't marked" until you mark it; it is never shown as in progress again.
+- **Nothing left open** — when everything markable is done, the card says you are all caught up and offers to plan the free time.
+- **Another day** (`?date=` different from real today): planned view, without the live clock. On a past day it counts what stayed open; on a future day, what is planned.
+
+Scheduled habits live in the schedule. Today has no separate habits checklist; manage the full habit list in Routines.
+
+## Week
+
+**Week** (`/today/week`) is its own tab of Today: Mon–Sun view, where you see the week and review how it is going. It uses the [shared toolbar](#shared-toolbar) with the week range in the date navigator; **‹** and **›** move one week, and the picker shows the ISO week numbers. Access to Week follows Today.
+
+Below the toolbar, one **summary line** starts with the weekly goal and shows three figures: **Planned** (plan items done of the week's total), **Activities** (all scheduled activities done), and money due or **Nothing due**. Selecting the figures opens **Details**: one row per app with a bar for each day and the week's total (Plan, Activities done, Sleep, Your day, Meals, Money paid and due, and Focus). When something needs you, a band under the line lists the **loose ends** (overdue tasks, budgets over, goals at risk, expiring food); **Schedule for {day}** moves the listed tasks to the focused day, or to today when the focused day or week is in the past, so it never sets a due date before today. The button names that day (**Schedule for today** when it is today), and the toast names it too and offers **Undo**, which puts each task back on the due date it had.
+
+The **Week grid** then shows apps as rows and days as columns, in one card that scrolls sideways when it does not fit while the row names stay in place. Each day header shows how many of that day's marks are done (activities, meals, and plan items) with a bar that fills as you check them.
+
+One rule counts a day's progress on Today's day strip and Week's **Done each day**: the marks you can check off that day, which are scheduled activities (training, habits, and time blocks), planned meals, and plan items that take a check (tasks and reminders). Events and other items without a check are not counted, so a day can reach 100%. Both screens read the count from the same week track, so the same day shows the same done/total in both (decision, 2026-11-27). Today's column has an accent date, a thin accent line on top, and a quiet tint. Clicking a day header opens that day in Today.
+
+- **Track** rows summarize each app. The row name shows the week's total and a small ring: **Activities** (done of planned across training, habits, and time blocks), **Sleep** (nights slept well), **Your day** (good days), **Meals** (logged), and **Money** (paid and due). Activities uses one row with the flame icon and a combined progress ring. Each scheduled activity has a stamp with its first two letters, or a letter and a number when two share them. Sleep and Your day show rating bars (today offers **Rate** until you rate it), Meals show stamps with logged calories, and Money lists payments largest first: a check for paid, an open ring and **Mark paid** for due ones, two per day and then **+N more**. **Focus** shows time per day. Done marks are filled, today's open marks use the accent, missed days are quiet, and future planned marks are dashed. Selecting an open stamp marks that training done, toggles that habit, or logs that meal.
+- Empty cells show a dash only for past days. A row with nothing this week folds into one line with its next step (for example **Start timer** for Focus); when several are empty they share one **Nothing planned yet** line.
+- **Plan** holds tasks, reminders, events, and every other item that has no Track row, with drag between days. Its band shows how many are done and **Hide done**. Titles wrap to two lines; the drag handle and **⋯** appear on hover or focus. Today's column keeps a quick add field; other days show **+ Add** on hover.
+
+On screens narrower than 48rem, Week shows a day strip with each day's progress, a **week at a glance** grid with one dot per day for Activities, Sleep, Your day, and Meals, and the selected day's Track rows and Plan list with its quick add.
+
+Week reads the same Calendar agenda as Today for all seven days and maps each day with the same code, so both tabs describe a day identically. Its **Apps** selection is the one shared with Today and Calendar. Domain counts cover the displayed week. Each row names its source below its title and time, with that domain's color dot and the same label as the **Apps** menu (for example **Activities**, **Tasks**, or **Calendar**).
+
+| Row | Shown | Done | Move to another day | Edit |
+| --- | --- | --- | --- | --- |
+| **Reminder** | Yes | Toggle for that occurrence | One-time, single-day, not done: drag or **⋯ → Move to** | Opens its edit panel |
+| **Task due** | Yes | Toggle | **⋯ → Move to** sets the task's due date | Opens the task |
+| **Task reminder, event** | Yes | — | No (edit in the owner) | Opens the owner, or an event's edit panel |
+| **Deadline, goal, library item** | Yes, compact | — | No | Opens its page. A deadline opens the project |
+
+Canceled routine occurrences stay visible with a muted, struck-through title and a **Canceled** label. They have no completion checkbox. Hover or focus the label to read the cancellation reason when one was recorded.
+
+- **Weekly goal** starts Week's summary line and lives in the **Week** card of Today. An empty goal shows **+ Set a weekly goal**. Click the goal or focus it and press Enter or Space to edit. Enter saves, Escape cancels, and leaving the field saves changed text.
+- **Hide done** is on the Plan band and in the **⋯** menu, which also links to Recently Deleted Items. Use **Apps** to choose which domains appear on the board.
+- **Add** opens the [New reminder dialog](#add) on the focused day. For something that repeats, choose **Every week** and its weekdays: one reminder shows on those days from its start date onward. Editing a reminder opens its edit dialog.
+- Planning and reviewing with AI begins in Aura, beside the page; the Week toolbar contains manual controls.
+- Weeks start on **Monday**. Days cannot be hidden: the date control and the board always show the same seven days.
+- Deleted reminders are in `?settings=recently-deleted&list=reminders` (Studio settings › Recently deleted, filtered to reminders).
+
+The Today tab's day summary covers Activities and Focus for now. If one
+section cannot load, it is named and the rest of the day still appears.
+
+## On phones
+
+On a phone:
+
+- **Add** opens a bottom sheet titled "Add to {day}". Its first field sends plain words ("call Ana at 5pm") to Aura with the day, and Aura opens with that request ready to send. Below it, tiles open Task, Activity, Note, Track money, Meal and Focus timer; **Plan this time** asks Aura to plan the day's free time, and **Weekly goal** opens Week with the week's focus ready to edit. The reminder form follows.
+- **Rows.** Hold a row in Today's day list or in a Week day to see its actions (move to another day, skip, and the rest) in a sheet; the "···" button is hidden.
+- **Week** shows the week's focus, then the loose ends band with **Schedule**, then a card per day.
+- **Calendar** opens on **Agenda**, with **3 days** (three columns from the chosen day; the arrows step three days) and **Month** as chips. **Sources · N** at the end of the row filters the sources, like the desktop filter.
+
+## Routes
+
+| Route | Use |
+| --- | --- |
+| `/today` | User's civil today |
+| `/today?date=YYYY-MM-DD` | That day (past or future) |
+| `/today/week` | Week, current week (Monday-anchored) |
+| `/today/week?date=YYYY-MM-DD` | The week containing that date, with that day focused |
+| `/today/week?hideDone=1` | Hides done rows |
+| `/today/calendar` | [Calendar](/workspace/calendar) month |
+| `?settings=recently-deleted&list=reminders` | Recently Deleted Items; restore or permanently delete |
+
+A task added from Today starts on the day you are viewing.
+
+## Related
+
+- [Notes](/workspace/notebook) · [Tasks](/workspace/tasks) · [Calendar](/workspace/calendar) · [Routines](/workspace/routines) · [Activities](/apps/activities) · [Focus](/apps/pomodoro)

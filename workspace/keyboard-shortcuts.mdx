@@ -1,0 +1,106 @@
+---
+title: "Keyboard shortcuts"
+description: "⌘K, C, and ? to move and create without leaving the keyboard."
+---
+
+The v1 shortcut set follows a Linear model: **few global shortcuts** and the palette for the rest.
+
+Open the cheatsheet with **?** (also **Help** > **Keyboard shortcuts** in the account menu). Shortcuts are ignored while typing in an input, textarea, or editor. The exceptions are **⌘K** / **Ctrl+K**, which still opens the palette, **⌘⇧O**, which still opens a new agent thread, and **⌘J**, which still shows or hides Aura. Inside the rich-text editor, **⌘K** edits links instead — see [Rich-text editor](#rich-text-editor).
+
+## Mental model
+
+| Shortcut | Action |
+| --- | --- |
+| **⌘K** / **Ctrl+K** | Command palette: create, jump, or ask Aura |
+| **C** | Open the palette with the current area’s creation type selected |
+| **?** | Shortcut cheatsheet |
+| **/** | Focus the list search in the filter bar (and the search field on Aura Memory) |
+| **⌘,** / **Ctrl+,** | Open the Account dialog on Preferences |
+| **⌘⌥K** / **Ctrl+Alt+K** | Silent alias of **C** |
+| **⌘⇧O** / **Ctrl+Shift+O** | New chat, beside the open page |
+| **⌘J** / **Ctrl+J** | Write to Aura: moves to her field, and brings her back when a page fills the screen |
+
+## Create (C)
+
+**C** opens the shared palette with the creation type of the current app.
+The type shows as a token in the search field; **Tab** changes it and
+**Backspace** in an empty field clears it, as with **⌘K**.
+Selecting a creation row opens its domain form; the app’s create button can
+also open that form directly. Creation types require write access in their section:
+
+| Area | Selected type |
+| --- | --- |
+| Today → Today, Week | Task |
+| Today → Calendar (and Emails) | Reminder (**N** opens the [New reminder dialog](/workspace/today#add) for the selected day directly) |
+| Routines | Habit or time block |
+| Work → Projects | Project |
+| Work → Tasks, Tags | Task |
+| Notes | Note |
+| Finance | Movement |
+| Goals | Goal |
+| Library | Save to Library |
+| Nutrition | Meal log |
+| Focus | Focus timer |
+| Activities | Check-in |
+
+To create a tag, use **Create tag** on the Tags tab or choose **New tag** in the
+palette.
+
+Areas without a capture preset, including Now, Inbox, Classes, and Aura, have no **C** action.
+Use **⌘K** to choose any available type.
+
+## This page
+
+Some pages have their own shortcuts. **?** lists them only on the pages where they work. Like the global ones, they are ignored while typing and while a dialog, menu, or popover has focus.
+
+**Work (Tasks list only; not Projects or Tags)**
+
+- **J** / **↓** and **K** / **↑** — move focus
+- **Enter** — open the focused task
+- **X** — selection mode
+- **Space** — mark the row in selection mode
+- **Esc** — exit selection
+
+**Today, Week, and Calendar**
+
+- **D** — open Today (the day page)
+- **W** — open Week
+- **M** — open Calendar (month)
+- **T** — go to today
+- **N** — create: on Today and Week it opens the [New reminder dialog](/workspace/today#add) for the shown or focused day; on Calendar it opens it for the selected day
+
+**D**, **W**, and **M** also work on Calendar › Emails; **T** and **N** do not.
+
+**Focus (timer)**
+
+- **Space** — play / pause
+- **R** — reset
+- **N** — skip interval
+
+## Rich-text editor
+
+Task and note bodies have their own shortcuts while the editor has focus.
+**⌘** is **Ctrl** outside macOS. Inside the editor, **⌘K** edits the link on
+the selection instead of opening the palette.
+
+| Shortcut | Action |
+| --- | --- |
+| **⌘B** / **⌘I** / **⌘U** | Bold / italic / underline |
+| **⌘⇧S** / **⌘E** | Strikethrough / inline code |
+| **⌘.** / **⌘,** | Superscript / subscript |
+| **⌘⌥0** – **⌘⌥6** | Paragraph, heading 1–6 |
+| **⌘⇧8** / **⌘⇧7** / **⌘⇧9** | Bulleted / numbered / checklist |
+| **⌘⇧L** / **⌘⇧E** / **⌘⇧R** / **⌘⇧J** | Align left / center / right / justify |
+| **⌘K** | Add or edit a link |
+| **⌘A** | Select every block |
+| **⌘⇧↑** / **⌘⇧↓** | Move the current block or selected range |
+| **⇧Enter** | Line break |
+| **Tab** / **⇧Tab** | Indent / outdent a list item |
+| **Backspace** right after auto-formatting | Undo it (smart quotes, `#` headings, lists) |
+| **/** then **↑** / **↓** / **Enter** | Pick a command; **Esc** dismisses the menu |
+
+## Not available yet
+
+Complete, favorite, and mark as paid have no shortcut on every list, and neither does J/K. There are no customizable shortcuts or chords like `G` then `T` — **⌘K** covers the jump.
+
+See also: [Command palette](/workspace/command-palette).

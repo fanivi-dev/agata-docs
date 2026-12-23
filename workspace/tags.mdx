@@ -1,0 +1,64 @@
+---
+title: "Tags"
+description: "Task labels managed in Work; Notes keeps its own."
+---
+
+**Tags** classify tasks. Notes has its own separate [tags](/workspace/notebook). Task tags are managed under **Work**: **Tags** (`/@handle/tags`) is a tab beside Projects and Tasks, and the catalog is one list per Studio. Projects, routines, Activities check-ins, Library items, and recipes use categories owned by their app, and Finance uses its primary [Finance category](/apps/finance).
+
+A tag never places a task in a project [epic](/workspace/projects#epics) or [Focus period](/workspace/projects#focus-periods); those are separate project relations. A closed Focus period keeps the tag names a task had when the period closed, so later tag edits do not rewrite that history. Task templates keep their tags and pass them to the tasks created from them.
+
+Tag names are unique among the live tags of a Studio. Writing tags or their task links needs Work write access, moving one to Recently Deleted needs Work delete access, and permanent deletion needs Work purge access.
+
+## `/tags` list
+
+You can search tags by name and description, show only favorites, unused tags,
+or tags with a description, and sort by creation date, name, or how many tasks
+use them. Filters and sort are kept in the URL, so a link reopens the same
+list.
+
+Bulk actions (select mode): favorite, **recolor**, delete.
+
+## List navigation
+
+Numbered pages (`?page=`) split long lists. The page changes immediately while
+the matching tags load.
+
+## What you can do
+
+- Create and edit tags on `/tags` (name, color, favorite), or create a tag in place from a task's tag picker. **Create tag** opens the **New tag** form, which asks for a name; **Color** is a chip below it. The footer's **Create more** switch keeps the form open for the next tag: it clears the name and keeps the color. It is hidden on phones
+- View a tag's tasks, add tasks to it and remove them from it. Usage counts and the detail's linked items only include live tasks you can see: a task in Recently Deleted (or a template) drops out and comes back when it is restored, keeping its tag
+- Assign tags from the task form, task detail and task bulk actions
+- Filter unused and favorites, and sort by usage or name
+
+Tag-assignment pickers use a **+** icon button with an **Add tag** tooltip and
+accessible label. A task holds up to 5 tags; the tooltip explains the limit
+when it disables the button.
+
+## Routes
+
+| Route | Use |
+| --- | --- |
+| `/tags` | List |
+| `?settings=recently-deleted&list=tags` | Recently Deleted Tags; assignments stay until restore or permanent delete |
+| `/tags/:tagId` | Detail |
+
+Deleting a tag hides it and keeps its assignments. Restore fails when a live tag already has that name. Saving tags on a task does not drop assignments whose tags are in Recently Deleted. Each trash row shows when the tag was deleted and when it will be permanently deleted — tags are purged automatically 30 days after deletion, or sooner via **Delete permanently** after confirmation, which also clears the tag's assignments.
+
+## Tips
+
+- Tags are unlimited on every plan, within abuse safeguards.
+- Favorites appear first in the Tags list.
+
+## Linking picker
+
+The task tag picker searches the Studio's tags. It loads up to
+100 matches at a time; **Load more** continues the current search. If the
+search fails, **Retry** runs it again.
+
+## Undo after deleting
+
+Deleting a tag, deleting several tags, or removing a tag from a task offers Undo.
+Bulk Undo restores exactly the tags that deletion removed, all or none: if an active
+tag already uses a restored tag's name, nothing is restored and the toast says
+so. Relinking after removing a tag from a task adds only that link. Tags keep
+their links while in Recently Deleted.

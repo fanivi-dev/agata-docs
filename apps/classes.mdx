@@ -1,0 +1,64 @@
+---
+title: "Classes"
+description: "Create recorded video lessons and ordered programs in a Studio."
+---
+
+Classes is the Studio app for instructors to publish recorded lessons and group them into programs. Subscribers discover eligible content on the Studio page, then use the class and program pages without needing a Studio team seat.
+
+Its pages are **Classes**, **Programs**, and **Categories**, in the menu on the title of its header ([Navigation](/getting-started/navigation#side-navigation)).
+
+## Classes
+
+A class has a title, a teaser summary, protected lesson details, one active video, an audience, and a publication state. Draft classes can be edited before publication. A class needs a ready video before it can be published. Moving a published class to draft removes it from the published catalog; archiving removes audience access. Deleting a class moves it to Recently Deleted for 30 days, where anyone who can write in Classes can restore it. Deleting it permanently (an area admin or the owner) also removes its program links and learner progress, while video cleanup runs after the asset is no longer bound.
+
+The audience options are **Team only** (the default) and **Subscribers**; a **Subscribers** class may require a minimum tier. A draft shared with Subscribers reaches no one until it is published, so the field reads **Subscribers, not published yet**; programs behave the same. A personal Studio, or a Studio with no active tier, shows no audience control. A class a subscriber's tier includes is labelled **Included**. Keep material intended for protected learners in Lesson details. The summary is the teaser field and may appear on the Studio's [storefront](/concepts/studios#storefront).
+
+## Categories
+
+The **Categories** section at `/@handle/learning/categories` groups a Studio's classes by topic or level. Each category lists how many classes the viewer can see and opens the Classes list filtered to it. A class can have up to five categories, assigned in the new class form or from its editor; both can create a category in place. Categories are for people who manage classes in the Studio: they do not appear in the audience catalog or on learner pages. Programs do not have categories.
+
+A category that still classifies classes cannot be deleted; archive it instead — archived categories stay on their classes, leave the pickers, and unarchive from the manager's Archived section. Deleting an unused category moves it to Recently deleted in Studio settings, where it can be restored or deleted permanently. Its classes stay intact.
+
+## Learner catalog and playback
+
+The Studio page shows a small selection of published class and program teasers. The full catalogs are available at `/@handle/learning/classes` and `/@handle/learning/programs`. All catalogs, class/program pages, and playback require an Agata account.
+Subscriber previews show only the title, summary, cover, duration, and access label; lesson details and video stay protected. While the Studio's storefront is open, a signed-in viewer without access who opens a subscriber class, including a subscriber below the class's minimum tier, sees that preview and a link to the tiers. Team-only classes are left out of a subscriber's catalog and show a not-found page if opened without access. A program lists only the classes the viewer may see.
+
+The video loads only after the learner chooses **Play**, once their access is checked. Available captions use the player's own caption controls; the page says when captions are still processing or failed.
+
+Signed-in learners can start a program, resume a class, and mark it complete or undo completion. Agata saves the position about every 15 seconds and when playback pauses or the page is hidden, so pressing Play continues where they left off. Watching to the end does not mark a class complete by itself. Progress belongs to the learner, is not shared with the Studio, and is kept if a subscription later expires. After access ends, a video that is already open may keep playing for a short while. Replacing a class's video resets its position and keeps completion.
+
+## Learning history
+
+The learner's classes catalog (`/@handle/learning/classes`) opens with **Continue learning**: up to six published classes they can still watch that they started and did not finish, most recently watched first, with how far along they are and the minutes left. Below it, **My learning** shows one month at a time, stepped with the month navigator through the last twelve months: minutes watched and classes finished that month, the classes finished with their date, and in Details a chart of minutes watched in recent months. Finishing a class stamps when it was finished; undoing completion clears it. While a video plays, the player adds the time actually played (not seeks) to that day's watch log in the learner's own time zone with each progress save. A program counts as finished when every published class in it is finished, and reopens when one is unmarked. The history is private to the learner.
+
+## Teacher stats
+
+The class and program pages show **Learners** by month for the last twelve months, using the shared month periods: how many learners started, how many finished, the drop-off (the share of that month's starts still unfinished) and minutes watched. A class counts a start at the learner's first progress save; a program counts its starts and finishes from program participations, and its watch time from the classes it holds now. The month navigator steps through the loaded months, Details charts starts with finishes over the last six months, and the list holds every month; selecting a row selects that month. Stats are aggregates only and never name a learner. Aura can read the same figures.
+
+## Video uploads
+
+The editor shows upload progress and then the processing state, and updates by itself when the video is ready, fails, or expires. You can upload a replacement while the current video stays available; it takes over only once it is ready.
+
+The limits are 20 minutes per video (10 minutes for an exercise video), 30 stored video minutes per Studio on Free and 300 on Pro, and two uploads at a time per Studio. Task, recipe, goal, and routine videos share them.
+
+## Programs
+
+A program is an ordered set of classes from the same Studio. A class can also stand alone or appear in more than one program. Instructors can change the class selection and order, then publish, move the program back to draft, archive, or delete it. A deleted program waits in Recently Deleted for 30 days before it can be deleted permanently. Publishing requires at least one published class with a ready video. Deleting a program permanently removes its participation and ordering but leaves its classes and class progress intact.
+
+## Access
+
+The Studio owner turns the Classes app on or off in Studio settings. While it is off, the app, its audience catalog, its class and program pages, and playback are unavailable to everyone, subscribers included; classes, programs, learner progress, and member grants are kept and return when it is back on ([Available apps](/concepts/studios#available-apps)). Membership in the Studio and access to the **Classes** area are separate: area access controls who can read, edit, or delete Studio content. Every Studio can publish classes to its members. Selling access through audience subscriptions requires a created Studio on Pro; see [Memberships](/platform/memberships#selling-requirements). The audience catalog is available to members and subscribers, and to other signed-in viewers only while the storefront is open; class and program links still enforce their own publication state and audience. Subscribers take no seat and get no access to the Studio's own sections.
+
+Learners use `/@handle/learning/classes`, `/@handle/learning/classes/:classId`, `/@handle/learning/programs`, and `/@handle/learning/programs/:programId`.
+
+## Native mobile
+
+The mobile app covers Classes, Programs, Categories, and a **Learn** mode at `/classes/learn`, with one chip row (**Classes**, **Programs**, **Learn**, **Categories**) under the title.
+
+- **Classes:** the list filters by status and category and searches by title. A class opens on its details; **Edit** opens a screen for its title, summary, lesson details, and audience, and warns you if someone else changed it first. Instructors with write access can publish (a ready video is required), move back to draft, archive, and assign up to five categories. Deleting needs delete permission and asks for confirmation. Members with read-only access see the same details without controls.
+- **Programs:** the list, create, and edit screens cover title, summary, audience, class selection, and order (move up or down, then save the order), with publish, draft, archive, and delete.
+- **Categories:** create, rename, delete, **Show classes**, and Recently Deleted, with restore and permanent delete for those allowed.
+- **Learn:** a catalog of published classes and programs the viewer can access, filtered by search and by included or subscriber access. A class shows its summary and lesson details, and the learner can mark it complete or undo it. A program shows the start date and completed count, and **Start program** begins it. A locked subscriber class shows the teaser and a **View membership** link.
+
+Watching, captions, and video upload open the class on the web. The mobile app saves only completion and keeps the position saved by the web player. Access rules are the same as on the web.

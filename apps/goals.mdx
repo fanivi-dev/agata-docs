@@ -1,0 +1,172 @@
+---
+title: "Goals"
+description: "Goals with milestones, linked work, numeric targets by period, categories, and boards."
+---
+
+**Goals** defines higher-level objectives and their progress.
+
+Its pages are **Goals**, **Boards**, and **Categories**, in the menu on the title of its header ([Navigation](/getting-started/navigation#side-navigation)).
+
+Goal links in Studio lists and cards open the goal's [own page](/getting-started/navigation#opening-items), with its progress, milestones, and editing controls.
+
+## What it includes
+
+- Goal list and detail
+- **Milestones**
+- **Links** to other studio entities
+- **Targets** — a number to reach, once or every month, quarter or year, with each period's result
+- **Progress trend** — one progress point per day the goal changed
+- Cover image (upload or AI generation)
+- **Categories** — group goals by theme at `/goals/categories`; up to 5 per goal.
+  A category that still classifies goals cannot be deleted; archive it instead.
+  Archived categories stay on their goals and leave the pickers
+- **Board** — visual collages (images, quotes, notes, and linked goals). Board pins stay on the canvas; they are not geography.
+- Quick capture of goals
+
+The cards or list sit full width in one card under a **Portfolio** line: average progress with a meter, the average change over the last week (for example **+4% this week**), active goals, and goals at risk. Its ▾ opens Details with the active, at-risk, and completed counts, average progress, **Up next** (the next goals by target date), and **Achieved by year** (completed goals counted by the year they were completed). A card or row whose progress moved in the last week shows the change next to its percent. When goals are at risk, a band under the line counts them and names the most urgent one with its due date and progress, with **Open goal**. Cards are compact with a thumbnail and count what drives progress: linked items done in **Linked items** mode (for example **0/1 linked done**), otherwise milestones done. Cards are ordered by attention: at-risk goals first, then active goals by nearest target date, then completed and archived; while a search is active they are ordered by best match instead. Badges appear only for exceptions (at risk, completed, archived). `/goals` can switch between a **Cards** view that leads with the cover image and a **List** view under **Display** > **Layout**; the choice is kept in the page address, and **Reset** returns to Cards. Detail has no hero: the image sits next to the title; the progress block is the control for the active mode; inactive modes are kept and labeled. **Videos** sit between the progress block and the workspace. A goal can hold up to three videos (an upload or a YouTube or Vimeo address) with purpose context or progress evidence. Without videos the block is a single **Add video** button; with videos it is a card grid that opens each ready video in a viewer dialog, as on tasks. Attaching or watching a video does not change goal progress.
+
+Goals and Boards expose **Archived** as the last scope tab on the list
+filter, with its own count (`?scope=archived`). The page title, other
+scopes, and toolbar controls stay unchanged while the archived filter is
+active; search remains available.
+
+Search on Goals, Boards, and Categories keeps the
+term in `?q=`, so reloading or sharing the URL keeps it. A goal
+matches on its title, description, milestone titles, and category names; a
+board on its title, intention, and the text of its pins; a category on its
+name. Every word typed must start a word of the record, ignoring case and
+accents (`app` finds “Apple”, `ppl` does not). Results come best match
+first, and the scope and category counts count matching records; the
+Portfolio line keeps summarizing every goal.
+
+## Categories
+
+Goal categories belong to Goals. The **Categories** section (`/goals/categories`) searches, creates, and manages them (rename, delete, restore), each with its goal count. A row opens the goal list filtered through `?category=<id>`, and the list's **Category** filter sets the same parameter. The goal detail sidebar assigns up to 5 categories and can create one in place. Deleted categories stay in Recently Deleted until restored or removed for good; deleting one keeps its goals.
+
+## Progress and status
+
+- **New goal** asks for a title. Progress mode (**Milestones** by default, or **Manual** and **Linked items**), target date, and description are chips below it; choosing **Manual** shows the manual progress slider. **Target** mode is chosen on the goal page, where the target is set.
+- New goals start today, so pace tracking works right away. Edit the start date in the detail sidebar.
+- Detail changes save automatically, including when you leave the page right after editing.
+- Marking a manual goal as completed also sets its progress to 100%. When progress reaches 100% on an active goal, the progress block offers **Mark as completed**.
+- A goal is active, completed, or archived. Completing a goal records when; reactivating it clears that. Progress is **Manual**, by **Milestones**, by **Linked items**, or by **Target**. In **Linked items** mode progress is the average of the links' credits: done items count 100%, a routine its adherence and a savings goal its saved share of its target. Manual progress goes from 0 to 100.
+- New milestones are added at the end of the list. Undoing a milestone deletion restores its position and done state.
+
+Switching between cards and list, or between scopes, is immediate and keeps your filters.
+
+## Targets and periods
+
+**Target** mode measures a goal by a number: 12 books a year, 40 km a month, 30 focus hours a quarter. **Set target** opens a form with:
+
+- **Repeats** — **Once** (one target from the start date to the target date), **Monthly**, **Quarterly**, **Yearly**, or **Custom** (one period from the start date to the target date, which must be set). A repeating goal counts calendar periods from its start date (today when it has none) through its target date, or open-ended without one.
+- **Target** and **Unit** — the number per period and an optional unit of up to 24 characters.
+- **Counts** — **Logged values** (only amounts logged on the goal), **Linked items** (logged amounts plus each linked task or Library item finished, routine check-in, recipe meal or class finished in the period), or **Focus hours** (logged amounts plus your focus hours on linked tasks and projects in the period).
+
+A new target applies from the current period on: closed periods keep the target they had, and actuals are computed when the page loads, so nothing is rewritten. Changing how the goal repeats starts its targets over.
+
+The goal page shows a **Target** section with the period navigator as on a project's Budget page (the month navigator for monthly goals, arrows for quarters and years), the period's actual against its target with a meter and result (**In progress**, **Met**, **Missed**, **Upcoming**), the last six periods as a bar chart with the target as a line (as Finance's **Last 6 months**), every period grouped by year, and the latest logged values. **Log value** records an amount on a day with an optional note; a negative amount corrects an earlier one, and a logged value can be removed; Undo logs it again with the same amount, day, and note. The progress block reads the current period: *12 of 40 km so far*.
+
+**Progress trend** draws the goal's progress per day for the last 90 days with the change over the last week. A point is recorded when the goal or its milestones, links, target or values change (at most one per day, the day's last change winning); today's point is always live, so changes in linked apps show before the next recorded point.
+
+## Board
+
+The board list shows a collage cover per board (favorite, intention, item and linked-goal counts, archived state). Saved canvas changes update the list cover and counts when you return to it. Server updates preserve local text and layout edits that are still being saved. The canvas is a direct-manipulation surface:
+
+- **The bottom bar** adds a linked goal, images, quotes, or notes, and holds the zoom controls (the percentage fits the board to the screen). The header shows how many pinned goals are achieved.
+- **Goal pins** show the goal title at a size that grows with the pin, a progress ring, and a state (not started, in progress, done). A completed goal reads as achieved.
+- **Images** can be dropped anywhere on the canvas or pasted from the clipboard — they land where they were dropped. Pasted text becomes a note.
+- **Pins** are dragged to move, resized from the corner handle, and tilted from the handle above the selection (hold Shift to snap to 15°).
+- **Selecting a pin** opens a floating toolbar (edit, details, tone, layer order, duplicate, open goal, remove) that works on touch as well as desktop. Double-click text to edit it in place.
+- **Tone** colors a goal, quote, or note pin from seven tones and is saved on the pin. Goal pins without a saved tone take a stable one from their goal, so a new board is varied.
+- **Keyboard:** arrows nudge by one grid step (Shift for five), `Delete` or `Backspace` removes the pin (Undo adds it back with the same place and content; a removed image pin keeps its image until the board is permanently deleted), `Cmd/Ctrl+D` duplicates, `[` / `]` change layer order, `Enter` edits, `Esc` deselects. Focus the corner resize handle and use arrows to change width or height (Shift for five grid steps); its accessible name includes the current dimensions. `Present` opens a full-screen view with the board title, intention, and achieved-goal count; `Esc` exits.
+- **Linking a goal** only offers goals that are not already on the board; archived goals are never offered, and the picker states how many goals the board already holds.
+
+## Share
+
+A goal is **Team only** by default or shared with **Subscribers**. Subscribers
+see its title, description, progress, dates, milestones, and image at
+`/@handle/goals/:goalId`, and keep access after the storefront closes until
+their period ends. Linked tasks, notes, and finances are never shown to them. A
+board can be shared the same way at `/@handle/goals/boards/:boardId`; it shows
+only the goals the viewer may see.
+
+## Portfolio rules
+
+- **Portfolio rule:** archived goals are excluded from the Portfolio line, its Details, and the at-risk band (same selector as list scope **All**).
+- **Upcoming targets:** active goals with a target date from today through the next **90 days**.
+- **At risk:** an active goal below 100% whose target is before today, or whose progress is more than 8 points behind the share of time elapsed from its start to its target. The list badge, the At risk scope, and the portfolio count use this same rule. Pace on the detail can still read ahead or behind.
+
+## Routes
+
+Deleting a goal or board moves it to its **Recently Deleted** page —
+**Recently Deleted Goals** or **Recently Deleted Boards** — reached from the
+corresponding list toolbar, which opens it in Studio settings over the list
+you are on. Search and paginate deleted records, then restore
+their original identity and status or permanently delete them after
+confirmation. Boards retain images, links and
+items; restoring a board restores only items deleted with it. Independently
+deleted items remain deleted. Each row shows when it was deleted and when it
+will be permanently deleted — records are purged automatically 30 days after
+deletion; restoration respects current Studio capacity and visibility
+permissions.
+
+| Route | Use |
+| --- | --- |
+| `/goals` | List |
+| `?settings=recently-deleted&list=goals` | Recently Deleted Goals; search, restore, or permanently delete |
+| `/goals/boards` | Board list |
+| `?settings=recently-deleted&list=vision-boards` | Recently Deleted Boards; search, restore, or permanently delete |
+| `/goals/boards/:boardId` | Board canvas |
+| `/goals/:goalId` | Detail |
+| `/goals/categories` | Categories: search, create, and manage goal categories |
+
+## Linked work
+
+Use **Link an item** to select tasks, routines, finance savings goals, Library items, classes and recipes manually. The footer's **Create more** switch keeps the form open for the next link: it keeps the link type and milestone and moves the selection to the next unlinked item. It is hidden on phones. The picker opens with 50 tasks; search to find any other. Optional milestone grouping affects display only and does not double-count progress. An item can be linked to a goal only once. **Remove milestone grouping** keeps the entity linked. Each linked row shows a project's deadline or a task's due date in your date format with its focus time in the goal's window, a routine's adherence and check-ins over that window, a recipe's meals logged in it, or a savings goal's saved and target amounts in its currency.
+
+The goal's window is its current period for a repeating goal, otherwise its start date (its creation day when it has none) through today or its target date. How each link counts:
+
+| Link | Done when | Credit in Linked items mode |
+| --- | --- | --- |
+| Task | Marked done | 100% when done |
+| Project | It has tasks and all are done | 100% when done |
+| Routine | Adherence reaches 100% | Check-ins as a share of the days it was due in the window; a routine due any day of the week (or month) counts each week (or month) once |
+| Savings goal | Saved amount reaches the target | Saved amount as a share of the target |
+| Library item | Marked finished | 100% when finished |
+| Class | You finish it | 100% when finished |
+| Recipe | At least one meal logged with it in the window | 100% once a meal is logged |
+
+A goal can also be linked to a project; the goal's linked work lists it under **Project** first. A linked project counts as done once it has tasks and all of its tasks are done; an archived project cannot be newly linked, and a project you cannot see is left out of the list. AI requests begin in Aura, beside the page.
+
+Aura can read a goal's milestones and linked work, suggest and link items, change milestones, and add or edit text, quotes, and goal pins on a board. She does not delete single pins or change the board's layout.
+
+## Tips
+
+- Attach a cover image (upload or AI) from the list or the detail.
+- Goals are unlimited, within [abuse safeguards](/platform/billing-plans).
+- Up to 50 boards per Studio and 80 items per board.
+- Conceptual bridge with Finance **savings**.
+- The Studio owner can turn Goals off in Studio settings. While it is off, the app, its boards, and shared goals are unavailable to everyone. Data and member access are kept and return when the app is back on ([Available apps](/concepts/studios#available-apps)).
+
+## Native mobile
+
+The mobile app has **Goals**, **Vision boards**, **Categories**, and **Recently deleted**.
+
+- **Goals list:** chips **Goals**, **Boards**, and **Categories**, a portfolio card (progress ring, what is up next, how many goals are at risk), and goal cards with the goals at risk first. Completed and archived goals, and vision boards, sit in closing rows. **+** is **New goal** and asks for a title, progress mode, and optional dates; **Recently deleted** is in the **⋯** menu.
+- **Goal detail:** progress with a manual stepper, milestones, and linked work. **Edit** opens a screen for the title, status, progress mode, dates, audience, and up to five categories. If the goal changed elsewhere, you can save your version over it or discard your edits. Milestones can be added, renamed, completed, and deleted with Undo.
+- **Linked work:** tasks, routines, and savings goals, grouped by type. A linked task shows its due date in your date format and a savings goal its saved and target amounts. Items you cannot read show as unavailable without navigation. Undo restores an item you unlink.
+- **Vision boards:** list with favorites, archive, duplicate, delete, and search; **New board** creates one. Board detail previews the canvas and edits pins with explicit controls instead of drag: move, resize, and rotate by steppers, bring forward or send backward, tone, and text. You can add note, quote, and goal pins, remove pins, and change the board's title, intention, background, and audience.
+- **Autosave keeps your edits:** pending text and layout changes save about a second after you stop. If saving fails or a pin changed elsewhere, the edits stay on the device with **Retry saving** and **Discard edits**.
+- **Recovery:** **Recently deleted** lists goals, boards, and categories with Restore and Delete forever, gated by the Studio's delete and purge permissions. Restoring a board brings back only the pins deleted with it, never pins removed on their own earlier.
+
+Image pins, image uploads, goal covers and videos, and AI images open the goal or board on the web. Read-only members see everything without the edit controls.
+
+## Undo after deleting
+
+Deleting a goal, board, milestone, or related-work link offers Undo.
+Milestones and links are kept as hidden records, so Undo restores the same
+milestone with its link associations and completion state. Records deleted
+before this change were permanently removed and cannot be restored. Removing
+goal or board images is not undoable.
+
+Linked tasks, routines, projects, savings goals, Library items, classes and recipes are shown only when the viewer can read their owning area. A viewer without Finance access sees neither a savings goal's title nor its amounts, including in the link picker.

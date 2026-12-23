@@ -1,0 +1,10 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Agata",
+  "description": "Agata is a personal assistant built around a Studio that holds projects, tasks, notes, routines, finance, activities, nutrition, and library, with Aura as its AI agent and an MCP server for external agents.",
+  "rules": [
+    "Agata has no public HTTP API. External agents connect to one Studio through the MCP server with OAuth.",
+    "Aura is the name of Agata's AI agent.",
+    "Free and Pro are plans of a Studio. Subscribers pay a Studio's owner for a membership and are not members of its team."
+  ]
+}

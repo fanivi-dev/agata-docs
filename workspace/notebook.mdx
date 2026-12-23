@@ -1,0 +1,220 @@
+---
+title: "Notes"
+description: "Studio notes: rich-text notes and groups."
+---
+
+**Notes** is the studio's primary writing surface.
+
+## What you can do
+
+- View the **note inbox** (grid by default; optional dense list)
+- Filter notes by scope: **All / Pinned / Drafts / Archived**
+- Open **Groups** or **Tags** from the Notes tabs (**Notes**, **Groups**, **Tags**) to browse groups and note tags
+- The **Archived** scope tab lists archived notes on the same page via
+  `?scope=archived`; switching tabs returns to the active list.
+- Search notes by any word they contain — title, body, comments, tags, group, or subnote titles — and filter by **type** and **status** (active filter chips). Each word matches the start of a word, so `roast chick` finds "Roasted chicken"; case and accents are ignored
+- Sort by updated, title, or created date
+- **Group by** group / type / status to explore the collection
+- Create notes in a rich-text editor (selection bubble, empty-line insertion, and `/` menu)
+- Soft-delete with **undo** in the toast and restore from the **Recently Deleted Notes** page
+- Archive a note from its ⋯ menu; the **Archived** toast offers **Undo**
+- **Select notes** (header ⋯ menu) to pin, archive, or delete up to 50 at once; each result toast offers **Undo**. A note changed since the list loaded is skipped and reported
+- Export plain text from the ⋯ menu
+- Insert images
+- Note typologies (note, blog, research…) and statuses (draft → published)
+- Share blog, research, and report notes with the team or with subscribers. Subscribers can open `/@handle/notes/:id` only once the note is published
+- Quick capture
+- Create **subnotes** from a note's detail page, each with its own editor and properties
+- Add comments to notes and subnotes; edit or delete your own comments
+
+The **New note** form asks for a title; **Type** and **Group** are chips below
+it, and a subnote hides **Group**. Creating a top-level note closes the creation
+panel and keeps you on the current page. Its toast offers **Open note**. Subnotes are created inline
+and keep you on the parent page.
+
+Plain-text export includes the note title and unformatted body.
+
+On note detail, the **more properties** toggle sits alongside type, status,
+and group (group is shown only for top-level notes). It shows or hides the secondary properties below without a separate
+disclosure row or chevron. Secondary properties use labeled rows for Notes tags,
+project, and author information.
+
+Notes has its own **Tags**, separate from the task tags in Work. The **Tags** tab
+(`/@handle/notes/tags`), beside Notes and Groups, lists them with their note counts,
+searches them by name and description (best matches first),
+creates new ones, and opens the list filtered by a tag. A note can have up to 12, and
+the Tags filter in the list narrows results and scope counts.
+**Manage tags**, on that tab and beside the picker, lists each tag with its color and
+note count and renames, archives, deletes, restores, or permanently deletes it. A tag
+that still classifies notes cannot be deleted; archive it instead. Archived tags stay
+on their notes, leave the picker and the Tags tab, and unarchive back from the manage
+dialog's Archived section. Deleting an unused tag hides it and keeps its assignments
+for restoration; permanent deletion removes the assignments. Groups have no manage dialog because each group has its own page:
+**Edit group** and **Delete** live in its header. Names are unique among
+active tags, and people with write access to the note can change its tags.
+
+## List navigation
+
+Note links in Studio lists and cards open the note's [own page](/getting-started/navigation#opening-items), and so do
+parent and subnote links inside it. Deleting the note returns to the list.
+
+The **Display** menu's Layout (grid or list), **Sort by**, and **Group by** respond
+immediately. Search, type, status, and scope changes (All / Pinned / Drafts /
+Archived) load the matching notes. When there are many, a **Load more
+notes** button adds the next ones; scope counts always cover every match.
+
+## Detail layout
+
+Note and [task](/workspace/tasks) details share the same document layout:
+title, compact primary properties, secondary property rows, rich-text body,
+child pages, then comments. Each keeps its own properties and permissions.
+
+The **Subnotes** section has a compact heading with the child count beside it.
+Child rows follow, with an inline **Add subnote** title input beneath the
+list when creation is available. Press **Enter** or leave the field to create
+the subnote; **Escape** clears the draft. A failed creation keeps the title
+so you can retry. New subnotes append at the end of the list. With write
+access and at least two subnotes, drag a row by the handle that appears on
+hover or focus (always visible on touch) to reorder; the order is shared by
+everyone who can see the subnotes and saves immediately, rolling back with an
+error toast if it fails. Subnotes keep their note status; they do not have
+task completion controls. Extra space separates this section from comments.
+
+**Comments** shows its count beside the heading. When commenting is available,
+a full-width bordered text area and a visible **Add comment** button appear
+under the heading. Existing comments follow the composer; an empty section
+shows **No comments yet**. A comment's edit and delete actions appear on that
+comment's hover or focus for users with the required permissions.
+Comments load in chronological pages. When more are available, **Load more
+comments** appends the next page; the heading counts the comments currently
+loaded. A failed continuation keeps the loaded comments visible so you can retry.
+
+## Subnotes and comments
+
+The **Subnotes** section on a top-level note lists its children and offers
+**Add subnote** to the note author. Like task subtasks, subnotes have one
+level: a subnote cannot contain more subnotes. The notes list shows only
+top-level notes; a parent with children carries a subnote count badge, and
+each subnote links back to its parent from its detail page. A new
+subnote always inherits its parent's group. Changing the parent's group also
+changes the group of its children, including archived and trashed subnotes.
+Subnotes have no independent group selector. A top-level note can be removed
+from its group by choosing **No group**.
+
+Deleting a parent moves its active subnotes to Recently Deleted with it. Restoring the
+parent also restores those subnotes, but leaves children that were already
+in Recently Deleted untouched. Restore the parent before restoring an individual child.
+Comments and documents remain attached through deletion and restoration.
+
+Studio members with Notes access can comment on active notes, including
+shared notes they cannot edit. Each comment shows its author and creation
+time. Only its author can edit it; deleting a comment also requires the
+studio's Notes deletion permission. Comments are plain text, limited to
+10,000 characters. Archived notes keep existing comments readable but do
+not accept new comments or changes. Unarchive a note before adding subnotes.
+
+## Groups
+
+**Groups** is a main Notes page alongside **Notes**. It
+is separate from the note scopes **All / Pinned / Drafts**. The page lists
+active groups alphabetically with their descriptions and note counts. Search
+covers group names and descriptions and lists the best matches
+first. **New group** opens the group creation
+panel from the **Groups** page. The **Notes** list and its empty state offer
+**New note**; create groups from **Groups**. **Recently Deleted Groups** opens
+deleted groups.
+
+Open a group name to see its dedicated detail page. A compact header shows
+the group's color tile, name, optional description, and stats computed from
+its notes — note, draft, and pinned counts plus the last updated time. The
+notes themselves appear in **Pinned**, **Notes**, and **Archived** sections
+of one record list; archived notes stay visible in the last section. **New
+note** in the header (or the empty state) opens the creation panel with this
+group preselected. A group with no notes shows only **No notes** in the
+header and offers creation of its first note.
+
+Members with Notes write access can create and edit group metadata: name,
+description, and color. **Edit group** lives in the header's more-actions menu.
+**Delete group** lives in the same menu, requires the Studio’s Notes
+deletion permission, and asks for confirmation. Deleting a group moves it to
+Recently Deleted Groups; its notes retain their group and remain in Notes. Restore
+the group from Recently Deleted Groups or permanently delete it there after
+confirmation; groups are purged automatically 30 days after deletion.
+
+## Routes
+
+| Route | Use |
+| --- | --- |
+| `/notes` | Home / inbox |
+| `/notes/groups` | Groups list |
+| `/notes/groups/:groupId` | Group detail and its notes |
+| `/notes/tags` | Notes tags with their note counts |
+| `?settings=recently-deleted&list=notes` | Recently Deleted Notes |
+| `?settings=recently-deleted&list=note-groups` | Recently Deleted Groups; notes keep their group and stay in Notes |
+| `/notes/:noteId` | Editor |
+
+## Mobile app
+
+The **Notes** tab opens with your note and group counts and a search field.
+The button at the end of the field opens the filters and sorting below. Scope
+chips (**All**, **Pinned**, **Drafts**, **Archived**) narrow the list, and
+their counts follow the active search and filters. Pinned
+notes show as a two-column grid of cards, and recent notes as a list with
+their group and a tag for visibility, draft state, or type, with a **Groups** row. **Tags** and **Recently
+deleted** close the screen.
+
+A note opens with its title, state, and body. Its author edits the body in
+place with a formatting bar above the keyboard, and changes type, status,
+group, tags, and who can see it under the details. Subnotes and comments
+follow. **⋯** holds **Open in the web editor**, **Rename note**, archive, and
+delete.
+
+The native Notes app supports search, scope and metadata filters, sorting by
+updated date, title or creation date, and grouping by note group, type or status.
+It also supports note groups, note tags, comments, subnotes, pinning, archive,
+and restore. Note metadata and audience changes, pinning, archive and subnotes
+follow the web author rule: the note author must have Notes write access.
+Only blog, research, and report notes can be shared with subscribers.
+
+Open a note in the web app to add images or manage attachments. Permanent deletion of
+notes also opens Recently Deleted on the web. Groups and note
+tags can be permanently deleted in the app. A tag that
+notes still use cannot be deleted: remove it from those notes first.
+
+**Recently deleted** for notes opens from the Notes toolbar or command palette and lands in Studio settings at `/@handle/now?settings=recently-deleted&list=notes`. Search covers every deleted note, and each row shows its deletion date and scheduled permanent-deletion date. A search with no matches is shown separately from an empty Recently Deleted page. Restore deleted notes from this page or permanently delete them after confirmation; notes are purged automatically 30 days after deletion, and trashed subnotes go with their parent.
+
+Restoring a note brings back its text, attachments, group, and archive state.
+
+## Rich-text editor
+
+A note holds up to **100 000** characters, **20** images, and **5 MB** per image.
+
+The note detail is a **document page** (same model as
+[task](/workspace/tasks) detail): flush title, compact properties, and document
+body with no sticky toolbar. Formatting appears in the **selection bubble**,
+the **insertion strip** on an empty line, and the `/` menu (with markdown
+shortcuts on each row). The placeholder reads `Write here, or type / for commands…`.
+Click a link in the document body to open its URL in a new tab, including
+while editing. Use the link controls or **Cmd/Ctrl+K** to edit its destination.
+The selection bubble and insertion strip close when focus leaves the editor
+and its tools; using their buttons or submenus keeps them available.
+Hovering any block shows a **drag handle** on the left margin: drag it to
+reorder paragraphs, headings, quotes, images, tables, or a single bullet
+within its list (including nested lists and checklists). Click and drag across
+blocks (or in the left margin) to select a range — `Backspace` / `Delete`
+removes the selected blocks, and dragging the handle or the highlight moves
+them. `Shift`-click extends the range. From the keyboard,
+`Cmd/Ctrl + Shift + ↑ / ↓` moves the block (or selected range) that has the
+cursor. The handle appears only while editing and on pointer devices. Studio chrome shows
+the sync status (**Saving… / Saved**). Edits sync live, so concurrent edits
+across tabs, devices, and Studio members merge automatically. Closing the tab
+before your last edit is saved asks for confirmation. Editor shortcuts are listed in
+[Keyboard shortcuts](/workspace/keyboard-shortcuts#rich-text-editor).
+
+## Related
+
+## Undo after deleting
+
+Deleting a note, subnote, note group or comment shows an Undo toast. Undo
+restores the same record, so assignments and comment authorship are kept. Undo
+for a comment is available to its author while the note is active.

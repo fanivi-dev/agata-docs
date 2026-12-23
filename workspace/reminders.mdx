@@ -1,0 +1,103 @@
+---
+title: "Reminders"
+description: "Create, repeat, assign, and email calendar reminders, and find their Inbox notices."
+---
+
+On native mobile, you can create and edit one-day or date-range reminders with
+an optional time or all-day mode, weekly or yearly recurrence, notes, email
+notices and member assignment. You can complete or reopen an occurrence,
+delete a reminder, restore it from Recently deleted, and permanently delete
+it when your Studio role allows purging. The native Emails screen lists
+upcoming and sent reminder emails. A calendar reminder email opens its native
+detail, while an email from another app opens the owning web route.
+
+Calendar's own items are **reminders**. They can be:
+
+- **One day** or **several days** (inclusive start and end range).
+- With an **agenda time** (**Set a time** on), or without a set time (**Set a time** off, the default).
+- Optionally repeating, one day only: **Every week** on the weekdays you choose, from the start date onward, or **Every year** on that date.
+
+In a multi-day range the reminder appears on each day of the calendar.
+
+Reminders can be marked done in Today, Week, and Calendar. Done belongs to one occurrence, so finishing this week's occurrence leaves next week's open. A multi-day reminder is completed once, for the whole range. A one-time reminder that was done keeps that state if you change its date in the edit dialog; only open reminders can be dragged to another day.
+
+### Editing a repeating series
+
+Changing the date, repeat rule or weekdays, or agenda time of a weekly or yearly reminder applies as **this and following** once the series already has an occurrence before today: past occurrences and their done state keep the old schedule, the old series ends yesterday, and a new series starts today. Done state for today and future occurrences moves to the new series. The app says when this happened.
+
+A repeating series with no occurrence before today is simply edited in place. Title, notes, assignees, and email settings never split a series. The ended old series leaves reminder lists and pickers, stays visible in past days and history, and cannot be rescheduled; it can still receive non-schedule edits, be deleted, or be restored.
+
+<Note>
+  For a task that should stay in Notifications until you resolve it, use a task **must-do** instead. Must-dos live in **Inbox › Notifications** under **Must do**; reminders are calendar items with optional email delivery and an Inbox notice. See [Tasks](/workspace/tasks#must-dos).
+</Note>
+
+<Tip>
+  A reminder tells you to do something. To have it done for you at a set time, such as putting a task in progress, marking a habit done or planning your week, ask Aura for a [scheduled action](/aura/scheduled-actions).
+</Tip>
+
+## Create and edit
+
+- Use the [New reminder dialog](/workspace/today#add). Calendar's **Add**, the day panel's **Add reminder on {date}**, and the **N** shortcut open it for the selected day; the **Calendar** entry of quick capture opens it for today. Today and Week open it for their focused day.
+- The dialog has **Title** and a row of chips: the date (one day or a range, with duration presets), **Time** (**Set a time**), **Repeat** (one day only), **Email reminders**, **Assigned to** when the Studio has more than one assignable member, and **Notes**, which opens a notes field in place. Submit with **Add reminder**. The footer's **Create more** switch keeps the dialog open for the next reminder: it clears the title and notes and keeps the dates, time, repeat, email reminders, and assignees. It is hidden on phones.
+- The edit dialog uses the same layout, with **Delete** and **Save changes**. A change to **Assigned to** saves right away; the other fields save with **Save changes**.
+- Edit or delete: open the item detail → **Edit** / **Delete** (also from the day sidebar).
+
+## Assignment and email
+
+- **Assigned to** indicates who receives the reminder by email (if email is enabled).
+- If there are no assignees, the email goes to the **creator**.
+- Email is optional: choose when to notify (week / 3 days / previous day / same day) and the send time.
+- By default the email is anchored to the **first day** of the range.
+- On multi-day ranges you can enable **Email each day** to repeat the same relative notice for each day of the range.
+
+### What a reminder email shows
+
+Reminder emails from Calendar, Tasks, Activities, Finance, and Library share
+one layout in the sending app's accent color and icon:
+
+- A date tile (month, day, weekday) beside the title, and a line that says
+  when: **Today at 9:00 PM**, **Tomorrow · All day**, **In 3 days · 9:00 PM**.
+  The subject repeats that line before the title.
+- Detail rows only for what the item has: the full date; the time with its
+  time zone (**Madrid time**) when a time is set; the repeat rule; the
+  description. Tasks add the due date, Activities the time range, duration,
+  and current streak, Finance the amount in the paying account's currency and
+  the due date, and Library the type and source.
+- One button opens the item. Calendar opens the calendar on the event's date,
+  and **Manage reminders** sits in the footer.
+
+## Inbox notices
+
+When a configured reminder comes due, each recipient also gets a durable notice in the Studio's **Inbox › Notifications** (`/@handle/inbox`), under **Notices**. The same is true for reminders on tasks, routines, and library items.
+
+- A notice appears even when email delivery is off, fails, or the recipient has no email address.
+- The notice **title** jumps to the source item; opening an unread notice also marks it as read. Each notice can be marked read/unread and archived. Archiving shows a toast with **Undo**, which puts the notice back. **Archive** holds dismissed notices until you restore them.
+- The Notifications header carries an **Inbox / Unread / Archived** filter.
+  **Unread** lists only unread notices, and a notice leaves it once it is
+  read. **Archived** lists dismissed notices with their count; choosing
+  **Inbox** returns to the live notices in place.
+- **Mark all as read**, in the header of Inbox and Unread, marks every unread
+  notice read, including those on pages not loaded yet, and clears the Inbox
+  dot when nothing else is pending. Unread then shows its empty state. Its
+  toast offers **Undo**, which marks the same notices unread again. When more
+  than 200 notices were marked, the toast says they are too many to undo and
+  offers no **Undo**.
+- A small accent dot on the **Inbox** link at the foot of the Studio navigation
+  indicates unread notices or open [must-dos](/workspace/tasks#must-dos)
+  without showing a count.
+
+## Tips
+
+- A range can span at most 366 days.
+- Only **one-time** single-day reminders that are not done can be **rescheduled by dragging**.
+- Reminders without a set time (and other untimed items) live in the **No set time** row of week/day.
+- Timezone matters: keep local time consistent.
+
+## Related
+
+- [Calendar](/workspace/calendar)
+
+## Undo after deleting
+
+Deleting a reminder offers Undo for 10 seconds. A notice that was already
+delivered is not re-sent.

@@ -1,0 +1,86 @@
+---
+title: "Connections"
+description: "People graph: email invitations and a network for inviting to studios."
+---
+
+**Connections** is your account’s person-to-person network, available in the Account dialog over the current Studio page. It does not connect Agata to Slack, Notion, or other services.
+
+## What it is for
+
+1. You invite someone by the email they use with Agata.
+2. That person accepts (or declines) the request.
+3. They appear on your connections list.
+4. When inviting to a **Studio**, you can pick people from that list in one click.
+
+## Open Connections
+
+Choose **Account** in the user menu, then **Connections** in the dialog.
+The current Studio URL stays unchanged; Connections has no separate page.
+Invitation emails open this section in your personal Studio.
+Connection search stays inside the dialog and does not change the Studio filters.
+
+## Capabilities
+
+| Action | Detail |
+| --- | --- |
+| Invite | Creates the invitation and sends its email |
+| Requests | Accept or reject an incoming invitation |
+| Sent | Cancel an invitation while it is pending |
+| Connections | Search by name, username, or email; remove a connection after confirming |
+| Studio | **From your connections** picker when inviting members (Studio settings → **People**) |
+
+The section opens with **Invite by email**. Press Enter or **Send invite**; the
+result shows under the field (**Invitation sent to …** or what to fix) and the
+list switches to **Sent**. A segmented control below switches between
+**Connections**, **Requests**, and **Sent**, each with its count. Search
+appears on **Connections** once you have one. While requests wait and another
+list is open, a banner offers **Review requests**, and the Account dialog shows
+the request count next to **Connections**. Each list has its own empty state.
+
+Aura can read the signed-in user's incoming/outgoing invitation lists and, after
+approval, accept or reject one incoming invitation or cancel one outgoing
+invitation. Each list is capped at 20 and reports when it is
+truncated. Aura cannot send invitations or remove a connection.
+
+## Invitation creation and email
+
+Sending an invitation creates it right away; its email follows shortly after.
+The pending invitation appears in the dialog immediately, and dates on **Sent**
+show when it was created.
+
+If the email is delayed, the invitation still counts and Agata tries again.
+Accepting, rejecting, or canceling an invitation stops an email that has not
+gone out yet.
+
+## Native mobile
+
+The mobile app handles connections natively. Pending connection requests and
+Studio invitations appear on the Inbox tab, under **All** and **Requests**, with
+**Approve** and **Decline**. Tapping a request, or **Requests and connections**
+at the end of the Requests segment, opens `/inbox/requests`, the same page as
+web `/@handle/inbox/requests`. Requests are personal: the same connection
+requests and Studio invitations appear in every Studio's Inbox.
+
+| View | What you can do |
+| --- | --- |
+| **For you** | Accept or decline incoming connection requests and Studio invitations. Declining asks for confirmation; an expired Studio invitation can only be declined |
+| **Sent** | See pending outgoing invitations and cancel one (confirmed) |
+| **Connected** | Search your connections and remove one (confirmed) |
+
+**Invite someone** opens an email form above the views. The address is checked
+before sending, and a failed send keeps what you typed. Each action shows its
+busy state, and a failed one shows an error with **Try again**. Pull down to
+refresh all three lists. The Inbox tab badge counts incoming connection
+requests and Studio invitations, together with unread conversations and unread
+notices.
+
+Accepting a Studio invitation refreshes your Studio list, so the new Studio is
+available in the Studio switcher; mobile stays on the current Studio.
+
+## It is not
+
+- Connecting or syncing data from other apps.
+- A substitute for studio members or
+  [Memberships](/platform/memberships). Collaboration lives on the studio
+  team; a subscriber is the paid audience.
+  Connections only speeds inviting people you already know.

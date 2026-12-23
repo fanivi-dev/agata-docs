@@ -1,0 +1,252 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "Agata Docs",
+  "description": "What Agata does and how to use it: Studios, apps, Aura, plans, and connecting your own AI.",
+  "colors": {
+    "primary": "#6366F1",
+    "light": "#818CF8",
+    "dark": "#4F46E5"
+  },
+  "favicon": "/favicon.svg",
+  "navigation": {
+    "groups": [
+      {
+        "group": "Getting started",
+        "pages": [
+          "index",
+          "getting-started/overview",
+          "getting-started/first-studio",
+          "getting-started/navigation",
+          "getting-started/faq"
+        ]
+      },
+      {
+        "group": "Concepts",
+        "pages": [
+          "concepts/product-model",
+          "concepts/studios",
+          "concepts/apps-and-shell",
+          "concepts/locale-and-i18n",
+          "concepts/glossary"
+        ]
+      },
+      {
+        "group": "Today",
+        "pages": [
+          "workspace/now",
+          "workspace/today",
+          "workspace/notebook",
+          "workspace/command-palette",
+          "workspace/achievements",
+          "workspace/keyboard-shortcuts"
+        ]
+      },
+      {
+        "group": "Work",
+        "pages": [
+          "workspace/tasks",
+          "workspace/projects",
+          "workspace/tags",
+          "workspace/calendar",
+          "workspace/reminders"
+        ]
+      },
+      {
+        "group": "Studio apps",
+        "pages": [
+          "apps/overview",
+          "apps/goals",
+          "apps/finance",
+          "apps/library",
+          "apps/classes",
+          "apps/nutrition",
+          "apps/activities",
+          "workspace/routines",
+          "apps/pomodoro"
+        ]
+      },
+      {
+        "group": "Aura",
+        "pages": [
+          "aura/index",
+          "apps/agent",
+          "aura/credits",
+          "aura/scheduled-actions"
+        ]
+      },
+      {
+        "group": "Platform",
+        "pages": [
+          "platform/auth",
+          "platform/billing-plans",
+          "platform/connections",
+          "platform/mcp-server",
+          "platform/memberships",
+          "platform/messages",
+          "platform/audit-logs",
+          "platform/auditors",
+          "platform/feedback"
+        ]
+      }
+    ]
+  },
+  "logo": {
+    "light": "/logo/light.svg",
+    "dark": "/logo/dark.svg"
+  },
+  "footer": {
+    "socials": {}
+  },
+  "search": {
+    "prompt": "Search the docs…"
+  },
+  "appearance": {
+    "default": "system"
+  },
+  "contextual": {
+    "options": ["copy", "view", "chatgpt", "claude"]
+  },
+  "redirects": [
+    {
+      "source": "/platform/legal-readiness",
+      "destination": "/platform/memberships"
+    },
+    {
+      "source": "/getting-started/local-development",
+      "destination": "/"
+    },
+    {
+      "source": "/database/better-auth",
+      "destination": "/platform/auth"
+    },
+    {
+      "source": "/aura/runtime/credits",
+      "destination": "/aura/credits"
+    },
+    {
+      "source": "/aura/tools/scheduled-actions",
+      "destination": "/aura/scheduled-actions"
+    },
+    {
+      "source": "/eve/runtime/credits",
+      "destination": "/aura/credits"
+    },
+    {
+      "source": "/eve/tools/health",
+      "destination": "/apps/activities"
+    },
+    {
+      "source": "/aura/runtime/:slug*",
+      "destination": "/aura"
+    },
+    {
+      "source": "/aura/tools/:slug*",
+      "destination": "/aura"
+    },
+    {
+      "source": "/aura/extend/:slug*",
+      "destination": "/aura"
+    },
+    {
+      "source": "/aura/quickstart",
+      "destination": "/aura"
+    },
+    {
+      "source": "/aura/roadmap",
+      "destination": "/aura"
+    },
+    {
+      "source": "/aura/changelog",
+      "destination": "/aura"
+    },
+    {
+      "source": "/eve",
+      "destination": "/aura"
+    },
+    {
+      "source": "/eve/:slug*",
+      "destination": "/aura"
+    },
+    {
+      "source": "/apps/health",
+      "destination": "/apps/activities"
+    },
+    {
+      "source": "/workspace/activities",
+      "destination": "/apps/activities"
+    },
+    {
+      "source": "/apps/week-plan",
+      "destination": "/workspace/today"
+    },
+    {
+      "source": "/concepts/organizations-studios",
+      "destination": "/concepts/studios"
+    },
+    {
+      "source": "/api",
+      "destination": "/platform/mcp-server"
+    },
+    {
+      "source": "/api/:slug*",
+      "destination": "/platform/mcp-server"
+    },
+    {
+      "source": "/api-reference",
+      "destination": "/platform/mcp-server"
+    },
+    {
+      "source": "/api-reference/:slug*",
+      "destination": "/platform/mcp-server"
+    },
+    {
+      "source": "/database",
+      "destination": "/"
+    },
+    {
+      "source": "/database/:slug*",
+      "destination": "/"
+    },
+    {
+      "source": "/config",
+      "destination": "/"
+    },
+    {
+      "source": "/config/:slug*",
+      "destination": "/"
+    },
+    {
+      "source": "/design-system",
+      "destination": "/"
+    },
+    {
+      "source": "/design-system/:slug*",
+      "destination": "/"
+    },
+    {
+      "source": "/architecture",
+      "destination": "/"
+    },
+    {
+      "source": "/architecture/:slug*",
+      "destination": "/"
+    },
+    {
+      "source": "/frontend",
+      "destination": "/"
+    },
+    {
+      "source": "/frontend/:slug*",
+      "destination": "/"
+    },
+    {
+      "source": "/backend",
+      "destination": "/"
+    },
+    {
+      "source": "/backend/:slug*",
+      "destination": "/"
+    }
+  ]
+}

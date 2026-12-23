@@ -1,0 +1,293 @@
+---
+title: "Finance"
+description: "Studio money system: one ledger, currency-safe totals, and linked debt and savings projections."
+---
+
+**Finance** is the studio money app. It is one ledger with dependent projections. It has seven flat sections, in the menu on the title of its header: Transactions, Accounts, Budgets, Forecast, Savings, Debts, and Categories.
+
+Account, budget, category, debt, recurring rule, and savings goal links in Finance lists and cards open the record's [own page](/getting-started/navigation#opening-items).
+
+**Transactions** is the first section and the Finance entry point. It keeps related views together as **Ledger** (`/finance/transactions`) and **Rules** (`/finance/transactions/rules`) in a shared layout with tabs above the filter bar. The view switch keeps currency and month and clears the other view's filters. Future-month recurring occurrences remain **Scheduled** rows in Ledger.
+
+The ledger (**Ledger** tab) and the recurring rules that feed it (**Rules** tab) share the Transactions layout. Both views show a summary panel to the left of the list, open by default; use **Display** to show or hide it. The panel holds the month and currency controls. On narrower screens it appears above the list. The **Ledger / Rules** tabs sit above the filter bar on both routes. The filter bar keeps the create button as its only primary action and puts Recently Deleted (and, in Rules, archive or unarchive all) in its overflow menu. Both views separate the filter bar from the list card. Switching views keeps currency and month and clears the other view's filters. In a future month the Ledger lists rule occurrences as **Scheduled** rows.
+
+**Accounts**, **Savings**, and **Debts** each open with a filter bar (title and count, scopes, search, **Display** for the Cards or List layout, the overflow menu, and the create button), then one summary card: its line holds the section's key figures and **Details**, bands under the line name what needs action now, and the list or card grid follows inside the same card. Accounts' summary is the Studio's net position; it retains the three-step setup for a Studio with no balances. Budgets and Forecast are separate pages; forecast scenarios remain available on Forecast. Categories keeps its month totals, scopes, search, and detail links.
+
+The Finance navigation carries currency and the relevant year and month when a section supports them. Detail pages remain under their owning section in the breadcrumb and open from Finance lists and cards.
+Account balance history begins in the account's creation month. Months before
+the account existed are omitted because their ending balance was not observed.
+
+Open **Transactions** from the Finance section list. Currency and supported
+period filters carry between sections. Transactions, Rules, Budgets, and
+Categories share one month navigator: the arrows step a month, the month
+opens a picker with presets, a month grid, and a typed date, and **This
+month** returns when another month is open. Months run from
+January 2000 to December 2100. In the Ledger view the summary panel holds the month navigator and the
+currency, and the month's details: net this month, the share of income saved, income, expenses compared
+with the previous month, what is left to pay with the pending count, the current net (income minus the
+expenses already paid), **Where it goes**
+(categories with their share; select one to filter the list), the monthly
+expense trend (3, 6, or 12 months; select a month to open it), and, when rule
+occurrences wait for confirmation, **Scheduled from rules**. The list has one
+column header (Name, Category, Account, Amount) and a band per day with the
+day's count and net; today shows even when nothing is logged. Each row leads
+with a paid toggle (a check when paid, a dashed ring when pending), shows the
+recurring icon and any Debt, Savings, or Edited link after the name, and keeps
+a row menu for Edit, Mark as paid or pending, and Move to trash. **Select
+transactions** in the overflow menu turns on selection mode: each row leads
+with a checkbox, and a bar over the list offers **Set category** and **Mark
+paid** for up to 50 selected rows. One request changes all of them or none
+(nothing changes if a row was edited since the list loaded); transfers keep
+no category or paid status and are left as is. The result toast offers
+**Undo**. Below tablet width, category and account move under the name. Scheduled rule occurrences
+stay in their own **Scheduled from rules** band with explicit confirmation
+actions.
+
+## Category detail
+
+`/finance/categories/:categoryId` follows the selected month and currency. It shows the month's expenses, income, transaction count, and six-month average, with a change against the previous month on whichever flow dominates the category. Below, the month's transactions (paid toggle, edit, and load more), a six-month history, and the budgets and recurring rules tied to the category. Totals include paid and pending rows; transfers and trashed rows never count. Archived categories keep their page and history.
+
+## Navigation feedback
+
+Month, Ledger/Rules view, transaction filters, and forecast selections respond
+immediately. While new financial data loads, dependent totals, records, and
+projections show placeholders; month and filter controls remain available.
+You can change the month and a filter quickly without losing either choice. **Load more** keeps the rows you
+already have.
+
+## Aura assistance
+
+Aura can review Finance records in one currency at a time, including forecasts;
+maintain accounts, debt groups and debts, savings goals, and forecast
+scenarios; and correct up to 50 selected movements at once. Debt payments and
+savings contributions update the debt or goal they belong to. Every Finance
+change waits for your approval. Aura can find and restore deleted transactions,
+debts, debt groups, savings goals, and scenarios, but never deletes them for
+good. Accounts are archived instead of going to Recently Deleted, and
+deleting a recurring rule always asks from which month. Aura reports
+financial facts and does not provide financial advice.
+
+## Auditing
+
+An external reviewer, such as an accountant or coach, can review this app as
+an expiring, read-only **Auditor** member. Owners and admins grant read access to
+this section with a required expiry date; the reviewer produces their report
+outside Agata. See [Auditors](/platform/auditors).
+
+## How the parts relate
+
+1. **Transactions are the ledger.** Only paid movements change account balances. Pending movements count toward committed cash flow and budgets where this page says so, but not the live balance.
+2. **Debt payments and savings contributions come from transactions.** Creating, editing, paying, relinking, or deleting the transaction updates the debt or goal at the same time.
+3. **Recurring rules are instructions, not balances.** Opening the current or a past month adds that month's occurrences as pending transactions, once each. Later months show **scheduled** occurrences, and nothing is added until someone confirms one.
+4. **Budgets read expenses by period, category, status, and currency.** A budget cannot mix currencies.
+5. **Forecast works in one currency.** It combines the opening balance, actual cash flow, recurring rules, debt minimums, savings needs, and scenario items. It does not create transactions.
+6. **Archived accounts keep their history.** They leave active totals and new pickers but remain visible in linked history and in analytics for their period.
+7. **No automatic conversion.** Amounts in different currencies stay separate.
+
+## Currency
+
+- Accounts and debts use three-letter currency codes. Older records without one appear in an **unknown** currency group until you edit them.
+- Budgets, savings goals, and forecast scenarios carry their own currency. A new budget without one takes the primary account's currency. An account's currency cannot change while transactions or recurring rules use it.
+- Every savings goal and debt is always linked to an account; new ones default to the primary account and the link can change but never clear. Creating a savings goal requires an active account; when none is available, the form directs you to Accounts first. The account must use the same currency as the goal or debt. Transfers require both accounts to have the same currency.
+- Totals never add different currencies together.
+- The currency, year, and month you are looking at are part of the page address, so a shared link opens the same view. The default is the primary active account's currency.
+
+Budget detail keeps the budget's own currency for amounts and recurring-rule
+comparisons, including historical expenses from archived accounts. Its spend,
+category breakdown and six-month history cover the complete selected period.
+The expense list loads more rows separately; changing the budget or month, or
+refreshing its data, replaces the loaded pages. A failed continuation leaves
+the current rows visible and offers another attempt.
+
+Debt detail opens with a full-width balance card under the title and actions:
+the current balance against the original one, a bar with the share and amount
+paid so far and the payments still to go, then payments remaining, interest
+paid (or projected), and the estimated payoff month. Until the debt is settled,
+a **Next payment** band in the same card shows the amount, date, and whether
+autopay or a manual due day covers it; without a linked recurring expense it
+offers **Create recurring** and **Link existing**. Terms, payment history, and
+the payment plan follow below.
+
+## What it includes
+
+Each Finance section has its own route and page. Transactions contains the Ledger
+and Rules views; Accounts, Savings, and Debts each have separate searchable
+lists; Budgets and Forecast are separate pages. Detail routes stay under their
+owning section, with recurring rule details under `/finance/recurring/:ruleId`.
+
+| Area | What it is for |
+| --- | --- |
+| **Transactions** | Ledger for expenses, income, and transfers, with Rules as a related view. Creating or editing a transaction requires a name; a blank name is rejected. Linking a paid expense to an active debt records the payment and lowers the debt. Linking paid income to a savings goal records the contribution and raises the goal. Status, type, account, category, origin, search, sort, month, and currency are kept in the page address. Search matches word prefixes in the name, note, and the category, account, debt, savings goal, and recurring rule names, best match first. Search results use the same ledger row: the title opens the transaction, and paid state toggles from the row. |
+| **Accounts** | The summary line shows the net position with In accounts, Saved, and Owed. **Details** explains the net position, breaks it into accounts, savings goals (with a link to Savings), and debts (with a link to Debts and the debt-free month), and lists the payments due in the next 30 days with the share of recurring income that debt minimums take. Bands name an overdrawn account, an account that ends below zero after upcoming payments, debts without a payment plan, debts paid off but still open, and savings goals with no deposit yet, each with its action. Accounts follow as cards or a list; **Transfer** sits in the filter bar when two or more active accounts exist. Archived accounts leave active net worth and pickers. The primary account supplies the default currency scope. Accounts archive instead of going to Recently Deleted. An account without history can be deleted permanently from its menu or from the Archived scope; while transactions, recurring rules, debts, or savings goals use it, including any in Recently Deleted, the delete is refused, explains why, and offers to archive it instead (an already archived account stays archived). The Archived scope says this above its list. Search (`?q=`) matches account names. |
+| **Categories** | Finance-owned classifications for expenses and income; transfers cannot have a category. New categories receive a color automatically when none is chosen. The **Categories** section lists them with their activity, and the category picker creates new ones in place and opens category management (rename, recolor, archive, delete when unreferenced). A category still used by transactions, budgets, or recurring rules, including transactions and rules in Recently Deleted, cannot be deleted: the delete explains why and offers to archive it instead. Permanently deleted records no longer count. Archiving keeps history but hides the category from new selections. |
+| **Budgets** | Caps with their own name and currency; optionally tied to a category. **Repeats** sets the period: **Monthly** (the default), **Quarterly** or **Yearly** start a new limit every calendar month, quarter or year, and **Custom** is one limit from a start to an end day. Each period keeps the amount it had: a new amount applies from the current period on, and changing **Repeats** starts over. The Budgets page shows each budget in its period containing the selected month (a quarterly row names its quarter, a custom one its dates); a custom budget appears only in months its range overlaps. Budget detail follows the budget's own period: arrows next to **Edit** step to the previous or next month, quarter or year (`?period=2026-11`, `2026-Q4` or `2026`), and the history shows its last six periods with each period's amount. Suggestions from past months appear only on monthly budgets. A budget without a category covers **All expenses**, so when one exists the overview's left to spend and group totals use it alone instead of adding it to the per-category budgets. Month spend includes **paid and pending** expenses in the period and currency; the UI separates settled vs pending and only marks “Limit reached” / exceeded with **paid** spend. The close projection does not extrapolate fixed recurring commitments (e.g. rent): pending spend counts at face value and only paid spend sets the pace. Pace labels and pace-based projections start on day 7, when one bill no longer dominates the elapsed share of the month. Detail leads with what is **left to spend**, a bar that splits fixed (recurring) from flexible spend and fixed amounts still to come, and the safe daily spend; **Where it goes** (inside Expenses, when there is more than one name) groups this month’s expenses by name/note. Below the filter bar, one card opens with the month line: the month navigator and currency, then what is left to spend out of the total limit, a committed meter and share, and the safe daily spend for the days left, today included. Its ▾ opens **Month details** with paid, pending, the count that needs attention, and the number of budgets. When budgets need attention, a band under the line names the most urgent ones (over by how much, limit reached, filled by pending, or the share used and days left) and **Show them** switches to the **Needs attention** scope. The budgets list follows full width in the same card, with each budget's remaining amount and status. List filter scopes are URL-addressable on Budgets (`?filter=attention\|onTrack\|noSpend`), and the list search (`?q=`) matches budget and category names. **Also email me** sends an email when the threshold is crossed and another if the period's cap is later exceeded: at most one of each per budget and period, and an over-limit email also covers that period's threshold. Only the budget's current period in the owner's time zone alerts; adding or editing a transaction dated in another period sends nothing. The subject and body name the period. |
+| **Rules** (in Transactions) | Monthly rules for income, expense, or transfer, shown in one table below the shared Ledger/Rules tabs and the Rules filter bar. A rule requires a name; a blank name is rejected. Each type (Income, Expenses, Transfers) is a section band with its rule count and signed monthly total; rows follow the selected sort (day by default). Columns: Rule (account, category, linked debt or goal, reminder), Schedule (Monthly, the day and "no end date", or progress toward the rule's month limit), Next run (date and how many days away, skipping skipped months and months before the rule starts; the rule's detail page shows the same date; "—" when archived or finished), the browsed month's status (paid, due, scheduled, skipped, archived, or finished; a skipped amount is struck through), and Amount. Narrower screens drop Schedule, then Next run, then the status column, which moves into the row's meta line. Each row opens the rule and has one actions menu: skip the browsed month, archive or unarchive, delete. Archiving and deleting take effect from the current month and keep the current-and-future or future-only scope choice; so do archive all and unarchive all. The summary panel shows what is left each month (income minus expenses), what is committed each month and its share of recurring income, income and transfer totals with their rule counts, and a **so far** section named after the browsed month that splits its planned expenses into charged, skipped (naming the skipped rules), and still to come, listing each pending or scheduled charge with its date, amount, and a link to its rule. Every active rule appears in Calendar automatically on its day of month; email remains optional for expenses. Occurrences stay pending until marked paid (transfers too). Income rules may link a savings goal; expense rules may link a debt; transfers accept neither. A rule on day 29–31 lands on the last day of shorter months. Editing a generated occurrence (anything but paid) marks it as a manual override, so later rule edits and repairs leave it alone — unless **Also update the recurring rule** is on, which applies the edited values to the rule from the browsed month onward, clears the override on that occurrence, and leaves other manually edited months alone. Its type is locked to the rule; change the type on the rule itself. Deleting a rule keeps every occurrence before the chosen month, paid or pending; it removes pending occurrences from the chosen month onward (except the chosen month itself with “keep this month”) and future-dated paid ones in scope. With no chosen month, only future-dated pending occurrences go. Editing a rule never rewrites a paid occurrence: a paid row is a recorded fact. Deleting a debt or savings goal keeps its links until it is permanently deleted, so restoring it brings them back. |
+| **Savings** | Goals with a monthly pace, contributions, and history. Each goal is linked to an account (the primary one unless changed) that contributions land in by default. Each contribution comes from a paid income transaction. Goal currency must match the default destination account. The summary line shows the total saved out of the targets, with the monthly amount needed; **Details** adds what is left, completed goals, a bar per goal, and the next target date. Bands name goals with no deposit yet (**Make first deposit**) and goals behind pace. Goals show as cards or as a compact list, with completed goals in their own band; the view and filter are URL-addressable on Savings (`?savingsView=list`, `?savingsFilter=active\|done`), and the page search `?q=` also filters goals. A goal without contributions shows guided empty states instead of an empty chart. From a goal's detail page you can link an existing recurring income rule or create a new monthly one; each paid occurrence then adds a contribution. Linking does not change past payments, and unlinking stops upcoming months. |
+| **Debts** | Balances, payments, and debt groups. The summary line shows what is left, the share paid, monthly minimums, and the projected debt-free month; **Details** adds outstanding, paid, and original totals, the payoff rule, and a bar per group. A band names debts without a payment plan with **Set payment**. Choose what to **Pay first** in **Display**: highest interest or smallest balance. The filter, payoff order, and layout are kept in the address, and each list has its own search. Debts list by group. A debt without a payment plan shows **Set payment**; debts at zero that were never closed appear under **Paid off, ready to close** with **Mark settled**; settled debts stay folded until opened, filtered, or searched. Each debt is linked to an account (the primary one unless changed) that payments draw from by default. A debt's current balance cannot be higher than its original balance, except for credit cards and lines of credit, whose balance can grow. A debt with no currency of its own uses its account's currency, including in the **Still owed** total. Each payment comes from a paid expense. A debt is **settled** when it reaches zero (or when marked by hand) and leaves the active list. |
+| **Forecast** | The **Forecast** filter bar shows Baseline and each saved scenario as tabs, the horizon (3, 6, 12, or 24 months) in **Display**, scenario edit and duplicate in its overflow menu, and **New scenario**. The summary line starts with the starting-month navigator (this month up to 23 months ahead). It projects the future balance by currency (`?from=YYYY-MM` + horizon (`months`) + `currency`). The current month mixes real income/expense transactions (paid + pending; no transfers) with recurring rules not yet added as transactions; future months only use recurring ± scenario line items. In accounts mode, the window opening balance in the current month is the live **same-currency** balance minus what was paid so far this month. **Savings covered** shows a count of funded goals out of in-progress same-currency goals. Projected surplus is allocated once, prioritizing earlier target dates and then smaller remaining targets. Each goal can use only surplus projected before its deadline, capped at the forecast horizon; an expired target gets no forecast months, and a goal without a target uses the horizon. The summary line presents end balance, lowest month, average monthly surplus, and savings covered; **Details** adds the opening balance and period income and expense totals. A band warns when a month ends below zero. The monthly balance bar chart and the monthly income/expense list (with the opening balance first) follow in the same card, and a selected scenario's items list sits below it. Each scenario keeps its currency and its opening balance: from accounts, a custom amount, or zero. Duplicating a scenario copies its items. |
+
+The Accounts filter scopes include **Archived** alongside the account types;
+the scope appears when archived accounts exist or the filter is already
+active. Choose **All** or any other scope to leave it. Savings and debt filters remain independent.
+
+## Transaction and recurring forms
+
+**New transaction** and **New recurring** open a compact dialog (a bottom sheet on phones) with the focus on **Amount**. The type comes first, then **Amount** and **Name**, then **Account** and **Category**; New recurring adds **Day of month** to that row. A transfer swaps Account and Category for **From account** and **To account**. An expense or income starts on the primary account until you pick another, or until a linked debt or savings goal supplies its own account.
+
+Every other property is a chip below the fields:
+
+- **New transaction:** the date (Today; from the ledger while viewing another month, the 1st of that month), with **No day** in its menu to keep the transaction in that month without assigning a day, then for an expense **Paid** or **Not paid yet**, **Note**, **Image** (picked files upload once the transaction is created; see [Images](#images)), then **Linked debt** on an expense or **Savings goal** on income.
+- **New recurring:** **Note**, on an expense **Linked debt**, **Calendar time** (with timezone) and **Email reminder** (when and at what time), then **Transaction for** the browsed month, on by default, and **Duration**.
+
+**Note** opens as a labeled field in place of its chip. Editing a transaction or a rule uses the same layout, filled in. Its type stays locked when the row belongs to a rule or when editing the rule itself, and the controls that only apply to editing (re-link, **Also update the recurring rule**, **Monthly recurring**, **Also apply to** the browsed month, and the project link) sit below the chips. Cancel asks before discarding a typed name or amount.
+
+Both create forms have a **Create more** switch in the footer that keeps the dialog open for the next entry; it is hidden on phones. **New transaction** keeps the type, accounts, category, date, paid state, and linked debt or savings goal, and clears the amount, name, and note. **New recurring** keeps the type, accounts, category, linked debt, reminders, and duration, and clears the name, amount, note, and day of month.
+
+## Images
+
+Transactions and recurring rules can carry up to 6 images each (JPEG, PNG, WebP, or GIF, up to 10 MB each), such as a receipt or a logo. The first image is the cover.
+
+- **Where to add them:** the **Images** section of the transaction editor, the **Images** card on a rule's detail page, or the **Image** chip of **New transaction**. Drop, paste, or browse. Images save as soon as they upload, apart from the form's **Save changes**.
+- **Lists:** when any row in the Ledger, the Rules list, a category's transactions, or a rule's transactions has an image, the list adds a cover lane before the names. Rows without an image keep the lane empty so names stay aligned. A count shows on covers with more than one image. Hovering a cover previews it; clicking opens the viewer.
+- **Viewer:** arrows and thumbnails move between images, with the name, size, and date added. **Download**, **Set as cover**, and **Remove** (with Undo) act on the shown image.
+- **Rules pass their cover on:** a transaction with no image of its own shows its rule's images, read-only, and its label says they come from the rule. Adding an image to the transaction replaces the rule's cover there. Changing a rule's cover changes it on every such transaction, past ones included.
+- **Rule detail:** the rule's cover replaces the type mark beside its title.
+
+Permanently deleting a transaction or rule also deletes its images.
+
+## Balance and plan forms
+
+Every create and edit form below is a compact dialog (a bottom sheet on phones) with its main fields on top and every other property as a chip under them. The focus starts on the first text field. Cancel asks before discarding a typed name or amount, and an edit form keeps its layout, filled in.
+
+| Form | Fields | Chips |
+| --- | --- | --- |
+| **New account** | **Name**, **Type**, **Current balance** | Currency; **Credit limit** on a credit card account |
+| **New budget** | **Repeats** (Monthly, Quarterly, Yearly or Custom with **Starts** and **Ends**), **Category**, the period's amount, **Name** | **Warn at** a share of the amount (80% by default), **Also email me** |
+| **New debt** | **Name**, **Current balance**, **Payment account** | Debt type, currency, **Original balance**, **Lender**, **Interest rate**, **Minimum payment**, **Payment day**, **Target payoff** |
+| **Add debt payment** | **Amount**, **Pay from** | The debt, the date (Today), **Note** |
+| **New savings goal** | **Name**, **Target amount**, **Savings account** | **Target date**, with 6, 12, and 24 month shortcuts |
+| **Add contribution** | **Amount**, **Deposit to** | The goal, the date (Today) |
+| **Add item** (Forecast) | Expense or Income, **Amount**, **Name** | **Monthly** or **One-off**, the start month, on a monthly item the end month (**No end** by default), **Note** |
+| **New category** | **Name** | **Color** |
+
+**New budget**, **Add debt payment**, **Add contribution**, **Add item**, and **New category** have a **Create more** switch in the footer that keeps the form open for the next entry; it is hidden on phones and never shown when editing. **New budget** keeps **Warn at** and **Also email me** and clears the category, amount, and name, and returns **Repeats** to Monthly. **Add debt payment** keeps the debt, **Pay from**, and the date and clears the amount and note. **Add contribution** keeps the goal, **Deposit to**, and the date and clears the amount. **Add item** keeps the type, recurrence, and start and end months and clears the amount, name, and note. **New category** keeps the color and clears the name.
+
+**Lender** and **Note** open as labeled fields in place of their chips. Debt payments, contributions, and savings targets offer amount suggestions under the amount. **Original balance** stays optional when creating a debt: left alone, the debt starts at its current balance. Except on credit cards and lines of credit, a current balance above the original shows an error on **Current balance** as you type, and **Original balance** opens as a field so you can correct either one.
+
+## Scheduled occurrences
+
+**Archive all** and **Unarchive all** apply to every eligible rule in the Studio,
+whatever list or filter is on screen. Completed rules are not restarted. Either
+every rule changes or none does, and the result says how many changed, how many
+were already in that state, and how many upcoming occurrences were removed.
+After unarchiving, occurrences appear again month by month.
+
+The recurring rule detail's **Schedule** strip shows skipped months in place,
+marked **Skipped** and counted in the legend. Selecting a skipped month undoes
+the skip; so do **Undo skip** in the rule's actions menu (detail header and
+Rules rows, for the browsed month) and **Undo** on the skip toast. Only a rule
+that still runs offers undo: an archived or finished rule shows no
+skipped months. If the skipped month has started, undo restores its occurrence
+as it was, pending or paid, with its edits. If it is still to come, the
+occurrence is added when the month starts.
+
+- A scheduled occurrence is a month of an active rule that has no transaction yet. The rule's start and its limit of occurrences apply.
+- The Ledger shows them in a **Scheduled from rules** group above the day list, filtered like the list (search, type, account, category, origin, week, currency) and ordered by the selected date, amount, or title sort. The **Scheduled** status scope shows only that group, and **All** counts them.
+- **Mark paid** writes the row as paid; **Add as pending** writes it pending; **Skip this month** skips it as on the rule page (not offered for transfers). Balances, debts, and savings update as usual.
+- Scheduled amounts appear on their own line in the summary and are not part of ledger totals or budgets until confirmed.
+- You can look up to 60 months ahead.
+
+## Entering amounts
+
+Amount fields accept either decimal convention: `1.234,56`, `1,234.56`,
+`12,5`, and `12.50` all parse as expected. A single separator followed by
+exactly three digits reads as a thousands separator (`1.500` → 1500).
+Account balances may be negative, which covers overdrafts and drawn credit
+cards.
+
+Deleting a planner scenario requires confirmation naming the scenario and its
+items. Savings progress bars show both
+current funding and the expected progress marker without requiring a hover.
+
+## Linked movements
+- **Debt:** an expense linked to a debt records a payment and lowers the balance when it is paid. Marking it pending or deleting it reverses both; restoring it applies them again once. Relinking moves the payment to the other debt.
+- **Savings:** income linked to a savings goal records a contribution and raises the goal when it is paid. Marking it pending, relinking it, or deleting it reverses or moves the contribution; restoring it brings the same contribution back.
+- Deleting a recurring rule keeps its archive state, category, and debt or savings link. Occurrences removed with the rule return on restore. Skipped months stay skipped. Restoring does not unarchive an archived rule.
+- Deleting a debt or savings goal keeps links on rules and transactions. A payment or contribution against a deleted debt or goal waits until that record is restored.
+- Deleting a debt group keeps its members. Those debts show as ungrouped until the group is restored.
+- Deleting a forecast scenario removes its items; restoring it brings back only those.
+- Only expenses can link a debt, and only income can link a savings goal.
+- Transactions added by a recurring rule take the rule's debt or savings link.
+
+## Routes
+
+| Route | Use |
+| --- | --- |
+| `/finance` | Opens Transactions at `/finance/transactions` |
+| `/finance/transactions` | Transactions: Ledger view |
+| `/finance/transactions/rules` | Transactions: Rules view |
+| `?settings=recently-deleted&list=transactions` | Recently Deleted Transactions |
+| `?settings=recently-deleted&list=recurring` | Recently Deleted Rules |
+| `?settings=recently-deleted&list=budgets` | Recently Deleted Budgets |
+| `?settings=recently-deleted&list=debts` | Recently Deleted Debts and Recently Deleted Groups |
+| `?settings=recently-deleted&list=savings` | Recently Deleted Savings Goals |
+| `?settings=recently-deleted&list=planner` | Recently Deleted Scenarios |
+| `/finance/accounts` | Net position, setup, attention, upcoming payments, and accounts list |
+| `/finance/accounts/:accountId` | Account detail (balance history, linked movements) |
+| `/finance/budgets` | Budgets for the selected month |
+| `/finance/budgets/:budgetId` | Budget detail (pace, history, associated expenses) |
+| `/finance/forecast` | Forecast and planner scenarios |
+| `/finance/debts` | Debts list |
+| `/finance/debts/:debtId` | Debt detail (payoff, payment history) |
+| `/finance/savings` | Savings goals list |
+| `/finance/savings/:goalId` | Goal detail (trajectory, milestones, contribution history) |
+| `/finance/categories` | Categories: the month's money by category (`?filter=`) |
+| `/finance/categories/:categoryId` | Category detail (month totals, transactions, six-month history) |
+| `/finance/recurring/:ruleId` | Recurring rule detail (metadata + generated occurrences) |
+
+Filters, search, sort, currency, and month are kept in the address, so links reopen the same list.
+
+## Native mobile
+
+The mobile app shows one chip row under the Finance title: **Transactions**,
+**Accounts**, **Budgets**, **Forecast**, **Savings**, **Debts**, and
+**Categories**. Transactions opens on a month summary card (net this month,
+share of income saved, income, expenses, what is left to pay, the current net, and where the
+money goes), then the payments your recurring rules still wait on (**Mark
+paid**), then the ledger by day, where each row's check marks it paid or
+pending. Accounts shows net worth by currency (currencies are never summed),
+accounts, savings, and debts. Recurring rules and **Recently deleted** open
+from the **⋯** menu. The mobile app keeps your currency and
+period, and offers the account, savings, debt, budget, and category actions
+your role allows. Linked debt payments and savings contributions work as on
+the web. Forecast totals may combine accounts in different currencies, so they
+are not shown as belonging to the selected currency. Finance pages the app does
+not have, and shared pages, open on the web.
+
+## Usage ideas
+
+- From **Add transaction**, link an expense to a debt or income to a savings goal; you do not need Balances for daily logging.
+- Mark fixed expenses, income, and transfers as **recurring** so you do not forget them.
+- The Studio owner can turn Finance off in Studio settings. While it is off, the app is unavailable to everyone, including Finance entries in Today and the calendar, and recurring reminders stop. Data and member access are kept and return when the app is back on ([Available apps](/concepts/studios#available-apps)).
+
+## Limits
+
+Finance has no plan limits, within [abuse safeguards](/platform/billing-plans).
+
+## Related
+
+- Savings ↔ [Goals](/apps/goals) (product bridge)
+- The header tabs and the command palette expose the same seven Finance sections
+
+## Undo after deleting
+
+Deleting a transaction, recurring rule, debt, debt group, savings goal, budget,
+planner scenario or planner item offers Undo. A recurring rule is restored with its occurrences and ledger effects.
+Unlinking a savings rule can be undone only while the rule is still
+unlinked. Finance accounts cannot be restored.
+
+### Transactions without a day and collapsible groups
+
+Choose **No day** in a transaction's date menu to record it in the selected month. These transactions appear first in a **No day** group, ahead of scheduled and dated rows, and stay included in monthly totals and paid account balances. Week filters exclude them. Editing lets you assign a day later or remove it again; generated recurring transactions keep their day, and a transaction needs a day before it can become recurring. **Create more** preserves this choice.
+
+Click a Ledger day header (including **No day**) or a Rules group header to collapse or expand its rows. Groups start expanded; their counts and totals stay visible when collapsed. Keyboard users can focus the header and press Enter or Space.

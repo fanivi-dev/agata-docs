@@ -1,0 +1,90 @@
+---
+title: "What is Agata"
+description: "Product vision: a personal assistant that turns goals into next steps, grounded in a unified studio."
+---
+
+Agata is a **personal assistant** that turns what you want into a plan and supported next steps. It is grounded in a **studio** of day-to-day and work tools. Studios can also **share** selected items — such as recipes, Library items, goals, published notes, and habits — with people who are not members.
+
+## In one sentence
+
+> A personal assistant that turns goals into next steps, grounded in one studio of specialized apps. Now is where it opens; Aura is the agent.
+
+## Who it is for
+
+| Mode | Who | Focus |
+| --- | --- | --- |
+| **Personal** | One person | Full life + productivity; optionally share selected items |
+| **Members / brand** | Studio with members | Collaboration on notes, tasks, projects; share lists without adding every reader |
+
+## The three layers you will see in the app
+
+```txt
+Studio  →  identity + members + billing
+     └── Studio apps  →  tasks, finance, Activities…
+     └── Share     →  Team only or Subscribers
+```
+
+Detail: [Product model](/concepts/product-model) and [Studios, members, and subscribers](/concepts/studios).
+
+## Product surfaces
+
+### Core
+
+- **Inbox** — Notifications (`/@handle/inbox`), Messages (`/@handle/inbox/messages`), and personal Requests (`/@handle/inbox/requests`).
+- **Now** — where Agata opens ([detail](/workspace/now)): the next action and the decisions that wait for you.
+- **Today** — the daily page ([detail](/workspace/today)): Today, Week, and Calendar tabs.
+- **Routines** — training, habits, and time blocks ([detail](/workspace/routines)): the Routines tab of Activities; their categories are Activities categories.
+- **Work** — Projects, Tasks (My tasks), and Tags ([detail](/workspace/projects)). Projects is the entry point. The Tasks list is not the Inbox.
+- **Notes** — rich-text writing and groups ([detail](/workspace/notebook)).
+
+### Apps
+
+- [Goals](/apps/goals) · [Finance](/apps/finance) · [Library](/apps/library) · [Classes](/apps/classes)
+- [Nutrition](/apps/nutrition) · [Activities](/apps/activities) · [Focus](/apps/pomodoro)
+
+### AI
+
+- **Aura** — the Studio's agent, in the center of every member page; conversations live at `/@handle/chat`.
+
+### Platform
+
+- Accounts and sign-in
+- [Plans and billing](/platform/billing-plans)
+- [Connections](/platform/connections) (people network), the Activity log (owners and admins), and [feedback](/platform/feedback)
+
+## How navigation feels
+
+- The side navigation on the left, Aura in the center, and the page you asked for on the right ([Navigation](/getting-started/navigation)). Inbox stays inside the current Studio; Your studios and Subscriptions open in one large dialog
+- **⌘K** to jump between areas
+- Each app can tint the UI with its **theme**
+
+Short guide: [Navigation and shell](/getting-started/navigation).
+
+## First steps
+
+<Steps>
+  <Step title="Enter the app">
+    Sign-in / sign-up. See [Auth](/platform/auth).
+  </Step>
+  <Step title="Open or create a studio">
+    Everything lives under `/@handle/…`. See [First studio](/getting-started/first-studio).
+  </Step>
+  <Step title="Start from Now, or tell Aura">
+    **Now** (`/@handle/now`) shows the next action, and Aura's field below it takes anything you want to say. **Today** (`/@handle/today`) is the daily page: see what is due now, change day if needed, and add a reminder or schedule a task.
+  </Step>
+  <Step title="Explore the apps">
+    Finance, Activities, Notes, and more, depending on what you need today.
+  </Step>
+</Steps>
+
+## Quick glossary
+
+| Term | Meaning |
+| --- | --- |
+| **Studio** | The container for your apps, members, and content |
+| **App** | Domain (tasks, finance…) with routes and a theme |
+| **Account** | Owns Studios directly; each Studio has its own members and billing |
+| **Plan** | Free or Pro — member capacity and AI credits for each Studio |
+| **Quick capture** | Create entities without leaving the current flow |
+
+More: [Glossary](/concepts/glossary).

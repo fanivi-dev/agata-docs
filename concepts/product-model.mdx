@@ -1,0 +1,65 @@
+---
+title: "Product model"
+description: "How Agata is composed: studios, members, apps, and data."
+---
+
+Agata is not a single screen: it is a **studio** with several
+apps that share identity, membership, and shell. A Studio reaches its
+members, who run it, and, for a created Studio that sells, paying
+subscribers, who see only the rows shared with their tier.
+
+## Layers
+
+```mermaid
+flowchart TD
+  U[User] --> P[Studio]
+  P --> T[Members]
+  P --> S[Subscribers]
+  P --> D[Today]
+  P --> W[Work]
+  P --> A[Domain apps]
+```
+
+| Layer | What it decides |
+| --- | --- |
+| **User** | Login, preferences, locale, and direct ownership of Studios. |
+| **Studio** | Identity (`handle`), owned by exactly one user account; personal (members only) or created (members and subscribers). |
+| **Members** | Invited collaborators, seats, and access per area. Billing belongs to the Studio. |
+| **Subscriber** | Paid audience of a created Studio. Sees what is shared with subscribers and its tier reaches, never Team only items. Not a seat. |
+| **App** | Which domain screens and data you use. The owner can turn the optional apps off for everyone ([Available apps](/concepts/studios#available-apps)). |
+
+## Studio apps
+
+| App | Always on | Notes |
+| --- | --- | --- |
+| Work | **Yes** | Projects, Tasks, and Tags; cannot be turned off |
+| Aura | **Yes** | Cannot be turned off |
+| Notes | | Members need access to it; the owner cannot turn it off |
+| Goals, Finance, Library, Classes, Nutrition, Focus | | The owner can turn each off |
+
+**Always-on** here means the app never needs a member app grant. Today and
+Routines are granted per section and cannot be turned off either. The
+owner-controlled switch is separate and sits above permissions: an app turned
+off in Studio settings is unavailable to every role.
+
+## Personal and created Studios
+
+| | Personal | Created |
+| --- | --- | --- |
+| How many | One per account, created at sign-up | Any number, from **New studio** |
+| Plan | Free or Pro | Pro from the first confirmed payment |
+| Membership | Owner plus invited members within capacity | Roles + invitations |
+| Audience | Members only; non-members get a not-found page | Members, plus subscribers while it sells ([storefront](/concepts/studios#storefront)) |
+| Lifecycle | Goes with the account; cannot be deleted or transferred | Pending until paid, paused when Pro ends, can be deleted or handed off |
+| Optional apps | The owner turns Finance, Nutrition, Library, Goals, Classes, and Focus on or off for everyone | Same |
+
+## Limits
+
+Free covers only the personal Studio; every created Studio requires its own confirmed Pro payment and pauses if coverage ends. Member capacity, AI credits, and storage depend on each Studio plan. See [Billing](/platform/billing-plans).
+
+## What the model is not
+
+- There is no useful “account without a studio” for the product: you always operate in a studio.
+- Apps are not separate SaaS products: they share your account and Studio.
+- A subscriber is not a team member. The storefront is not the studio shell.
+- There is no follow relationship, no Public/Private Studio setting, and no public directory of Studios.

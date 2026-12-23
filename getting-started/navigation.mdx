@@ -1,0 +1,443 @@
+---
+title: "Navigation and shell"
+description: "Side navigation, Studio switcher, app tabs, command palette, and detail navigation."
+---
+
+Agata has three zones on every Studio page: the **side navigation** on the
+left, **Aura** in the center, and the page you asked for, the **view**, on the
+right. Aura is always there. A view opens when you pick an app, press **Open**
+on something Aura mentions, or ask her to show you something, and closing it
+gives the center back to Aura.
+
+## Signing in
+
+Opening `agata.in` sends signed-out visitors to `/home`, keeping query parameters such as campaign tags, and signed-in users to **Now** in their **personal Studio** (`/@handle/now`), or to the first app their role can open. A signed-out link with `thread`, `inbox`, `studios`, or `account` goes to sign-in first. Agata always opens your personal Studio, not the last one you visited. If you own it and it is paused, you land on its Billing page instead. `/home` is the public landing page. A signed-out visit to `/@handle` shows the Studio's storefront when it is open ([Studios](/concepts/studios)); any other `/@handle/...` address requires sign-in; one that does not exist shows the not-found page inside the Studio, with **Studio home** and **Search** (⌘K), and the address you asked for under the actions. An address outside any Studio shows a not-found page with **Back to Agata**, which follows the `/` rules, and **Sign in** when you are signed out. A signed-in visit to `/settings` opens the personal Studio's settings dialog at `/@handle/now?settings=general`.
+
+`/` also accepts deep links, all resolved in the personal Studio:
+
+| Link | Opens |
+| --- | --- |
+| `/?thread=<id>` | `/@handle/inbox/messages/<id>` |
+| `/?inbox=requests` | `/@handle/inbox/requests` |
+| `/?studios=subscriptions` | Now with Subscriptions open in the Studios dialog |
+| `/?account=<section>` | Now with that Account dialog section open |
+
+Emails use these links. **Your studios** and **Subscriptions** open as
+sections of one large Studios dialog; they have no separate pages.
+
+## Side navigation
+
+From top to bottom the side navigation holds:
+
+1. **Studio menu.** The Studio's avatar, name, and handle open a menu of your
+   Studios, the Studios you subscribe to, **New studio** when you may create
+   one, **All studios** (the Studios dialog), and **Studio settings**. Each
+   Studio group lists up to three entries: favorites first, then
+   alphabetical order; the dialog holds the rest. The current Studio carries
+   a check mark.
+   **Search** (⌘K) sits beside it.
+2. **New conversation** and **Now**.
+3. **Needs your OK**, only while something waits: up to three decisions and
+   how many there are, with the rest behind **2 more**. A decision opens in
+   the center ([Now](/workspace/now)).
+4. **Chats** with Aura: pinned first, then the latest, and **All chats**. The
+   icon is the app the chat has open beside it, and a chat Aura is working in
+   says what she is doing. A chat opens beside the view it had.
+5. At the foot, **Apps**, **Inbox**, and your account menu, on one line.
+   **Apps** opens a panel with Today, Activities, Work, Notes, Focus, Finance,
+   Nutrition, Library, Goals, and Classes, in the Studio's saved order. Only
+   the apps the Studio owner has on and your role may open. Your level is in
+   the account menu ([Achievements](/workspace/achievements)).
+
+When your role has no Aura in the Studio, the apps take the place of the chats.
+
+In the **Apps** panel, the app on the right carries a side panel mark while
+Aura is beside it, and is selected when it fills the screen. An app the owner turned off in Studio
+settings never appears here, for any role including the owner, and its direct
+URLs redirect ([Available apps](/concepts/studios#available-apps)).
+
+An app's own pages are tabs in the view's header. In a narrow view the row of
+tabs scrolls.
+
+| App | Pages |
+| --- | --- |
+| Today | Today, Week (`/today/week`), Calendar (`/today/calendar`) |
+| Activities | Activities (the day), Routines (`/activities/routines`), Trends, Categories (`/activities/categories`) |
+| Work | Projects, Tasks (`/tasks`, also called My tasks), Tags (`/tags`) |
+| Finance | Transactions, Accounts, Budgets, Forecast, Savings, Debts, Categories |
+| Nutrition | Meals, Recipes, Groceries, Categories |
+| Library | Library, Collections, Categories, Subscriptions |
+| Goals | Goals, Boards, Categories |
+| Classes | Classes, Programs, Categories |
+| A project | Overview, Tasks, Goals, Budget, Focus, Notes, Library |
+
+Transactions holds **Ledger** and **Rules** tabs, and Groceries **To buy** and
+**At home**, above their filter bars.
+
+**Inbox** opens a compact panel pinned to the left edge of the screen, over the
+side navigation, without changing the page or URL. Its **Notifications**,
+**Messages**, and **Requests** tabs share one header with expand and close
+actions. Closing returns focus to the trigger. Its pending indicator signals
+known unread notifications or attention tasks, not a combined message and
+request total; unavailable counts are not presented as zero.
+
+**Expand** opens the selected Inbox destination as a view: Notifications at
+`/@handle/inbox`, **Messages** at `/@handle/inbox/messages` (this Studio's
+conversations plus your personal subscriber conversations), and **Requests** at
+`/@handle/inbox/requests` (personal connection requests and Studio invitations
+in every Studio). Threads open at `/@handle/inbox/messages/:threadId`.
+
+**Account** in the account menu opens the Account dialog with **Personal
+details**, **Security**, **Preferences**, and **Connections**; it has no
+separate pages and keeps the current Studio URL. **⌘,** / **Ctrl+,** and
+**User preferences** in the command palette open Preferences directly.
+**Studio settings** is a dialog over the current page. The **Activity log**
+(owners and admins), **Plan & usage**, and **Recently deleted** are its
+sections, also in ⌘K. Recently deleted opens on every deleted item, grouped by
+the day it was deleted; its module chips show how many items each module holds
+and filter the list in place (`?settings=recently-deleted&module=<module>`).
+**View list** opens that module's own list to search, restore, or delete
+permanently (`&list=<list>`), and each app's toolbar menu opens it on its own.
+
+**Close sidebar**, beside the Studio's name, collapses the side navigation to a
+3rem icon column with tooltips. There, **Needs your OK** shows its count and
+opens every decision with its answers, so you can settle them without leaving
+the view; **Chats** carries a dot while Aura works, and brings the names back.
+**Open sidebar** brings it back (**⌘B** /
+**Ctrl+B** does both). A title cut short in the open navigation, such as a
+chat's, shows in full in a tooltip. Agata remembers whether it was open. Below 1440px it collapses
+by itself while a view is open beside Aura, and comes back when you close it.
+
+Subscribers see **Home** and a **Shared** group of the catalog sections the
+Studio shares with them, minus any app the owner turned off. Sections open at
+`/@handle?tab=<section>`, without Aura.
+
+If Studio access is still loading after ten seconds, the shell offers
+**Reload studio**. Access remains gated while loading; reloading does not bypass
+permissions. Interface text, month and weekday names, and relative dates use
+the language the interface shows, independently of regional date and time
+conventions. Lists, date fields, date pickers, and the Preferences preview show
+dates in the same format.
+
+## Aura and the view
+
+| You want to | Do this |
+| --- | --- |
+| See a page | Pick the app, press **Open** in the chat, or ask Aura |
+| Keep it and open another | **+** over the view, then pick an app |
+| Hide the view | **Close the view**: Aura returns to the center, and the tabs wait |
+| Give the page the whole screen | **Fill the screen**: the page works on its own, with a short Aura field at the bottom |
+| Make one side wider | Drag the line between them, from 1440px |
+| Write to Aura from anywhere | **⌘J** / **Ctrl+J** |
+
+### Tabs
+
+The row over the view holds the pages you keep open, like a browser. The tab in
+front is the page you see, and the address, Back, and reload follow it.
+
+| You want to | Do this |
+| --- | --- |
+| Open a tab | **+**, then an app. Aura also opens what you ask to see in a new tab |
+| Switch | Click a tab, or move with the arrow keys and press Enter |
+| Close a tab | Its ×, a middle click, or Delete while it has the focus |
+| Go somewhere else in the same tab | Use the side navigation, a link, or ⌘K |
+
+- **Aura follows the tab in front.** Her field shows its page, or the record
+  open in it, as soon as you switch, and "this one" means that record.
+- A page that already has a tab comes to the front instead of opening twice.
+- Closing the last tab closes the view.
+- Tabs are saved in this browser for each Studio. A new window starts with the
+  latest ones and then keeps its own.
+- Phones show one page at a time, without the row.
+
+Each conversation remembers the view it had, in this browser, and opens beside
+it again.
+
+The two sides follow each other:
+
+- **What Aura names or changes is outlined in the view.** What she adds or
+  changes opens there when a view is already open, and what she added has
+  **Undo** in the chat. What Aura only mentions gets a card with **Open**.
+- **What you open or pick appears in Aura's field.** Pick three items and say
+  "put these in order, shortest first". Remove the token to leave it out.
+
+Where they fit depends on the width:
+
+| Width | What you see |
+| --- | --- |
+| From 1440px | Side navigation, Aura (440px), and the view |
+| 1100 to 1439px | The same, with the side navigation as icons and Aura at 400px |
+| 768 to 1099px | Aura or the view, with a switch on top |
+| Below 768px | The same switch, and the side navigation behind a menu |
+
+A training in progress and the Studio's public page keep the window to
+themselves. Without permission to run Aura, and while **View as** is on, pages
+fill the center as they do expanded, with no Aura field.
+
+## Switching apps
+
+Move between apps from the side navigation or ⌘K; you stay in the same
+Studio. Apps the owner turned off, and those your access does not include,
+are not offered:
+
+| App | Opens on |
+| --- | --- |
+| Today | `/@handle/today` |
+| Work | `/@handle/projects` (tabs: Projects, Tasks, Tags) |
+| Notes | `/@handle/notes` |
+| Finance | `/@handle/finance` |
+| Activities | `/@handle/activities` |
+| Nutrition | `/@handle/nutrition` |
+| Library | `/@handle/library` |
+| Goals | `/@handle/goals` |
+| Classes | `/@handle/learning/classes` |
+| Focus | `/@handle/focus` |
+
+Each app has its own accent color.
+
+## Command palette (⌘K)
+
+Create anything, find a task, project, or note, jump to any area, or ask Aura from one box. Ideal when you already know what you want.
+
+**C** opens the palette with the current area's creation type selected. **?** opens the shortcut cheatsheet.
+
+Product detail: [Command palette](/workspace/command-palette) and [Keyboard shortcuts](/workspace/keyboard-shortcuts).
+
+## Detail navigation
+
+A page shows its app and the app's pages as tabs in the view's header; on
+phones they are chips below the title. Detail pages use breadcrumbs:
+the area, the parent section when needed, and the current record. When a record has other items in its collection, its
+breadcrumb
+can offer up to 10 siblings; a collection may group them under headings with an icon each, as the Activities routine switcher does by kind.
+
+## Page titles
+
+Every Studio page names itself in the browser tab and history: **{page} | Agata** (for example "Week | Agata" or "Budgets | Agata"), and on a detail page **{item} · {page} | Agata** (for example "Replace the furnace filter · Tasks | Agata").
+
+## Opening items
+
+An item opens its own page in the view, wherever you click it: tasks, notes and
+subnotes, Library items, habits, goals, recipes, Activities trends, workout
+routines, pantry items, Focus timers, and Finance records. Beside Aura she stays
+in sight and knows which one you mean. The page has its own address, so you can
+reload it, share it, or open it in another tab, and browser Back returns to the
+list with its view and filters.
+
+A planned meal opens Meals on that week, a shopping list opens store mode, and a
+project deadline opens the project. Reminders open their edit panel in place.
+Payments and individual meals keep their inline editors.
+
+## Mobile
+
+On narrow screens (below 48rem) one bar on top holds the menu, the switch
+between **Aura** and the open view, and the chat's ⋯ menu. The menu is the
+whole side navigation, Inbox and Search included; **Apps** opens over its row. There is no bottom bar:
+Aura's field takes that place, and a page's create button is a plus beside its
+title. Product content is the same; the chrome changes.
+
+The mobile app keeps its own tab bar. Its tabs are **Today**,
+**Work**, **Notes**, and **Inbox**, plus a **Search** tab that searches,
+jumps, and creates like the web command palette; on iOS it is the system
+search tab. The tab bar tint follows the active tab: Today orange, Notes
+pink, the rest violet. Every tab header shows the active Studio, which opens
+the **Studio sheet**, then **Create** (+), which opens **Quick capture**, and
+your avatar, which opens the **Account sheet**. Quick capture adds a task, a
+note, or a reminder from one title field, with optional chips (for a task:
+date, project, priority, **Keep visible**, and tags; for a note: group and
+tags; for a reminder: day and time, and repeat); it stays open for the
+next item. The Studio sheet replaces the web sidebar. It shows the Studio with
+**Switch**, then **Studio home** (native) and **Studio settings** (owners and
+admins; opens on the web), then every app the member can read as tiles in the
+web's groups: Workspace (Today, Activities, Work, Notes, Focus), Apps
+(Finance, Nutrition, Library, Goals), and Learn and AI (Classes, Aura). Aura
+carries the external mark because it opens on the web. Apps with no native
+screens open on the web inside the app; sign in there if asked. An app opened
+from the sheet or from Today has its own back button, which returns to where
+you were. **Switch** lists
+your Studios. A pending or paused Studio you own opens its plan on the web.
+**All studios** opens the web Studios dialog with Subscriptions and new Studios.
+
+**Studio home** is a native screen (`/home`) with the Studio's logo, name,
+handle, **Personal** for the personal Studio, and member count. For the owner it opens with a day card
+(a greeting, how many tasks still need you today, a progress ring, the Now and
+Next items, **Open Today** and **New task**). Then come **Needs you** (your
+open tasks, high priority ones flagged, and **My tasks**), **Projects**, **Goals**, **Across your Studio**
+(one line per app you can read), and **Sharing** (how many projects are for
+subscribers and how many are Team only, with **View as visitor** and **Manage visibility**,
+both on the web). Other members see the same page without the day card and
+Sharing. Studio settings and the View as control stay on the web.
+
+Today is **Your day** and **Track**. A strip of the week's days shows each
+day's progress as a row of segments, filled for what is done. The ring card
+shows how much of the day is done, with your habit, check-in, and focus
+streaks, and opens **Progress**: the week's done count by day, streaks with
+their records, focus time, tasks done, and the next milestones. **Your day**
+lists **Anytime** items, the items done **Earlier**, and what comes later; a
+**Now** line between them shows how long you are free and offers **Plan
+this time**, which opens a reminder at that time. **Track** has one row for
+each of Loose ends (**Review**), Check-in, Meals, Money (**Mark paid**), Focus
+(**Start timer**), and Goals, each when the Studio can read it. **Review**
+opens all tasks on **Overdue**, or on **Due today** when none is late. **Check in**
+opens a short sheet for sleep, training, and your day. **Week** starts with
+the weekly goal and a summary line (planned, habits, money due), then loose
+ends, a
+week-at-a-glance grid with a row for each app and a column for each day, and
+the plan by day; its **⋯** menu holds Schedule task, Sources, Recently
+deleted, and Email reminders. Day, Week, and Calendar keep source filters,
+task scheduling, weekly goals, reminder editing, and deleted-reminder
+recovery.
+
+Search covers readable tasks, projects, and notes, filtered
+by kind, and opens their native detail routes; before you type it lists what
+you can create and every app to jump to, with Studio home. Work opens on
+**Tasks**, **Projects**, and **Tags** segments. Tasks has scope chips (All,
+Mine, Due today, Overdue, Favorites, Filters) and groups **Keep visible**,
+Overdue, Today, and Upcoming, with the tasks done today folded at the end.
+**All tasks** adds search and filters, with scope chips (All, Assigned to me,
+Due today, Overdue, Favorites, Open); `/work/tasks?scope=overdue` opens it on a
+scope. Opening a project shows its **project workspace**: an **Overview** with a
+progress summary (tasks done, in progress, and to do; days left; goals on
+track; spent against plan; focus this week), what is overdue, the apps linked
+to the project by plan, resources, and reference, and the next tasks. Section
+chips (Overview, Tasks, Goals, Budget, Focus, Notes, Library) open the
+matching list narrowed to the project, with **Show all** to widen it: tasks,
+goals, notes, and library items linked to it, and its money movements (the
+month summary hides while narrowed). Focus opens all timers, because timers
+have no project filter. The status tag (In progress, Done, Archived) comes
+from the project's tasks and its archived state; projects have no stored
+status. The board and timeline open on the web. Notes has scope chips
+(All, Pinned, Drafts, Archived) and closes with Groups, Tags, and Recently
+deleted. A note shows its body as read-only plain text; its author renames it
+from **⋯** and sets its type and status under its details. Formatting and image
+editing keep the web editor, one row away. Work and Notes also provide native
+lists, detail, metadata, and recovery; advanced planning and other documented
+owner-specific flows keep their web routes. **Create**
+offers the capture types the member can write, named as in the web palette,
+and opens each in its native create screen (Finance opens its movement form,
+Nutrition its meal log, Activities the check-in, and **New routine** the routine
+create flow); the owning screen checks access again.
+
+Inbox is a tab whose badge counts the rows that need you: **Must do** tasks,
+pending requests, and unread conversations. Unread notices are not counted.
+Its **Notifications**, **Messages**, and **Requests** segments carry their own
+counts. Notifications groups **Must do** (tasks you keep visible, with
+**Done**, **Tomorrow**, and **Stop keeping visible**), **Waiting on you**
+(requests with **Accept** and **Decline**, and unread conversations), and
+**Notices** (with **Mark all read**), then links to the notice archive on the
+web. A Studio invitation names who invited you. Without a connection, Inbox
+keeps what loaded last under a **No connection** banner, and answers wait
+until you are back online. Links at the end of Messages and Requests open all conversations and all
+requests and connections. Notification, message, and request links open
+the matching native screen; Aura, Studio settings, and message labels open
+on the web.
+
+Every app outside the tab bar uses one frame: a top bar with back, search,
+a **⋯** menu, and **+** for the main action; the title with a one-line
+summary; period arrows where the app has a period; and a row of section chips.
+The app's own accent colors the bar and chips. Secondary actions, such as
+**Recently deleted**, links to categories, and "on the web" actions, live in
+the **⋯** menu.
+
+Activities is in the Studio sheet's Workspace group when the member can read
+it; Routines is no longer a separate entry. Activities opens the day
+(`/activities`), the same hub as the web: a check-in card, today's plan with a
+24-hour bar and its **Now** block (**Start training**, **Mark as done**), this
+week (sleep, your day, training, habits), and a week grid for each habit. Its
+chips are **Today**, **Routines**, **Trends**, and **Categories**; **Recently
+deleted** and the member picker are in the **⋯** menu. The native **Routines**
+list (`/activities/routines`), routine detail (`/activities/routines/:activityId`),
+**New routine** with a kind control (`/activities/routines/new`), guided training
+(`/activities/routines/train/:workoutId`, also `?session=` to correct a logged
+session) follow the web paths; a training's sessions are listed in its detail.
+Routine detail keeps the day's actions on the page; **Edit steps**, **Edit
+schedule**, archiving, **Reset history**, and **Delete** are in its **⋯**
+menu. **Edit exercise** opens from a step's pencil on a training's detail or
+from a step in **Edit steps**, and changes the exercise's name, step type,
+measure, usual dose, instructions, and caution for every day that uses it;
+its photos and videos are still added on the web.
+Trends and value logging, observations, categories, and record recovery are native too.
+Its subject picker
+offers the signed-in member and Studio members whose membership grants Activities
+access. The full web experience remains available. Focus opens native timer
+lists and details, timer editing, pinning, primary selection, duplication,
+archive and recovery, phase controls, and session history; a session shows its
+round ("Round 2 of 4"). The running timer
+reconciles elapsed time when the app returns to the foreground; phase sounds
+and background notifications remain web-only.
+
+Finance has one chip row: **Transactions**, **Accounts**, **Budgets**,
+**Forecast**, **Savings**, **Debts**, and **Categories**. Transactions opens
+with a month summary card (net, share saved, income, expenses, and where the
+money goes), the payments your recurring rules still wait on (**Mark paid**),
+and the ledger by day, where each row's check marks it paid or pending.
+Recurring rules and **Recently deleted** open from the **⋯** menu. Accounts
+shows net worth by currency, accounts, savings, and debts. Finance record
+detail URLs that do not have a dedicated native route open on the web.
+Nutrition has chips **Meals**, **Recipes**, **Groceries**, and
+**Categories**, with native Meals and plans, Recipes, Pantry, store mode, and
+Recently Deleted lists. Groceries splits into **To buy** and **At home**;
+an item another member added by hand shows **Added by** and their name. Both
+follow your access to the Studio. Shared plan links,
+recipe image generation, and protected media playback continue on
+the web. Goals has chips **Goals**, **Boards**, and **Categories**,
+and each goal card names its next open milestone;
+Library has **Library**, **Collections**, and **Categories**, a status chip
+for every item status (Saved through Abandoned), and rows that count finished
+chapters, episodes, tracks, or parts; Classes has
+**Classes**, **Programs**, **Learn**, and **Categories**. Finance, Nutrition,
+Goals, and Library keep **Recently deleted** in the **⋯** menu.
+
+Today includes native Now/Up next, week tracking, and bounded summaries from
+accessible apps; linked items open their native destination where available
+and otherwise open the owning web route. Calendar includes upcoming and sent
+reminder emails, restore, and role-gated permanent reminder deletion. A Today
+routine opens its native Activities routine detail; permanent routine deletion
+stays on the web for its protected-media cleanup.
+
+The Account sheet shows your name, username, and email. **Preferences** is
+native: Language (Automatic, English, Spanish) and Time zone (Automatic, UTC)
+are saved to your account, so the web uses the same values, and Automatic
+follows the device. **Theme** (System, Light, Dark) stays on the device, like
+the web user menu. Personal details, Security, Connections, and Help and docs
+open on the web; rows with an arrow open on the web. Pending Studio invitations are answered in Inbox › Requests,
+as on the web. New accounts start from **Create account** on the native
+sign-in screen, which opens web sign-up; return to the app to sign in.
+**Forgot password?** opens the web password-reset flow. When the session
+expires, the app returns to sign-in with a notice.
+
+With the app installed, `https://agata.in/@handle/...` links open it when your
+phone has verified the link; otherwise they open on the web. If you are signed
+out, sign in to the app first and the link opens; after 30 minutes, open the
+original link again.
+
+Links to Today, Work, Notes, Focus, Finance, Nutrition, and Activities pages
+open in the app when the Studio is yours and you have access to that app.
+Other pages, filters the app does not have, and shared pages open on the web,
+where you may need to sign in separately.
+
+### Not on the phone yet
+
+The native screens leave out a few things for now:
+
+- A notice when someone joins your Studio as a viewer.
+- How many tasks were planned on **Tasks done** in Progress, and the best
+  check-in and focus streaks.
+- The planned training's name and time in **Check in**.
+- How long a goal has gone without progress.
+- The meals a recipe is planned for on recipe rows.
+- The start and end of a free slot when **Add here** opens the routine form.
+
+The refreshed native screens also drop a few controls on purpose; use the web
+for them. Goals, Classes, Finance Accounts, and Focus have no search or status
+filter. A task's subtask has no **Remove**, and a task comment is edited from
+its row's **⋯** menu. Another member's Activities week shows only the Sleep and
+Your day cells.
+
+## Locales
+
+- `en` (default) and `es`
+- Locale-aware navigation in the app
+- Concept: [Language and time zone](/concepts/locale-and-i18n)
+
+Navigation and the command palette show only Studio areas the acting viewer can read, including the always-on apps. Today, Week, and Calendar are separate grants. A denied deep link opens a forbidden page; content is not mounted behind an access overlay. When Studio access is lost, the shell names the Studio and directs the person back to Studios or to its owner for help.

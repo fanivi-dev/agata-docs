@@ -1,0 +1,75 @@
+---
+title: "Glossary"
+description: "Agata product terms in one place."
+---
+
+| Term | Short definition |
+| --- | --- |
+| **Agata** | Personal assistant grounded in a Studio of connected apps |
+| **Studio** | The container for apps, members, and content, and the public identity (`handle`). Owned directly by one account. Studio page: `/@handle`. Formerly called **workspace** |
+| **Personal Studio** | The one Studio every account gets at sign-up. Free or Pro, members only, never sells; deleted only with the account. Signed-in `/` opens it at `/@handle` |
+| **Created Studio** | Any other Studio. Pro from its first confirmed payment; has members and subscribers |
+| **Storefront** | What non-members, signed out included, see at `/@handle` while a created Studio sells: hero, tiers with Join, and locked teasers. Derived, never configured ([detail](/concepts/studios#storefront)) |
+| **Subscriber** | Paid audience of a created Studio. Not a member and takes no seat. Sees what is shared with subscribers and its tier reaches, never Team only items |
+| **Visibility** | Who can see an item: **Team only** (the default) or **Subscribers**, optionally from a minimum tier. Members see items in the areas they can open. A personal Studio, or a Studio with no active tier, shows no audience control |
+| **Private chat** | An Aura chat only its author can open. Chats start private; the author can share one with the team and make it private again. The only private content in a Studio |
+| **Role** | A member's Studio role: **owner**, **admin**, **editor**, **viewer**, or the expiring **auditor**. A per-area role can only lower it ([detail](/concepts/studios#members)) |
+| **Former member** | Someone removed from a Studio. Their content stays; their assignments show **Former member** until reassigned |
+| **Membership plan** | Owner-defined subscriber plan, also called a tier (EUR, monthly or yearly, with the shared catalog and optional owner chat). A higher tier includes the lower ones. Distinct from the Agata Free/Pro plan |
+| **Inbox** | Studio attention inbox at `/@handle/inbox`: Studio Notifications, Messages (current Studio plus personal subscriber conversations), and personal Requests |
+| **Handle** | Stable Studio slug, unique in the shared username namespace. Personal Studio: username plus four digits (`@alex2346`). Renaming preserves it. Studio apps: `/@handle/<app>`; public page: `/@handle` |
+| **App / mini-app** | Domain with its own routes (tasks, finance, Activities…) |
+| **Shell** | Shared chrome: side navigation, Aura, the view and its header, ⌘K |
+| **View** | The app page open on the right, beside Aura. One at a time; it can fill the screen |
+| **Now** | Where Agata opens, at `/@handle/now`: the next action and the decisions that wait |
+| **Aura** | The Studio's agent, in the center of the shell; conversations at `/@handle/chat`. Always-on |
+| **Today** | Workspace app for the day. Tabs: Today, Week (`/today/week`), Calendar (`/today/calendar`) |
+| **Routines** | The Activities tab at `/activities/routines` for training, habits, and time blocks; their categories are Activities categories at `/activities/categories` |
+| **My tasks** | The Work tab labeled **Tasks**, at `/@handle/tasks`: tasks across every project, with scopes such as **All** and **Mine**. Not the Inbox and not Now |
+| **Project** | Work container; tasks belong to a project |
+| **Tag** | Reusable label for tasks, managed in Work |
+| **Activity** | A training, habit, or time block from Routines (distinct from a one-off task). Today, Week, and Calendar group them under **Activities** with the flame icon |
+| **Notes / note** | Rich-text writing and note metadata |
+| **Week** | The **Week** tab of Today (`/today/week`): a Mon–Sun view of everything dated that week, with the weekly goal; not an Activity, Goal, or a planned meal in Nutrition |
+| **Document** | The text of a task or note |
+| **Quick capture** | Create something without leaving the current screen |
+| **Plan** | Free or Pro for each **Studio**: member capacity and AI credits. Pro adds paid add-ons for extra members and AI credits. Selling memberships requires Pro |
+| **Plan limit** | Member capacity or the AI credit allowance of a Studio's plan. Studio content (tasks, projects, notes…) is unlimited, within abuse safeguards |
+| **Available apps** | The owner's switches that turn optional apps on or off for everyone in a Studio ([detail](/concepts/studios#available-apps)) |
+| **Activity log** | A Studio's sensitive action history (`/@handle/now?settings=activity`), also called the audit log; owners and admins only — the Auditor role does not see it |
+| **Connection** | Bidirectional person link used to speed member invites. Grants no Studio access |
+| **App theme** | Visual tint per app |
+
+## IDs you will see in URLs
+
+| Segment | Example |
+| --- | --- |
+| `handle` | Unique slug in Studio apps (`/@handle/<app>`) and the Studio page or storefront (`/@handle`) |
+| `/@<id>` | A Studio without a handle |
+| `/@handle/projects/:id` | Shared project (metadata only) |
+| `/@handle/nutrition/recipes/:id` | Shared recipe |
+| `/@handle/nutrition/plans/:id` | Shared meal plan |
+| `/@handle/library/:id` | Shared library item |
+| `/@handle/library/collections/:id` | Shared library collection |
+| `/@handle/goals/:id` | Shared goal |
+| `/@handle/nutrition/meals/:dateKey` | Shared meal day |
+| `/@handle/notes/:id` | Shared published note |
+| `/@handle/goals/boards/:id` | Shared board |
+| `/@handle/activities/routines/:id` | Shared routine (a habit, or a training with its steps) |
+| `/@handle/inbox` | Studio Inbox: Notifications |
+| `/@handle/inbox/messages` | Messages subpage |
+| `/@handle/inbox/requests` | Personal Requests subpage |
+| `/@handle/inbox/messages/:threadId` | Message thread inside the current Studio shell |
+| `/` | Signed-out: `/home`. Signed-in: the personal Studio; `?thread=`, `?inbox=requests`, `?studios=subscriptions`, and `?account=` deep-link inside it |
+| `/settings` | Signed-in redirect to the personal Studio's settings dialog |
+| `/home` | Public landing page |
+| `/@handle/now?settings=memberships` | Owner audience: Connect, plans, subscribers |
+| `:id`, `:projectId`… | One task, project, or note |
+| `:dateKey` | A day, `YYYY-MM-DD` |
+
+## Related
+
+- [Product model](/concepts/product-model)
+- [Plans](/platform/billing-plans)
+- [Memberships](/platform/memberships)
+- [Messages](/platform/messages)

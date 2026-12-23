@@ -1,0 +1,374 @@
+---
+title: "Projects"
+description: "Plan and track Studio work: project views, visibility, epics, Focus periods, and categories."
+---
+
+**Projects** are where work happens. Every task belongs to one, and Projects is
+the Work entry point in the Studio tabs.
+For tasks across all projects, use the **Tasks** tab ([My tasks](/workspace/tasks)).
+
+The project collection changes grid/list and selection mode immediately over
+the loaded page, preserving that page. Filters and sorting update the requested
+controls immediately while matching project results load. Search retains its
+debounce. Pending results use the destination layout and hide bulk actions;
+changing the dataset clears selected records. Numbered pagination selects the
+requested page immediately and stays usable while matching rows load. Project
+detail view switching continues to use local presentation history.
+
+Project card bars use task status colors: green for completed tasks, purple for
+in-progress tasks, red for overdue tasks, and the empty track for the rest. The
+project identity color does not change these status colors. Projects without
+tasks show a neutral bar. Up to 14 tasks, each bar is one task; past that, each
+bar stands for several tasks, and a scale chip (**×3**) beside the meter says how
+many, with the total in its tooltip. Below the meter, the card (and the list's
+**Tasks** column, and the phone card) counts the tasks per status, each after
+its status mark in the board's colors: to do, in progress, and done. Canceled
+tasks are not counted and do not count toward progress.
+
+## What you can do
+
+- List projects in a **dense grid** or a **list grouped by status**
+- Filter by scopes (All / In progress / Overdue / Completed) and search. Search matches the start of words in the project name, description, categories, epics, and comments; every word must match, and results rank by relevance; the title counter reflects the filtered total. **Overdue** is a project with at least one open top-level task due before the viewer's today (not archived, not a template, not canceled). It is not the project's own deadline, so an overdue project can have a deadline still to come; the card and list badge therefore name the count (**2 overdue tasks**), and the deadline itself turns red only once its date has passed. Deadline filters (this week, this month, no date) stay separate, and a project can be both in progress and overdue.
+- Show archived projects from the **More** filter (**Archived**).
+  It lists only archived projects, with an **Archived**
+  badge; removing the filter chip returns to active projects.
+- Refine the list by priority, progress, deadline, or category.
+- Sort from **Display** by date created, last updated, deadline, name, or progress; the button beside the field flips the order (Newest/Oldest, Soonest/Latest, A → Z/Z → A, Highest/Lowest). **Reset** restores the grid sorted by newest created.
+- Create, pin, and mark default
+- **Select projects** from the list page menu to pin, unpin, archive, or unarchive many projects at once (`PATCH /projects/batch-state`, up to 50 per request; Undo in the toast), or delete them (Undo restores them all). Projects that could not change, such as the default project, stay selected
+- Archive or unarchive from a card's `…` menu; the toast offers **Undo**
+- Opening a project from the web app (the projects grid or table, search, the command palette, links, and Aura) lands on **Tasks**, where you switch between **Board**, **List**, and **Timeline**; **Overview** sits first in the project sidebar
+- Open a task from the board or list in a **large centered dialog** over the project
+- Switch the work scope between **Active work** (default), **All work**, and a [Focus period](#focus-periods); group tasks into optional [epics](#epics)
+- Group the board by status or priority, and hide board columns you do not use (saved per user)
+- Create, edit, and delete comments from the detail; **Overview** lists the newest 50 comments in chronological order, and **Show earlier comments** loads older ones
+- Duplicate, pin, archive, or restore from the detail `…` menu (archive offers undo in the toast); delete from the same menu (the project moves to Recently Deleted at once, with **Undo** in the toast)
+- Deleting moves the project to **Recently Deleted Projects** with its tasks, comments and related-work links. Its live tasks go to Recently Deleted with it, so they leave My tasks, counts, search and pickers (goal links, tags), and their must-do pins are removed. Restoring the project brings back exactly the tasks deleted with it; a task deleted on its own before stays in Recently Deleted. Tasks of a deleted project are not listed in **Recently Deleted Tasks** and cannot be restored on their own. Search and paginate deleted projects from the list toolbar, then restore the same project with its prior archive state or permanently delete it after confirmation. Each row shows when the project was deleted and when it will be permanently deleted — projects are purged automatically 30 days after deletion, together with their tasks. Restore remains subject to the Studio's abuse safeguards.
+
+## Creating a project
+
+**Create project** opens a compact **New project** dialog, or a bottom sheet on
+phones. **Name** is the only labeled field. Who can see it, description,
+priority, color, and categories are chips that show the property's name or value
+and open their picker in place. **Cancel** sits beside **Create project**, and
+closing the dialog with a typed name asks before discarding it.
+
+## Who can see it
+
+**Who can see it** is chosen when you create a project and in project details:
+
+| Setting | Who sees it |
+| --- | --- |
+| **Team only** (default) | Studio members with Tasks access |
+| **Subscribers** | Studio members with Tasks access and paying subscribers, optionally from a minimum tier, on the Studio page and at `/@handle/projects/:id` |
+
+The creator, the owner, and Work admins can change this setting, and the
+default project always stays Team only. A personal Studio, or a Studio with
+no active tier, shows no audience control. The Studio
+page shows **Subscribers** projects to subscribers as metadata only (name,
+description, progress); task names, assignees, comments, documents, and focus
+snapshots never leave the workspace. A subscriber opening
+`/@handle/projects/:id` sees that summary; members get the workspace project
+at the same URL. Anyone else who opens it while the Studio sells sees the
+[locked card](/concepts/studios#locked-rows) with the project's name,
+description, and the tier that includes it.
+
+## Routes
+
+| Route | Use |
+| --- | --- |
+| `/projects` | List (grid or list) |
+| `?settings=recently-deleted&list=projects` | Recently Deleted Projects: searchable deleted projects; restore or permanently delete |
+| `/projects/:projectId` | Overview: the summary card, **In this project**, comments, project activity, and the project details panel |
+| `/projects/:projectId/tasks` | Tasks; `?view=board\|list\|timeline` selects the view |
+| `/projects/:projectId/goals` | Goals linked to the project |
+| `/projects/:projectId/budget` | The budget's current period and its linked transactions; `?view=periods` lists every period, `?period=` opens one |
+| `/projects/:projectId/focus` | Focus on the project; `?period=week\|month\|all&date=YYYY-MM-DD` selects the period |
+| `/projects/:projectId/notes` | Notes linked to the project |
+| `/projects/:projectId/library` | Library items linked to the project |
+| `/projects/:projectId/tasks?scope=all` | Tasks showing All work |
+| `/projects/:projectId/tasks?period=:periodId` | Tasks scoped to one Focus period (open or closed); a period that does not resolve shows **Focus period not found** |
+| `/projects/:projectId/tasks?epic=:epicId\|none` | Limits the scope to one epic, or to tasks with no epic |
+
+## Overview
+
+Overview opens with a summary card: the days left to the deadline (or how many
+days late), the start and deadline dates, then tasks done, goals on track,
+spending against the project's budget, and focus this week, with a tasks meter
+and **Details** (done, overdue tasks, goals at risk, money left, focus in
+total). A band names the most overdue open task with **Open task**, and another
+names the at-risk goal nearest its target with **Open goal**.
+
+**In this project** has one row per app, each with a one-line summary that
+opens in place: **Tasks** (open by default: the next open tasks by due date and
+**All tasks**), **Goals** (linked goals with their progress), **Budget**
+(spent, planned and left), **Focus** (this week and in total, with **Start
+timer**), **Notes**, and **Library** (the linked items). A row is left out when
+you cannot open that app or the Studio hides it. Comments and project activity
+follow, and links the rows do not cover (recipes, check-ins) stay under
+**Studio links**. The project details panel sits beside them.
+
+## Project pages
+
+Each page opens with one filter bar and uses the project's links:
+
+- **Goals** lists the goals linked to the project with their status, target
+  date and progress, in **All**, **On track**, **At risk** and **Completed**
+  tabs with search; each row also counts its linked tasks next to its
+  milestones. **Link goal** picks an existing goal; **New goal** creates a
+  goal with a title and links it at once. Rows open the goal in Goals.
+- **Budget** sets one budget per project (**Set budget**, or **Edit budget** in
+  More; **Remove budget** clears it). **Repeats** picks **Monthly**,
+  **Quarterly**, **Yearly**, **Once** (one amount for the whole project) or
+  **Custom** (one date range), with an amount, a currency, a start date and an
+  optional end. Each month, quarter or year keeps its own record: changing the
+  amount applies from the current period on, so closed periods keep the plan
+  they had, and changing **Repeats** starts a new budget. **Carry over** (off by
+  default) adds what a period left unspent to the next one; overspending never
+  carries. **Warn me at** sends the budget's creator one notice in Inbox
+  per period when spending reaches that share of the plan, plus an email when
+  **Email** is on.
+  - **Transactions** shows the selected period: arrows (a month picker for
+    monthly budgets) move between periods, and the summary shows what is left
+    or over, spent of planned and the share used. **Details** adds a chart of
+    spending per period against the plan, spending by category, what was
+    planned and carried in, and income. Spending counts expenses in the budget's
+    currency; income and other currencies are shown apart and never subtracted.
+    The linked transactions of that period are listed by month.
+  - **Periods** lists every period by year with its status, a meter colored by
+    state (on track, near the limit, over), what was carried in and what was
+    left or overspent. A row opens that period.
+  - **Link transaction** picks an existing transaction; **Add transaction**
+    opens Finance's form and links the new transaction to the project. A row
+    opens the transaction in Finance, and its unlink action removes the
+    transaction from this project, with Undo. Duplicating a project does not
+    copy its budget.
+- **Focus** shows the time focused on the project or its tasks this week, this
+  month or all time, with the previous and next period, a daily chart and time
+  by task in **Details**, and the sessions by day. **Start timer** opens Focus.
+- **Notes** and **Library** list the linked notes and library items with the
+  same rows as the Notes and Library apps (status, type or kind, updated time,
+  quick actions); each list reads the app's own list filtered to the project.
+  **Link note** and **Link item** pick existing ones, **New note** and **Add
+  item** create one and link it at once, and each row's unlink action removes it
+  from this project only (other projects keep their link), with Undo. A page
+  shows at most 200 notes or 50 items.
+
+## Project pages
+
+The menu on the last item of a project's header holds its pages:
+**Overview**, **Tasks**, **Goals**, **Budget**, **Focus**, **Notes**, and
+**Library**. Pages of apps you cannot open, or that the Studio hides, are left
+out. The header breadcrumb reads Work, Projects, the
+project (its menu switches to another project on the same page), and the page.
+
+## Tasks views
+
+| View | Shows |
+| --- | --- |
+| **Board** | Kanban columns (default; **List** is the default on narrow screens, and Board shows one status at a time there) |
+| **List** | Every loaded task, grouped by status, with priority, due date, and assignee; the subtask count after a name opens the same subtask list as a board card |
+| **Timeline** | One list of bands: overdue, due today, next 7 days, later, the project deadline, Focus periods, and collapsed bands for no due date, recently completed, and plan changes |
+
+The view lives in the URL, so refresh and Back/Forward restore it.
+
+The header is one row: a small progress ring, the project name, the tasks per
+status (to do, in progress, and done, each after its status mark),
+the deadline, how many tasks are overdue (which opens **Timeline**), the team,
+**New task**, and the project menu, on Overview and on Tasks. **New task**
+stays on every view except a closed period. The project menu holds **Add existing tasks** (import from other
+projects; the list loads when the dialog opens, with a retry if it fails), **New Focus period**, **Epics**, pin, duplicate, archive, and delete.
+
+The **Project details** panel on **Overview** has one row each for description,
+**Who can see it**, priority, deadline, team, categories, and color, all edited
+in place, plus the start date and **Created by**. On a phone it comes first.
+
+View tabs and tools share one row: the work scope (Active work, All work, or a
+Focus period), search, **Filter**, and, on Board, **Display** (the grouping and
+the visible columns). **Filter** includes **Epic** (one epic, or **No epic**;
+closed epics are marked) unless a Focus period is selected. Filter chips,
+including the epic, get their own row below. **Showing N of total** with **Load more** appears only when the view shows
+part of the work. Overview has no view tabs.
+
+Choosing a Focus period adds one band under the tabs with its objective, the days
+left, and how many of its tasks are done, plus **Add tasks**, **Edit**, and
+**Close period** while it is open. A closed period shows its dates instead.
+
+## Task details and planning
+
+Clicking a task name on the board, list, or timeline opens the task's
+[own page](/workspace/tasks#opening-task-details), the same one My tasks opens.
+Edit status, priority, dates, assignees, description, subtasks, and comments
+there. Browser **Back** returns to the project with its view and work scope.
+
+In the project list, use a task's **Plan task** menu action to open its epic
+and Focus period controls in a separate planning dialog. These controls keep
+the existing planning permissions and are separate from opening task details.
+Epic and Focus period are also editable in the task detail under **more
+properties**, and assignable from the **Epic** and **Focus period** chips in the
+**New task** dialog, where they come preselected with the active epic filter and
+Focus period scope.
+
+Quick capture (**C**) opens the shared palette with New project selected.
+Use the project's **New task** button, or a board column's **+**, to create a task inside that project.
+
+## Board columns
+
+The Kanban board groups by **Status** or **Priority** from **Columns by** under
+**Display** in the filter bar. **Show columns** in the same menu hides or shows
+the columns of the active grouping; at least one column always stays visible.
+**Reset** returns to status columns and shows every column. Phones open the
+same choices in a sheet, and the board's column switcher follows them. Each column header
+shows a colored dot, its name, and its task count. Cards leave out the property
+the board is grouped by, because the column already shows it.
+
+Task cards show a circle that marks the task done in one click, with **Undo** in
+the confirmation. Open subtasks block it, as they block any move to Done. Below
+the name, aligned with it, the priority shows its arrow and word (High in
+emphasis) and opens the priority picker. A subtask progress ring with its count
+and the due date follow, with **Overdue** before a past date. Select the subtask
+count to open the subtask list in place: check a subtask off or reopen it, or
+select its name to open it, without opening the parent task. Assignee avatars
+sit at the end of that row. A task with none of these shows only its name. Task
+actions appear on hover, and a dragged card lifts with a stronger shadow.
+
+In **Active work**, Done and Canceled have no cards to show, so while they are
+empty they collapse into two compact areas beside the board. Drag a task onto one
+to finish it, or select one to open **All work** with the full columns. Done shows
+the project's done count. Canceled shows no count, because project counters exclude
+canceled tasks. An open Focus period can bring done tasks into Active work; that
+status then shows as a full column.
+
+On a phone, the board shows one column at a time, switching between the
+visible columns of the active grouping. In status columns, selecting Done or
+Canceled while in Active work switches to **All work**. Change a task's status
+from **Move to** in its menu.
+
+Each column has a **+** button that creates a task in that column — status or
+priority is already set for the active grouping — and a drag handle on the column
+header that reorders the columns.
+
+Priority columns run from **Low** to **Medium** to **High**, left to right, until
+you reorder them.
+
+Dragging a task to another column changes its status or priority. Dragging within
+a column saves its order. The move appears immediately, including task labels,
+project progress, the list, and the timeline. If saving fails, the move is undone
+and an error appears.
+
+Your hidden columns and column order are yours alone and follow you across
+projects and devices. Hiding a column only hides it from the board — the tasks in it
+still count toward progress and stay in the table and timeline.
+
+## Work scope
+
+A project page shows one work scope at a time. The scope lives in the URL, so refresh and Back/Forward restore it.
+
+| Scope | Shows |
+| --- | --- |
+| **Active work** (default) | Tasks that are to do or in progress, and tasks that are in an open Focus period (even when done) |
+| **All work** | Every task of the project, including done, canceled, and archived |
+| **A Focus period** | An open period's current members, or a closed period's closure history |
+
+Board and list say how many of the total are loaded (**Showing N of total**) with a **Load more** control. Search, status, priority, deadline, assignee, tag, and archived filters cover every matching task. Subtasks follow their parent and are not counted. Task templates never appear.
+
+Project counters on the Overview and on project cards count the project's top-level tasks (to do, in progress, and done; archived included; canceled excluded).
+
+## Epics
+
+An **epic** is an optional, project-local grouping of tasks with a name and an objective, open or closed. Assign a root task to at most one epic, and clear it the same way. An epic is a grouping, not a parent: subtasks keep their one-level hierarchy under their task, and they follow their parent's epic. Tasks are never added to an epic automatically.
+
+- When creating an epic, the footer's **Create more** switch keeps the form open for the next epic: it clears the name and objective and stays on the same project. It is hidden on phones.
+- A closed epic keeps its tasks but accepts no new ones; reopen it to assign more.
+- Filter the project by one epic, or by tasks with no epic.
+- Moving a task to another project, or turning it into a template, clears its epic.
+
+## Focus periods
+
+A **Focus period** is a named, flexible stretch of work inside one project, with an objective, a start day, and an optional target end day. It is not a fixed sprint: there is no velocity or automatic rollover, and a project can have several open periods. This is separate from the [Focus](/apps/pomodoro) timer app.
+
+- Add or withdraw tasks by hand. A task is in at most one open period at a time, keeps the same task ID when it moves between periods, and a withdrawn task can rejoin the same open period. Subtasks and templates cannot join. Withdrawing can record a reason.
+- Edit the name, objective, and dates of an open period. A period only goes from open to closed.
+- Tasks in no period are simply backlog; manual project work is unchanged.
+
+### Closing a period
+
+Closing first shows a **preview**: how many tasks are done, canceled, and unfinished. Then you choose where each unfinished task goes, one destination each: back to the backlog, or into another open period of the project. Done and canceled tasks need no destination. Add a summary and confirm.
+
+- Closing never finishes, cancels, or archives a task. Unfinished tasks only change where they live.
+- If anything in the scope changed after the preview (a member, status, subtask, or description), the close is refused and you review the new preview.
+- A period with more than 5,000 current members must be reduced first.
+
+### Closed history
+
+A closed period shows the tasks as they were at closure: title, status, priority, due day, completion date, epic, assignees, tags, and subtask counts, plus whether each task was done, canceled, returned to the backlog, or carried to another period. Later renames, assignment or tag edits, reopening, or moving a task do not change that record, and closed history offers no way to edit current task state. Deleting a task keeps its history; permanently deleting it keeps the outcome and counts but removes its title, tags, epic name, and assignees.
+
+Tasks withdrawn, deleted, or moved to another project before the close remain in history as **Withdrawn**, with the reason. They do not count toward the work delivered.
+
+## Tasks in the detail
+
+**Completed or archived** tasks stay visible on the project in **All work** and in the period or epic that holds them (board, list, timeline, and progress). Archiving only removes them from [My tasks](/workspace/tasks), not from the project.
+
+Search tasks on Board, List, and Timeline by name, body, comments, tags, epic, and subtask names. The filter menu narrows by status, priority, deadline range, assignees, project, tags, or archived visibility. Tags must all match; assignees match any selected member. The project picker stays within the current project. Remove individual filter chips or clear all filters. Filters persist in the URL across task views, refresh, and Back/Forward. Archived work only exists in **All work**; choosing the archived filter from Active work switches the scope.
+
+Archiving the **project** hides it from the active projects list; the detail by URL and related views can still see it.
+
+## Tips
+
+- Every **task** belongs to a project (even a studio default).
+- Every Studio has exactly one **General** project (the default project). It is created with the Studio and always stays: it cannot be edited, archived, deleted, or selected for bulk actions, and its **…** menu shows **Always kept** in place of **Archive** and **Delete**. This is why a Studio's Projects list is never empty.
+- Projects and tasks are unlimited on every [plan](/platform/billing-plans), within abuse safeguards.
+
+## Mobile app
+
+The native mobile app lists active and archived projects, searches and opens a
+project, and supports project create/edit, task lists, task creation, and
+project recovery. **Recently deleted** restores a project or, with the
+permission to purge, deletes it permanently after a confirmation. A project opens its **workspace** with section tabs
+(**Overview**, **Tasks**, **Goals**, **Budget**, **Focus**, **Notes**, and
+**Library**, each only when you can read that app). The
+Overview shows a summary, a banner when tasks are overdue, what is linked to the
+project, and the next tasks. Its figures are the goals on track, the spending
+against the budget's current period (or all spending when there is no budget),
+and this week's focus time; the **Focus** row names the open Focus period. An
+app whose figures fail to load shows a retry banner without hiding the others.
+**Tasks** has **Board**, **List**, and **Timeline**
+views; a board card moves through **Move to…** instead of dragging. Goals, Budget, and Focus open their
+app. **⋯** edits, archives, or deletes the project and opens it on the web. The
+status tag comes from the tasks and the archived state (projects have no separate
+status): **Archived**, **Done** when every task is done, or **In progress**.
+Use the web for board display options, Focus period and epic planning, and
+project activity or links.
+
+## Linking picker
+
+The picker for linking a project searches all the Studio's projects. It loads up
+to 100 matches at a time; **Load more** continues the search, and **Retry**
+runs it again if it fails.
+
+## Auditing
+
+An external reviewer, such as an accountant or coach, can review Work as
+an expiring, read-only **Auditor** member. Owners and admins grant read access to
+this section with a required expiry date; the reviewer produces their report
+outside Agata. See [Auditors](/platform/auditors).
+
+## Categories
+
+Project categories classify projects and belong to Work. They are separate from task tags: tags classify tasks only, and a project's categories never apply to its tasks. A project can have up to 12 categories.
+
+- Assign categories when creating a project, or from **Project details**, where you can also create one by typing a new name.
+- **Manage categories** renames, archives, deletes and restores categories. A category that still classifies projects cannot be deleted; archive it instead — archived categories stay on their projects, leave the picker and the filters, and unarchive from the manager's Archived section. A deleted category disappears from projects and filters, keeps its assignments, and returns with them when restored. Deleting permanently removes the category and its assignments and cannot be undone.
+- Category names are unique within a Studio, ignoring case.
+- The **Category** filter on the projects list matches projects with that category.
+
+Duplicating a project does not copy its categories.
+
+## Undo after deleting
+
+Deleting a project or a project comment offers Undo for 10 seconds. Restoring a
+project brings back its tasks, comments and links; restoring a comment keeps its
+author and timestamps. Removing a category from a project can be undone the same way.
+After the toast expires, restore the project from Recently Deleted.
+
+Project links only resolve items from areas the viewer can read. When an area is unavailable, its links reveal no title, preview, or amount; the underlying link stays stored.

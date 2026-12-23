@@ -1,0 +1,305 @@
+---
+title: "Library"
+description: "Library of items, collections, and reading/media tracking."
+---
+
+**Library** stores bookmarks, reading, and media with progress state.
+
+Its pages are **Library**, **Collections**, **Categories**, and **Subscriptions**, in the menu on the title of its header ([Navigation](/getting-started/navigation#side-navigation)).
+
+Archived items stay on the Library page behind the **Show archived** filter
+(**More** → **Show archived**, or `?archivedOnly=true`). The filter appears as
+a removable chip; the title, scopes, search, and other filters stay visible
+and still apply.
+
+The default **Recently added** order puts finished videos last. **Finished**
+puts the most recently finished items first and items with no finish date last.
+
+In the grid, each item is its cover with a caption under it. The cover carries
+the status (select it to change the status), the length when it is known, and,
+on hover, a link to the source. The caption shows the title, one line with the
+source, creator, and type (or how many parts are finished), and **⋯** for
+archiving and the cover image.
+
+Grid/list switches apply immediately over the loaded items without reloading
+data. Scope, kind, status, category, collection, archived, sort, and search changes
+update the requested controls immediately while matching items load behind a
+placeholder; accumulated pages reset when the dataset changes. **Load more**
+still appends to the current list with its own pending feedback, and search
+keeps its debounce. Changes made from the list (status, image removal,
+archive, bulk status, and bulk delete with its undo) apply to the loaded items
+at once, including items from earlier loaded pages, without a reload.
+In selection mode, **Set status** moves every selected item to any status in
+one request (up to 50 items per request). Each item changes on its own: if some
+are refused, the rest keep the new status and an error names the items that
+did not change. The result toast offers **Undo**, which returns each changed
+item to its previous status. An item returned to Finished takes the current
+time as its finish date.
+If a bulk undo only restores some items, only those items return to the list;
+the error message reports the remaining failures.
+
+Search matches the start of each word you type, in any order, across an
+item's title, note, review, link, source, creator, provider, next action,
+category names, and episode or part titles and notes; case and accents do not
+matter. **Relevance**, the default order while searching, puts the best
+matches first. Collections search their name and description, a collection's
+page searches its items the same way, and Categories search name and
+description. Each search is kept in the URL.
+
+## Finished history
+
+Library records when an item is started and finished. The first move to
+**In progress** sets the start date, the move to **Finished** sets the finish
+date, and moving an item out of Finished clears it. Items finished before
+these dates were recorded have no finish date. The item's **Details** shows
+both dates.
+
+Below the toolbar, **Finished** shows how many items you finished this month
+and this year, and the hours they add up to when their length is known.
+**Details** breaks the year down by type and by month, notes how many finished
+items have no date, and has **Show this month** and **Show this year**, which
+filter the list to that period and sort it by **Finished**. The **Finished**
+filter offers this month, last month, this year, and last year, and shows as a
+removable chip (`?finished=2026-11` or `?finished=2026`). Months and years
+follow your time zone.
+
+## Import from CSV
+
+**More** → **Import from CSV** adds items from a Goodreads library export or a
+Letterboxd export (`watched.csv`, `diary.csv`, or `watchlist.csv`).
+
+- **Goodreads**: each book links to its Goodreads page with its author.
+  Books on the **read** shelf are Finished on their Date Read,
+  **currently-reading** books are In progress, and the rest are Saved.
+- **Letterboxd**: each film links to its Letterboxd page. Rows with a watched
+  date are Finished on that date; a film watched more than once keeps its
+  latest watch. A file without watched dates asks whether the films are
+  watched or on your watchlist.
+- Finished rows without a date are imported as finished with no finish date,
+  so they do not count toward a month or year.
+- Duplicate items (same link, or same title and type with compatible creator) already live in the Library are skipped and counted. Import
+  stops when the Studio reaches its item limit (2,000 items on the base plan)
+  and says how many were added. A file holds at most 5,000 rows.
+
+Library item links in Studio lists and cards open the item's [own page](/getting-started/navigation#opening-items).
+
+## Concepts
+
+| Concept | Use |
+| --- | --- |
+| **Item** | Title + optional URL + status (saved, in progress, finished…) |
+| **Subitem** | Chapters, episodes, parts |
+| **Collection** | Ordered grouping of items, shared with the whole studio. Each shows how many items it holds and who created it. |
+| **Categories** | Library-owned labels used to classify and filter items. An item can have up to 12 categories; create and assign them from the item picker or the **Categories** section. **Manage categories**, in the category picker's footer and in that section, renames, archives, deletes, restores, or permanently deletes them. A category that still classifies items cannot be deleted; archive it instead — archived categories stay on their items, leave the pickers, and unarchive from the manager's Archived section. Deleting an unused category hides it and keeps its assignments for restoration; permanent deletion removes the assignments. Names are unique among active categories. Collections and item types stay separate. |
+| **Next action** | Optional: read, watch, listen, or review. It is separate from the item's status and can be edited or cleared. |
+
+## Item detail
+
+The detail page reads like the item's own page: the cover's colors blur in
+behind the header, and what you do often stays on the page. Details you rarely
+change sit behind **Edit**.
+
+- **Header**: cover, type, source link, title, and a line with the length,
+  when you saved it, and its collection. The cover opens the link and shows the
+  time left and a progress line when the item has subitems with durations, or
+  **Done** once it is finished. Actions: the open action (**Watch now**,
+  **Read now**, **Listen now**, or **Open source**), **Edit**, **Create task**,
+  and more actions (**Archive**, **Remove**). Opening a Saved or Queued item
+  moves it to In progress, with **Undo**.
+- **Status line**: four stops, **Saved**, **Queued**, **In progress**, and
+  **Finished**. Select any stop to set the status. **Waiting** and
+  **Abandoned** are separate toggles; selecting the active one again returns
+  the item to **Queued**.
+- **Subitems** are named for the item type (Chapters, Episodes, Tracks, or
+  Parts), with a finished count and the time left. A timeline shows one segment
+  per subitem, sized by its length: finished, up next, and later. Check a row
+  to mark it finished; finishing a subitem moves a Saved or Queued item to
+  In progress. When every subitem is finished, **Mark as finished** finishes
+  the item. Add one by typing its title in the last row and pressing Enter.
+  Drag to reorder, and use a row's actions to edit its grouping numbers, note,
+  and status, or to remove it.
+- **Review** appears once the item is Finished (or already has a review) and
+  asks "You finished this. How was it?".
+- **Notes** follow the subitems.
+- The right column holds **Organize** (collections, categories, and project as
+  chips you edit in place; **Manage categories** is in the category picker),
+  **Plan** (next action and reminder), **Next in your queue** (up to three
+  other queued items), and **Details** (the link, when it was added and by
+  whom, and a prompt to add the creator or source when they are missing).
+- **Edit** opens a side sheet (a full sheet on phones) for the cover, title,
+  type, duration, link, creator, source, the reminder and availability date
+  with its note and optional email, and who can see the item. The reminder and
+  the availability date are one date. Duration falls back to the sum of the
+  subitems' durations.
+
+## Reviews
+
+Each item can have one Studio review: text and a rating from **1 to 5**,
+separate from Notes. On the item detail page, select a star in **Review**,
+write your review, and select **Save review**. Both fields are required;
+review text supports up to 10,000 characters. Once an item is Finished without
+a review, the Review card asks how it was.
+
+Members with Library write access can edit or delete the review. A review can
+be added at any consumption status. Editing it does not change progress,
+notes, or archive state. Reviews are available in the authenticated Studio;
+they are not included in public item or collection pages.
+
+## Organization
+
+Use the detail category picker and collection controls to organize items manually. AI requests begin in Aura, beside the page. Image generation remains available in the existing photo workflow.
+
+## Routes
+
+| Route | Use |
+| --- | --- |
+| `/library` | Items |
+| `?settings=recently-deleted&list=library` | Recently Deleted Items; search, restore, and permission-gated permanent delete |
+| `/library/:itemId` | Detail |
+| `/library/collections` | Collections |
+| `?settings=recently-deleted&list=library-collections` | Recently Deleted Collections; memberships stay and items stay in the library; restore or permanently delete |
+| `/library/collections/:id` | Collection detail |
+| `/library/categories` | Categories: search, create, and manage categories, each with its count of active items you can see. A row opens the item list filtered to that category |
+| `/library/subscriptions` | Subscriptions: the channels, creators, podcasts, newsletters, and news sites you follow, in one list. See [Subscriptions](#subscriptions) |
+| `?settings=recently-deleted&list=library-categories` | Recently Deleted Categories; assignments stay until permanent deletion |
+
+The list toolbar opens Recently deleted in Studio settings, filtered to Library items (`/@handle/now?settings=recently-deleted&list=library`). Search
+covers every deleted item, and each row shows when the
+item was deleted and when it will be permanently deleted. Members can restore
+items; permanent deletion requires delete permission and confirmation.
+Items and collections are purged automatically 30 days after deletion.
+
+## Tips
+
+- Archiving is separate from consumption status: a finished item remains in All and Finished until you archive it.
+- Use **Archive** in an item's actions to remove it from active lists. Use **Unarchive** from its actions while the **Show archived** filter is on to return it without changing its consumption status. Deleting a collection removes the collection only; its items remain in the Library.
+- The category filter accepts a category in the address; one that no longer exists shows as a chip and does not empty the list.
+- **Edit details** on an item opens one sheet for its photo, title, type, duration, link, creator (**By**), source, **Reminder and availability**, and **Who can see it**. The photo actions save at once: **Replace photo** (upload), **Fetch preview from URL** (the saved link's thumbnail), **Generate image with AI** (prompt, preview, confirm), and **Remove photo** (after confirming). Duration takes `35:50` or `1:02:10`; leave it empty to clear it, and the placeholder shows the chapters' total when subitems have durations. The other fields save with **Save**; categories, collections, status, and notes are not part of the sheet.
+- **Duplicate protection**: a Studio prevents duplicate live items when creating, editing, bulk-importing, or restoring from Recently Deleted. Two items collide when they share the same link (ignoring scheme, `www.`/`m.`, trailing slashes, fragments, common tracking parameters, and YouTube URL variants such as `youtu.be`, `/watch`, `/shorts`, `/embed`, and `/live`), or when they share the same title and type without conflicting creators (same title across different types such as a book and a film is allowed, as are generic page titles on different websites). Trashed items do not block adding a new item; restoring a trashed item is refused if a live duplicate already exists.
+- **Add to Library** starts with the URL. Pasting a link, or leaving the field after typing one, fills in an empty title, the thumbnail, the type, and the source; a title or source you typed stays. Previews work with YouTube, Vimeo, SoundCloud, TikTok, Spotify, and many other sites. The URL is optional. **Type**, **Status**, **Source**, **Availability**, **Categories**, and **Collections** are chips below the title, and **Notes** opens inline. **Availability** holds the note, the date, the calendar time, and the email reminder options. When adding, the footer's **Create more** switch keeps the form open for the next link: it clears the URL, title, preview, notes, and availability and keeps the type, status, source, categories, and collections. It is hidden on phones. Editing an item uses the same layout and adds **Who can see this**.
+- If categories and collections cannot load in the item form, use **Retry** in the panel; it shows an error instead of waiting indefinitely.
+- An item with an availability date appears in Calendar automatically. Remove the date to remove it from Calendar; email delivery is optional.
+- The Studio owner can turn Library off in Studio settings. While it is off, the app and its shared catalog are unavailable to everyone, availability dates leave Calendar, and emails stop. Data and member access are kept and return when the app is back on ([Available apps](/concepts/studios#available-apps)).
+
+## Share
+
+Items and collections are **Team only** by default or shared with
+**Subscribers**, optionally from a minimum tier. Their addresses are
+`/@handle/library/:itemId` and `/@handle/library/collections/:id`. A shared
+collection lists only items the viewer may see. An active subscriber keeps
+access after the storefront closes until their period ends. Items in Recently
+Deleted and archived items stay members-only.
+
+## Undo after deleting
+
+Deleting an item, several items, a collection, a subitem, or removing an item from
+a collection offers Undo. Bulk deletion reports exactly which items were
+removed; Undo restores those. Removing an item from a collection can be undone at
+its previous position. Removing an image file is not undoable.
+
+## Native mobile
+
+The mobile app opens Library on **Keep going** (items in progress, with **Read
+now**), with chips **Library**, **Collections**, and **Categories**; filters
+and **Recently deleted** are in the **⋯** menu. It provides native Library: the item list (search, status chips
+for every status from **Saved** to **Abandoned**, kind, category and collection
+filters, archived toggle, paging with retry; a row with subitems shows how many
+are finished, such as "3/12 chapters"), item detail with ordered subitems, review, rating, next action,
+categories and collections, create and edit, collections (create, edit, add
+items, remove, reorder, delete), categories, and Recently Deleted. Archive
+stays separate from consumption status: **Finished** never archives an item, and
+**Archive** never marks it finished. Each item keeps its own audience even inside
+a public collection, so a collection shows only the items you may see, each with
+its audience. Only the creator or an admin changes an audience. If another
+member saved first, a notice asks you to reload before editing
+again.
+
+Collections reorder with **Move up** and **Move down** after every item is
+loaded; drag reorder stays on the web. An item's
+**Create task** adds a linked task. Restoring needs write access, deleting
+needs delete access, and permanent delete needs purge access.
+
+Photos and thumbnails, availability dates and reminders, source label, and
+attachment files open the item on the web. Permanently deleting an item that has
+a photo opens Recently Deleted on the web, where its file is removed too.
+
+## Subscriptions
+
+**Subscriptions** (`/library/subscriptions`) keeps everything you follow in one
+place: YouTube channels, X, Instagram, TikTok, Threads, Bluesky, LinkedIn,
+Facebook, and Reddit accounts, Twitch streamers, podcasts, newsletters, news
+sites, blogs, and streaming platforms.
+
+- **Add subscription** starts with the link. Pasting it, or leaving the field,
+  detects the platform and the handle and looks up the page's name, picture,
+  description, and images (for YouTube also the channel banner and the four
+  latest video thumbnails, and for X the profile banner and picture). Sites
+  that do not share them (Instagram usually does not) keep the detected handle
+  as the name and show initials. The best image becomes the cover: a banner, else a recent video,
+  else the page image (never the profile picture). Name, platform, **Why you
+  follow**, **About**, and up to 8 **Tags** stay editable. The same link can be
+  added only once per Studio, up to 1,000 subscriptions.
+- **Cards** is the default view: a grid of covers with the platform, the
+  avatar over the cover, why you follow it (or its description), up to three
+  tags, and when you last opened it (or "• 3 new videos" when its feed has
+  new videos). **List** keeps the table. Both open with **New videos**, the
+  subscriptions whose feed has new videos, most first. **Catch up** holds subscriptions you have not opened in 14 days
+  (or never, once they are 14 days old), oldest first. **Up to date** holds
+  the rest, favorites first, then the most recently opened. **Display** picks
+  the view and a sort (name, last opened, or recently added) that orders each
+  section instead.
+- A subscription without a cover shows its platform's color with its initials.
+  **Change cover** in the menu opens three tabs: **From link** lists the images
+  the link offers now (pick one, and optionally keep the rest as reference
+  images), **Upload** stores a file in the Studio, and **Generate with AI**
+  drafts a prompt from the name, platform, and note. An uploaded or generated
+  cover is stored in the Studio; choosing a
+  link image or removing the cover deletes it.
+- **Open** opens the link in a new tab and records the visit. Each card or row
+  also has a favorite star and a menu with **Edit**, **Change cover**,
+  **Archive**, and **Delete**. A click on a card or row opens the
+  subscription's page (`/@handle/library/subscriptions/:subscriptionId`); on
+  phones a long press shows the actions.
+- The page shows the cover with the avatar, the name and favorite star, the
+  platform, handle, and site, and **Edit** and **Open on** the platform. Below
+  sit **Why you follow**, **About**, and the reference images, which
+  **Latest videos** replaces when there is a feed, beside a details column with
+  the link, last opened, platform, and added date, the tags, and
+  **Also tagged** with up to three followed subscriptions that share the first
+  tag (catch-up first, **See all** filters the list by it). A subscription in
+  Catch up shows a warning band; **Mark as caught up** records a visit without
+  opening the link.
+- **Latest videos** (YouTube only) reads the channel's public feed when the
+  subscription opens and the last read is over an hour old, or from
+  **Updated … ago** on the page (at most once a minute). It keeps the newest
+  30 videos. The page lists five, or
+  three on a phone, then **Show more**. Each row has a watched check, the
+  thumbnail, the title, and **Add to Library** or an **In Library** chip with
+  the item's status. A video is new when it is unwatched and was published
+  after the feed's first read minus 14 days, so an old channel does not open
+  with every video new; **Mark all watched** clears them and leaves Library
+  items as they are. Watched and Finished agree: checking a video finishes
+  its Library item, unchecking reopens it as Saved, and finishing the item
+  elsewhere checks the video.
+- **Add to Library** saves the video as a Video item (creator: the
+  subscription's name; Finished when already watched) and links it to the
+  subscription. An item with the same link
+  is linked instead of duplicated, and a read of the feed links matching items
+  on its own. The page lists the linked items under **In your Library**,
+  marked **New in feed** or **In feed** while their video is in the feed. An
+  item page shows its subscription under the title and at the top of the
+  aside (with its new videos), and **From this subscription** with the
+  others. **Edit details** links an item to a subscription by hand or unlinks
+  it, and the Library list's **Subscription** filter (`?subscription=`) shows
+  one subscription's items. Aura lists new videos and marks or saves them
+  for you when you ask. Deleting a
+  subscription deletes its feed and unlinks its items.
+- Search matches the name, handle, note, description, tags, and link.
+  **Filter** narrows by platform, tag, status (Catch up, Up to date, Not
+  opened yet), favorites, note, and when it was added; each option shows how
+  many it would leave. The view, sort, and filters live in the URL, so a
+  reload or a shared link keeps them. **Following** and **Archived** appear
+  once something is archived. **Delete** removes a subscription for good after
+  you confirm; archive it to keep it.
+- Aura lists subscriptions and follows, edits, favorites, archives, or restores
+  them. Delete stays here.

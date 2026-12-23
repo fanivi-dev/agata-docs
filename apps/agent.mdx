@@ -1,0 +1,46 @@
+---
+title: "Aura"
+description: "Where to find Aura in the app, and what her conversations, images, and history do."
+---
+
+**Aura** is the studio AI agent, always scoped to a studio. Aura is its only name in navigation, chrome, chat, and memory.
+
+<Card title="Aura documentation" icon="robot" href="/aura">
+  What Aura can do, what she asks before doing, credits, and scheduled actions.
+</Card>
+
+## Product entry
+
+- **Aura** holds the center of every member page. With no page open she fills it; when you open an app, its page takes the right and the conversation stays. A page can also fill the screen, with a short Aura field at the bottom.
+- **⌘J** / **Ctrl+J** moves you to Aura's field, and **⌘⇧O** / **Ctrl+Shift+O** starts a new conversation. Neither sends anything.
+- **Chats** in the side navigation lists your pinned chats and then the latest, yours and those shared with the team; shared rows show the author's avatar, and a running chat shows a spinner and what Aura is doing, such as **Checking your day**. The icon is the app the chat has open beside it. **All chats** opens History. Conversations live at `/@handle/chat/:conversationId`, and each one opens beside the view it had in this browser.
+- **What is open.** Aura's field shows the page, record, or picked items she will use; remove the token to leave them out. She outlines in the view what she names or changes, opens what she adds when a view is open, and offers **Undo** in the chat for records she added.
+- **History** opens a search and preview overlay. **Open** (Enter) opens a filtered result; authors can **Rename** (⌘⇧E / Ctrl+Shift+E) or **Delete** (⌘⇧D / Ctrl+Shift+D) their chats. With an empty search, **Move all chats to Recently Deleted** moves your own chats after confirmation; chats shared by others stay. Only the author can restore a chat, and there is no deadline. Permanent deletion from Recently Deleted removes the chat's messages and images after confirmation.
+- **A new conversation** shows up to three suggestions for the open page, or for the Studio when there is none. Selecting one sends it. The day itself is on [Now](/workspace/now).
+- **Header** — the chat's title opens History, and its **⋯** menu holds **Scheduled**, **Memory**, and, for the author, rename, pin, share or make private, archive, and move to Recently Deleted.
+- **Recently Deleted Chats** is a secondary page opened from History. Archived chats stay in History and can be unarchived or moved to Recently Deleted there.
+- New chats are private by default. Chats are the only private content in a Studio: the author can share one with the team (read-only for everyone else) and make it private again.
+- The composer supports images and dictation. Paste images, drop them anywhere on the composer, or use the attachment button (up to 4 images, 5 MB each). The microphone button records up to one minute with a visible timer; stop to transcribe it and add the result to the draft, or discard the recording.
+- Type **/** in the composer to pick a quick prompt for the current page and the sections you can access; the prompt is inserted into the draft so you can edit it before sending. **Escape** stops a reply that is still streaming.
+- Chat images are private to the people who can read the chat, and an image's address does not give access to it. Moving a chat to Recently Deleted keeps its images; permanently deleting the chat removes them.
+- Each Studio has space for Aura images: **20 MiB on Free and 50 MiB on Pro**. The credits popover in the composer opens a usage view (space used, limit, file count) with **delete all**, which removes every Aura image in the Studio and frees the space.
+
+Addresses below start at `/@handle/chat`.
+
+| Route | Use |
+| --- | --- |
+| `/` | New chat |
+| `/trash` | Recently Deleted Chats: the author's deleted chats; search, restore, and permanent delete |
+| `/:conversationId` | Aura conversation |
+
+## More about Aura
+
+- [What Aura can do](/aura)
+- [Credits](/aura/credits)
+- [Scheduled actions](/aura/scheduled-actions)
+- [Connect another AI to Agata](/platform/mcp-server)
+
+## Undo after deleting
+
+Deleting a chat, or all of your chats, offers Undo. Delete all restores exactly the chats it removed and
+reports any that could not be restored. Other people's chats are never touched.
