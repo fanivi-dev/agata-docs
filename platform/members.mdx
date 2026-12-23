@@ -31,6 +31,13 @@ members. People who pay to see your content are
 An invitation works for seven days. **Resend invitation** starts a new seven
 days, and you can cancel it at any time. A Studio can send 20 a day.
 
+An invitation stops working if the person who sent it can no longer give that
+role, for example because they left the Studio or are no longer an admin. The
+owner can use **Resend invitation** to make it work again.
+Nobody can join while the Studio is
+[paused](/concepts/studios#paused-and-deleted-studios) or has no free place.
+Declining always works.
+
 Pending invitations use a member place, like members do. Free includes 3 people
 and Pro 4, owner included; see [Plans and billing](/platform/billing-plans).
 
@@ -44,9 +51,10 @@ and Pro 4, owner included; see [Plans and billing](/platform/billing-plans).
 | **Viewer** | Read only. Cannot use Aura |
 | **Auditor** | Read only, until a date you set |
 
-Admins manage editors, viewers, and auditors. They cannot change the owner,
-other admins, or their own role. For reviewers from outside, see
-[Auditors](/platform/auditors).
+Admins manage editors, viewers, and auditors. They cannot change or remove the
+owner or other admins, or change their own role. Only the owner can make someone
+an admin, and send, resend, or cancel an admin invitation. For reviewers from
+outside, see [Auditors](/platform/auditors).
 
 Everyone in a Studio shares its AI credits.
 
@@ -90,6 +98,10 @@ and get an email.
 <Warning>
   Removing a member cannot be undone. To bring them back, invite them again.
 </Warning>
+
+While a Studio is [paused](/concepts/studios#paused-and-deleted-studios), you can
+still remove members and cancel invitations. Inviting, roles, areas, and
+**Reassign work** wait until Pro is active again.
 
 To leave a Studio yourself, use **Leave studio** in **Studio settings** >
 **General**. The owner cannot leave. Leaving does not cancel a paid subscription
