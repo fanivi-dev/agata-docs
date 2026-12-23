@@ -1,12 +1,11 @@
 ---
 title: "Set up your Studio"
-description: "Your first day in Agata: sign up, add a task, talk to Aura, open an app, and invite someone."
+description: "From signing up to having a day that works, in about 10 minutes."
 icon: "rocket"
 ---
 
 Your Studio is the space where everything you add to Agata lives. The first one,
-your **personal Studio**, is created with your account. This page takes you from
-signing up to having a day that works.
+your **personal Studio**, is created with your account.
 
 ## Your first day
 
@@ -22,11 +21,25 @@ on your mind. Later it shows the next thing to do.
 <Step title="Add your first task">
 Press **⌘K** / **Ctrl+K**, type what you have to do, and choose to create a task.
 Give it today's date and it appears in [Today](/workspace/today).
+
+<div className="ag-sample">
+
+- <span className="ag-circle" /> **Call the dentist** *Today*
+
+</div>
 </Step>
 <Step title="Talk to Aura">
 Select **Talk** or **Type it** on Now and say several things at once: "Dentist on
 Friday, I spent 20 on lunch, and I want to run twice a week". She lists what she
 added, with **Undo**.
+
+<div className="ag-sample">
+
+- <span className="ag-tile ag-tile-today"><Icon icon="calendar" size={16} color="var(--ag-ink)" /></span> **Dentist** *Friday*
+- <span className="ag-tile ag-tile-finance"><Icon icon="wallet" size={16} color="var(--ag-ink)" /></span> **Lunch, $20** *Undo*
+- <span className="ag-tile ag-tile-activities"><Icon icon="activity" size={16} color="var(--ag-ink)" /></span> **Run twice a week** *Undo*
+
+</div>
 </Step>
 <Step title="Open one app">
 Under **Apps**, pick what you need this week:
@@ -43,15 +56,21 @@ choose a role, and select **Send invite**.
 
 All of this is optional, and you can change it at any time.
 
+For each app, choose how much Aura does alone. See
+[What Aura may do](/workspace/now#what-aura-may-do).
+
+| For each app, Aura | What it means |
+| --- | --- |
+| **Does it** | She acts, and you can undo |
+| **Asks first** | It waits in **Needs your OK** |
+| **Never** | She leaves that app alone |
+
 - Turn off the apps you do not use in **Studio settings** > **General** >
   [Available apps](/concepts/studios#available-apps). Nothing in them is deleted.
-- Decide how much Aura does alone. For each app, choose **Does it**, **Asks
-  first**, or **Never**. See
-  [What Aura may do](/workspace/now#what-aura-may-do).
 - Check your language and time zone in **Account** > **Preferences**. See
   [Language and time zone](/concepts/locale-and-i18n).
 
-## What the free plan includes
+## What Free includes
 
 Your personal Studio is free with up to 3 people, you included, and 20 AI credits
 a month. Tasks, notes, and the rest of your content are unlimited in normal use.
@@ -76,9 +95,21 @@ Your Studio has an address such as `/@alex2346`, made from your name and four
 digits. Changing the Studio's name does not change its address, so links keep
 working.
 
-## Related
+## What to read next
 
-- [Find your way around](/getting-started/navigation): the side navigation and Aura on every page
-- [Members and roles](/platform/members): what each person can do
-- [Meet Aura](/aura): what she can do for you
-- [Common questions](/getting-started/faq): short answers
+<div className="ag-rows ag-next">
+<Columns cols={2}>
+  <Card title="Find your way around" icon="compass" href="/getting-started/navigation" horizontal>
+    The side navigation and Aura on every page
+  </Card>
+  <Card title="Members and roles" icon="users" href="/platform/members" horizontal>
+    What each person can do
+  </Card>
+  <Card title="Meet Aura" icon="sparkles" href="/aura" horizontal>
+    What she can do for you
+  </Card>
+  <Card title="Common questions" icon="circle-question-mark" href="/getting-started/faq" horizontal>
+    Short answers
+  </Card>
+</Columns>
+</div>

@@ -14,10 +14,17 @@ The bar at the top shows today's date. Under it, Now names one item in large typ
 
 Below it, **Then** lists what comes later today with its time and length. **Needs your OK** sits beside it with the decisions that wait for you, and **Aura handled** shows what Aura changed, with **Undo**.
 
-- **Start** opens the item in **Doing**. A training opens in its own trainer.
-- **Done** completes it.
-- **Not now** brings it back in an hour.
-- **Skip it** replaces **Not now** on an event, and hides it for the day.
+<Steps>
+  <Step title="Select Start">
+    The item opens in **Doing**. A training opens in its own trainer.
+  </Step>
+  <Step title="Select Done when you finish">
+    That completes it, and the next one appears.
+  </Step>
+  <Step title="Or leave it for later">
+    **Not now** brings it back in an hour. On an event, **Skip it** hides it for the day.
+  </Step>
+</Steps>
 
 **Doing** shows one item with its steps and a clock, plus **Pause** and **Done**. On a task, what you write there becomes a comment when you finish. **I'm stuck** asks Aura for the smallest next step.
 
@@ -97,8 +104,18 @@ In **How Aura works**, select **Add a rule** and write a sentence such as "No me
   </Accordion>
 </AccordionGroup>
 
-## Related
+## What to read next
 
-- [Today](/workspace/today): your whole day as a schedule
-- [Meet Aura](/aura): what she can do and how to ask
-- [Scheduled actions](/aura/scheduled-actions): have Aura do something at a set time
+<div className="ag-rows ag-next">
+<Columns cols={2}>
+  <Card title="Today" icon="sun" href="/workspace/today" horizontal>
+    Your whole day as a schedule
+  </Card>
+  <Card title="Meet Aura" icon="sparkles" href="/aura" horizontal>
+    What she can do and how to ask
+  </Card>
+  <Card title="Scheduled actions" icon="calendar-clock" href="/aura/scheduled-actions" horizontal>
+    Have Aura do something at a set time
+  </Card>
+</Columns>
+</div>

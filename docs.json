@@ -26,16 +26,6 @@
     "eyebrows": "breadcrumbs"
   },
   "navbar": {
-    "links": [
-      {
-        "label": "Pricing",
-        "href": "https://agata.in/pricing"
-      },
-      {
-        "label": "Changelog",
-        "href": "https://agata.in/changelog"
-      }
-    ],
     "primary": {
       "type": "button",
       "label": "Open Agata",
@@ -46,7 +36,6 @@
     "tabs": [
       {
         "tab": "Guide",
-        "icon": "book-open",
         "groups": [
           {
             "group": "Get started",
@@ -55,7 +44,8 @@
               "getting-started/overview",
               "getting-started/first-studio",
               "getting-started/navigation",
-              "getting-started/mobile"
+              "getting-started/mobile",
+              "getting-started/faq"
             ]
           },
           {
@@ -75,19 +65,16 @@
               "workspace/task-lists",
               "workspace/projects",
               "workspace/boards",
+              "workspace/notebook",
               "workspace/tags"
             ]
-          },
-          {
-            "group": "Write and look back",
-            "pages": ["workspace/notebook", "workspace/achievements"]
           },
           {
             "group": "Reference",
             "pages": [
               "workspace/command-palette",
               "workspace/keyboard-shortcuts",
-              "getting-started/faq",
+              "workspace/achievements",
               "concepts/glossary"
             ]
           }
@@ -95,7 +82,6 @@
       },
       {
         "tab": "Apps",
-        "icon": "layout-grid",
         "groups": [
           {
             "group": "Overview",
@@ -144,7 +130,6 @@
       },
       {
         "tab": "Aura and AI",
-        "icon": "sparkles",
         "groups": [
           {
             "group": "Aura",
@@ -163,7 +148,6 @@
       },
       {
         "tab": "Studio and account",
-        "icon": "users",
         "groups": [
           {
             "group": "Your Studio",
@@ -266,10 +250,16 @@
     ]
   },
   "search": {
-    "prompt": "Search the docs…"
+    "prompt": "Search or ask"
   },
   "appearance": {
     "default": "system"
+  },
+  "feedback": {
+    "thumbsRating": true
+  },
+  "metadata": {
+    "timestamp": true
   },
   "contextual": {
     "options": ["copy", "view", "chatgpt", "claude"]

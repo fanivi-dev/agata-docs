@@ -6,114 +6,93 @@ icon: "house"
 mode: "custom"
 ---
 
-<div className="ag-home">
+import { AskField } from '/snippets/ask-field.jsx';
 
-<div className="ag-hero">
-  <img className="ag-hero-mark" src="/images/agata-mark.webp" alt="" width="132" height="132" noZoom />
+<div className="ag-home">
 
 # Learn Agata
 
-Your tasks, notes, routines, money, and meals live in one **Studio**, and **Aura** works on them with you. Start with the basics, or go straight to what you need.
+Your tasks, notes, routines, money, and meals live in one Studio, and Aura works on them with you.
+
+<AskField question="What do you want to do?" />
+
+<div className="ag-chips">
+
+- [Share only my work](/platform/members)
+- [Undo something Aura did](/aura#undo)
+- [What does Aura cost?](/aura/credits)
+
 </div>
 
-<div className="ag-start">
-<Columns cols={3}>
-  <Card title="Set up your Studio" icon="rocket" href="/getting-started/first-studio" cta="Start here">
-    Your first day: add a task, talk to Aura, and turn on the apps you want.
+## Your first day, in 10 minutes
+
+<div className="ag-path">
+<Columns cols={1}>
+  <Card title="Set up your Studio" icon="rocket" href="/getting-started/first-studio" cta="Start" horizontal>
+    Add a task, talk to Aura, open an app
   </Card>
-  <Card title="Meet Aura" icon="sparkles" href="/aura" cta="See what she can do">
-    What she does on her own, what she asks first, and what it costs.
+  <Card title="Find your way around" icon="compass" href="/getting-started/navigation" horizontal>
+    The menu, the pages, and search
   </Card>
-  <Card title="Connect another AI" icon="plug" href="/platform/mcp-server" cta="Connect it">
-    Work with your Studio from Claude, ChatGPT, Cursor, and others.
+  <Card title="Meet Aura" icon="sparkles" href="/aura" horizontal>
+    What she does alone, and what she asks first
   </Card>
 </Columns>
 </div>
 
-## Every day
+## By app
 
-<div className="ag-list">
+<div className="ag-rows">
 <Columns cols={2}>
-  <Card title="Know what to do next" icon="zap" href="/workspace/now" horizontal>
-    **Now** shows your next action and what waits for your decision.
+  <Card title="Now and Today" icon="sun" href="/workspace/now" horizontal>
+    Your next step and your day
   </Card>
-  <Card title="Plan your day" icon="sun" href="/workspace/today" horizontal>
-    **Today** holds everything due, with the week and the calendar.
+  <Card title="Work" icon="folder-kanban" href="/workspace/projects" horizontal>
+    Tasks, projects, and boards
   </Card>
-  <Card title="Get work done" icon="circle-check" href="/workspace/tasks" horizontal>
-    **Tasks** and **Projects**, alone or with your team.
+  <Card title="Notes" icon="notebook-pen" href="/workspace/notebook" horizontal>
+    Ideas, journals, and docs
   </Card>
-  <Card title="Write things down" icon="notebook-pen" href="/workspace/notebook" horizontal>
-    **Notes**, in groups, private to your team or published.
-  </Card>
-</Columns>
-</div>
-
-## Apps
-
-<div className="ag-apps">
-<Columns cols={4}>
-  <Card title="Activities" icon="activity" href="/apps/activities">
+  <Card title="Activities" icon="activity" href="/apps/activities" horizontal>
     Habits, training, and how you feel
   </Card>
-  <Card title="Finance" icon="wallet" href="/apps/finance">
-    Accounts, budgets, savings, and debts
-  </Card>
-  <Card title="Nutrition" icon="utensils" href="/apps/nutrition">
-    Meals, recipes, and groceries
-  </Card>
-  <Card title="Goals" icon="target" href="/apps/goals">
-    What you aim for, and how far along
-  </Card>
-  <Card title="Library" icon="library" href="/apps/library">
-    What you read, watch, and follow
-  </Card>
-  <Card title="Focus" icon="timer" href="/apps/pomodoro">
+  <Card title="Focus" icon="timer" href="/apps/pomodoro" horizontal>
     Timers and your focus history
   </Card>
-  <Card title="Classes" icon="graduation-cap" href="/apps/classes">
-    Recorded lessons and programs
+  <Card title="Finance" icon="wallet" href="/apps/finance" horizontal>
+    Accounts, budgets, savings, and debts
   </Card>
-  <Card title="All apps" icon="layout-grid" href="/apps/overview">
-    What is on, and how to change it
+  <Card title="Nutrition" icon="utensils" href="/apps/nutrition" horizontal>
+    Meals, recipes, and groceries
+  </Card>
+  <Card title="Library" icon="book-open" href="/apps/library" horizontal>
+    What you read, watch, and follow
+  </Card>
+  <Card title="Goals" icon="target" href="/apps/goals" horizontal>
+    What you aim for, and how far along
+  </Card>
+  <Card title="Classes" icon="circle-play" href="/apps/classes" horizontal>
+    Recorded lessons and programs
   </Card>
 </Columns>
 </div>
 
 ## Your Studio and account
 
-<div className="ag-links">
-<Columns cols={3}>
-<Column>
-
-### People
-
-- [Members and roles](/platform/members)
-- [Share with subscribers](/platform/sharing)
-- [Paid memberships](/platform/memberships)
-- [Messages and Inbox](/platform/messages)
-
-</Column>
-<Column>
-
-### Your data
-
-- [Undo and Recently Deleted](/platform/recently-deleted)
-- [Activity log](/platform/audit-logs)
-- [Sign-in and security](/platform/auth)
-- [Language and time zone](/concepts/locale-and-i18n)
-
-</Column>
-<Column>
-
-### Plans and help
-
-- [Plans and billing](/platform/billing-plans)
-- [AI credits](/aura/credits)
-- [Common questions](/getting-started/faq)
-- [Glossary](/concepts/glossary)
-
-</Column>
+<div className="ag-rows">
+<Columns cols={2}>
+  <Card title="People and roles" icon="users" href="/platform/members" horizontal>
+    Who can see and change what
+  </Card>
+  <Card title="Plans and credits" icon="credit-card" href="/platform/billing-plans" horizontal>
+    What Free and Pro include
+  </Card>
+  <Card title="Undo and Recently Deleted" icon="trash-2" href="/platform/recently-deleted" horizontal>
+    30 days to bring it back
+  </Card>
+  <Card title="Connect another AI" icon="plug" href="/platform/mcp-server" horizontal>
+    Claude, ChatGPT, Cursor, and others
+  </Card>
 </Columns>
 </div>
 
