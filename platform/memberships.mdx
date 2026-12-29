@@ -49,6 +49,11 @@ change the country later.
 If your bank account uses another currency than your plans, Stripe converts the
 money. Your subscribers can pay from other countries.
 
+### If the Studio changes owner
+
+Payouts stay with the person who set them up. After an ownership transfer, the
+storefront closes until the new owner selects **Set up payouts**.
+
 ## Plans
 
 A plan is also called a tier. You can have up to **3 active plans**,
@@ -58,6 +63,7 @@ there is no free one.
 - You choose **EUR** or **USD** with your first plan. All your plans use that
   currency, and you cannot change it once a plan is on sale.
 - Plans have an order, and a higher one opens everything you share with the lower ones.
+  Only the owner can change it.
 - **Owner chat** is optional, and you turn it on for each plan. It lets subscribers [message you](/platform/messages).
 - You cannot change the price or billing period of a plan on sale. Create another
   plan instead.
@@ -71,8 +77,9 @@ Agata keeps **10% plus payment processing** of each payment. The rest goes to
 your payout account. Stripe shows each payment there as the amount you receive,
 with Agata's part already taken out.
 
-To return a payment, use **Refund** on the subscriber's row. It returns their
-latest payment and ends their subscription at once. It also works while your
+To return a payment, use **Refund** on the subscriber's row. It returns what
+they paid for the current period and ends their subscription at once. If credit
+covered the period, there is no payment to return. It also works while your
 Studio is [paused](/concepts/studios#paused-and-deleted-studios).
 
 ### Disputed payments
@@ -96,7 +103,7 @@ A subscriber can ask their bank to take a payment back. When the bank does:
 <AccordionGroup>
   <Accordion title="What do I pay when I change tier?">
     Moving up charges the difference for the rest of the period now. Moving down
-    credits what you did not use on the next invoice. Switching between monthly
+    credits what you did not use on your next invoice from the same Studio. Switching between monthly
     and yearly starts a new period.
   </Accordion>
   <Accordion title="What if a renewal payment fails?">
