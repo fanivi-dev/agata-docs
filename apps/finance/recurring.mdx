@@ -22,7 +22,7 @@ The first rule in the list is the next payment, with what the rest of the month 
   </Step>
 </Steps>
 
-An expense rule can link a debt and an income rule can link a savings goal. Every transaction it creates takes that link. Rules repeat monthly only.
+An expense rule can link a debt and an income rule can link a savings goal. Every transaction it creates takes that link. The rule's account must use the same currency as the debt or goal, and a transfer needs two accounts in the same currency. Rules repeat monthly only.
 
 ## Confirm each month
 
@@ -38,7 +38,7 @@ Future months show the same movements under **Scheduled from rules**, up to 60 m
 
 If an expense or income won't happen one month, open that month and choose skip in the rule's menu. Only a pending transaction can be skipped; a paid one stays.
 
-To bring it back, choose **Undo skip for** that month in the rule's menu, or select the skipped month in the rule's **Schedule**. The transaction returns with any edits you made, or is added when the month starts. You can undo a skip only while the rule is running, not once it is archived or finished.
+To bring it back, choose **Undo skip for** that month in the rule's menu, or select the skipped month in the rule's **Schedule**. The transaction returns with any edits you made, or is added when the month starts. If **Recently deleted** no longer has it, it is added again from the rule. You can undo a skip only while the rule is running, not once it is archived or finished.
 
 ## Change a rule
 
@@ -56,6 +56,8 @@ Archive a rule to stop it and keep it for later. Delete it when you no longer ne
 | Paid transactions | All kept | Kept, except those dated after today in those months |
 | Earlier months | Kept | Kept, paid or pending |
 | To bring it back | **Unarchive** | Restore it from Recently Deleted |
+
+Unarchiving brings back the pending transactions that archiving removed, from the month you choose. Paid ones never left.
 
 **Archive all active** and **Unarchive all** are in the overflow menu. They apply to every rule in the Studio, even those your filters hide. Finished rules don't change.
 
