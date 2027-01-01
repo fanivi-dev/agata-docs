@@ -11,17 +11,14 @@ A Studio is made of apps that share the same people, calendar, and Aura. Open th
 These are always on.
 
 <Columns cols={2}>
+  <Card title="Now" icon="sparkles" href="/workspace/now">
+    What to do next, the decisions waiting on you, and what Aura handled.
+  </Card>
   <Card title="Today" icon="sun" href="/workspace/today">
     Your day in order: tasks, routines, meals, and reminders.
   </Card>
   <Card title="Tasks and projects" icon="circle-check" href="/workspace/tasks">
     What has to get done, on its own or inside a project.
-  </Card>
-  <Card title="Notes" icon="notebook-pen" href="/workspace/notebook">
-    Write things down and keep them in groups.
-  </Card>
-  <Card title="Activities" icon="activity" href="/apps/activities">
-    Routines, training, check-ins, and trends.
   </Card>
   <Card title="Aura" icon="sparkles" href="/aura">
     The assistant that reads your Studio and does things for you.
@@ -31,6 +28,12 @@ These are always on.
 ## Apps you can turn off
 
 <Columns cols={2}>
+  <Card title="Notes" icon="notebook-pen" href="/workspace/notebook">
+    Write things down and keep them in groups.
+  </Card>
+  <Card title="Activities" icon="activity" href="/apps/activities">
+    Routines, training, check-ins, and trends.
+  </Card>
   <Card title="Focus" icon="timer" href="/apps/pomodoro">
     Timers for focused work, with your history and a target.
   </Card>
