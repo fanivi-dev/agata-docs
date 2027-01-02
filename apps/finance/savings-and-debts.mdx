@@ -32,6 +32,8 @@ A contribution is money coming in. If you are moving money you already have, a t
 
 To save every month, open the goal and link an income rule with **Link existing**, or create one with **New recurring**. Each month counts once you mark it paid. If this month's day has passed, a new rule starts next month. If you move the rule to another goal, its pending payments follow, except the ones you edited by hand. Unlinking the rule stops future contributions and keeps past ones.
 
+When a goal reaches its target (through a contribution or by lowering the target), Agata archives its active linked rules, removes their pending occurrences from the current month onward, and cancels their reminders. If the saved amount drops below the target again or you raise the target, rules archived by completing the goal resume automatically; rules you archived yourself stay archived.
+
 ## Add a debt
 
 In **Debts**, select **New debt**. Enter a name, the **Current balance**, and the **Payment account**. Add what you know about its terms: interest rate, **Minimum payment**, **Payment day**, lender, and target payoff date.
@@ -46,7 +48,7 @@ Select **Add payment** on the debt. Agata records it as a paid expense, lowers t
 
 To pay every month, use **Create recurring** or **Link existing** on the debt.
 
-A debt is settled when a payment brings it to zero, or when you choose **Mark settled**. Use **Reopen debt** if you need it again; it also reopens if you delete the payment that settled it.
+A debt is settled when a payment brings it to zero, or when you choose **Mark settled**. Settling a debt archives its active linked recurring rules, removes their pending occurrences from the current month onward, and cancels their reminders while keeping paid history. Credit cards and lines of credit keep their rules running when the balance reaches zero and archive them only when you choose **Mark settled**. Use **Reopen debt** if you need a debt again; it also reopens if you delete or unmark the payment that settled it, and rules archived by settling resume automatically (rules you archived yourself stay archived).
 
 ## See when a debt ends
 
